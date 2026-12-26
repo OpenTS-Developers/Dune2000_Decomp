@@ -1,0 +1,436 @@
+psx_va,psx_bytes,pc_va,module,function,evidence
+0x8001B730,236,0x45F970,pathfind,RemovePathLoop,Inferred
+0x8001B81C,388,0x45FA10,pathfind,RemoveAdjacentPathDetours,Inferred
+0x8001B9A0,168,0x45FCC0,pathfind,SimplifyPath,Inferred
+0x8001CD20,344,0x45E890,pathfind,FindCloserPathPoint,Inferred
+0x8001D210,1032,0x44EC50,map,UpdateSpiceInRegion,Name lead
+0x8001D618,328,0x44D630,map,FindSandwormOccupiedTileTarget,Inferred
+0x8001D760,428,0x49E290,unit,GetBestDriveOnTile,Inferred
+0x8001D90C,444,0x49F750,unit,HasOtherSideConcealmentDetectorNearTile,Inferred
+0x8001DAC8,444,0x49FA50,unit,CheckUnitCrushContacts,Inferred
+0x8001E000,1576,0x44D760,map,FindHarvesterSpiceTarget,Inferred
+0x8001E628,1420,0x45D990,pathfind,CanUnitUseSquare,Name lead
+0x8001EBB4,204,0x45DE30,pathfind,GetNextSquareInDirection,Name lead
+0x8001EC80,76,0x45DEB0,pathfind,RotateFacing45,Inferred
+0x8001ECCC,764,0x45E1A0,pathfind,TracePathAlongObstacle,Inferred
+0x8001F000,728,0x41AF50,ai,CEnemyAI::InitAI,Inferred
+0x8001F2D8,1344,0x41B250,ai,CEnemyAI::ActivateAI,Name lead
+0x8001F818,896,0x41B610,ai,CEnemyAI::DoAI,Inferred
+0x8001FB98,216,,ai,CEnemyAI::BuildUnit,Source lead
+0x8001FC70,272,0x41B850,ai,CEnemyAI::CanBuildUnit,Name lead
+0x8001FD80,984,0x41B910,ai,CEnemyAI::FindBestUnitToBuild,Name lead
+0x80020158,116,,ai,CEnemyAI::SwitchGroup,Source lead
+0x800201CC,776,0x41BBB0,ai,CEnemyAI::GetBestBuilding,Name lead
+0x800204D4,292,0x41BDB0,ai,CEnemyAI::GetBestUnit,Name lead
+0x800205F8,80,0x41BEA0,ai,CEnemyAI::ShouldIBuildNow,Name lead
+0x80020648,444,0x41BF00,ai,CEnemyAI::DoRepairs,Name lead
+0x80020804,168,0x41BFE0,ai,CEnemyAI::DoBuildUnits,Name lead
+0x800208AC,8,0x41C060,ai,CEnemyAI::DoBuildBuildings,Name lead
+0x800208B4,764,0x41C070,ai,CEnemyAI::DoProtection,Name lead
+0x80020BB0,320,0x41C270,ai,CEnemyAI::DoDefence,Name lead
+0x80020CF0,192,0x41C340,ai,CEnemyAI::GetGroupStrength,Name lead
+0x80020DB0,80,0x41C3A0,ai,CEnemyAI::FindFirstFreeGroup,Name lead
+0x80020E00,1888,0x41C3E0,ai,CEnemyAI::GroupNewUnits,Name lead
+0x80021560,496,0x41C920,ai,CEnemyAI::DoAttackBuildings,Name lead
+0x80021750,580,0x41CA60,ai,CEnemyAI::CreateSplinterGroup,Name lead
+0x80021994,308,0x41CB70,ai,CEnemyAI::GetUnitStrength,Name lead
+0x80021AC8,136,0x41CC20,ai,CEnemyAI::GetSelected,Name lead
+0x80021B50,68,0x41CC90,ai,CEnemyAI::ResetSelected,Name lead
+0x80021B94,196,0x41CCE0,ai,CEnemyAI::SelectedGroup,Name lead
+0x80021C58,72,0x41CD50,ai,CEnemyAI::SelectUnit,Name lead
+0x80021CA0,100,0x41CDB0,ai,CEnemyAI::ClearUnits,Name lead
+0x80021D04,164,0x41CDF0,ai,CEnemyAI::GetBestSideToAttack,Name lead
+0x80021DA8,844,0x41CE50,ai,CEnemyAI::RecalculateSideToAttack,Name lead
+0x800220F4,6460,0x41D070,ai,CEnemyAI::MonitorGroups,Name lead
+0x80023A30,316,0x41E180,ai,CEnemyAI::GetBestBasePosition,Name lead
+0x80023B6C,140,0x41E220,ai,CEnemyAI::GroupStable,Name lead
+0x80023BF8,204,0x41E270,ai,CEnemyAI::RecentlyInAction,Name lead
+0x80023CC4,108,0x41E2C0,ai,CEnemyAI::UnitRecentlyInAction,Name lead
+0x80023D30,36,0x41E310,ai,CEnemyAI::UnitRecentlyHit,Name lead
+0x80023D54,160,0x41E340,ai,CEnemyAI::ReturnToBase,Name lead
+0x80023DF4,144,0x41E3C0,ai,CEnemyAI::SendGroupToPoint,Name lead
+0x80023E84,112,0x41E420,ai,CEnemyAI::MoraleCheck,Name lead
+0x80023EF4,160,0x41E490,ai,CEnemyAI::SetGroupToGuard,Name lead
+0x80023F94,224,,ai,CEnemyAI::GuardGroup,Source lead
+0x80024074,300,0x41E4E0,ai,CEnemyAI::GroupNearTarget,Name lead
+0x800241A0,128,0x41E5D0,ai,CEnemyAI::GetPercentage,Name lead
+0x80024220,844,0x41E650,ai,CEnemyAI::DoRepairUnits,Name lead
+0x8002456C,176,0x41E860,ai,CEnemyAI::GroupAtFullHealth,Name lead
+0x8002461C,104,0x41E8C0,ai,CEnemyAI::CanSpendCash,Name lead
+0x80024684,444,0x41E920,ai,CEnemyAI::GetInitialBuildingPositions,Name lead
+0x80024840,400,0x41EAB0,ai,CEnemyAI::MonitorBuildings,Name lead
+0x800249D0,720,0x41EBC0,ai,CEnemyAI::RebuildBuildings,Name lead
+0x80024CA0,1660,0x41EF30,ai,CEnemyAI::PlaceBuilding,Inferred
+0x8002531C,120,0x41F560,ai,CEnemyAI::PickBuilding,Inferred
+0x80025394,168,0x41F5C0,ai,CEnemyAI::ClearConcrete,Inferred
+0x8002543C,200,,ai,CEnemyAI::GetPositionOfUnitInAction,Source lead
+0x80025504,1816,0x41F670,ai,CEnemyAI::DoStopStartStuff,Name lead
+0x80025C1C,248,,ai,CEnemyAI::SetWaitingGroupsToGuard,Source lead
+0x80025D14,120,0x41FC30,ai,CEnemyAI::GroupExists,Name lead
+0x80025D8C,756,0x41FC80,ai,CEnemyAI::CommenceOperation,Name lead
+0x80026080,80,0x41FEA0,ai,CEnemyAI::SetUnitToGuard,Name lead
+0x800260D0,336,0x41FEE0,ai,CEnemyAI::AttackBestBuilding,Name lead
+0x80026220,340,0x420010,ai,CEnemyAI::AttackObject,Name lead
+0x80026374,652,0x420140,ai,CEnemyAI::FindMostAppropriateTarget,Name lead
+0x80026600,8,0x420300,ai,CEnemyAI::ShouldIBuildHarvester,Name lead
+0x80026608,68,0x420320,ai,CEnemyAI::ShouldIBuildCarryall,Name lead
+0x8002664C,180,0x420350,ai,CEnemyAI::ShouldIBuildUnit,Name lead
+0x80026700,280,0x4203D0,ai,CEnemyAI::DoBuildCarryalls,Name lead
+0x80026818,272,0x420480,ai,CEnemyAI::FindGroupForDelivery,Name lead
+0x80026928,284,0x420500,ai,CEnemyAI::DoAttackApproachers,Name lead
+0x80026A44,204,0x4205F0,ai,CEnemyAI::GetUnitInBase,Name lead
+0x80026B10,104,0x4206C0,ai,CEnemyAI::NumberOfGroupsDoingTask,Name lead
+0x80026B78,808,0x420700,ai,CEnemyAI::GetNearestHostileThing,Name lead
+0x80026EA0,216,,ai,CEnemyAI::DoAttackUnits,Source lead
+0x80026F78,288,0x420970,ai,CEnemyAI::AttackBestUnit,Name lead
+0x80027098,216,0x420A70,ai,CEnemyAI::GetAveragePositionOfGroup,Name lead
+0x80027170,456,,ai,CEnemyAI::GetMyBaseWaypoint,Source lead
+0x80027338,428,0x420B20,ai,CEnemyAI::GetEnemyBaseWaypoint,Name lead
+0x800274E4,8,0x420C60,ai,CEnemyAI::NoHostileUnitsWithinRange,Name lead
+0x800274EC,316,0x420C80,ai,CEnemyAI::DoUnitFacings,Name lead
+0x80027628,504,0x420D50,ai,CEnemyAI::GetBestBuildingToBuild,Name lead
+0x80027820,236,,ai,CEnemyAI::DoBuildingTest,Source lead
+0x8002790C,480,0x420E90,ai,CEnemyAI::FindRandomBuildingPosition,Name lead
+0x80027AEC,900,0x421000,ai,CEnemyAI::CanAIPlaceBuilding,Name lead
+0x80027E70,760,0x4212A0,ai,CEnemyAI::CanAIPlaceConcrete,Name lead
+0x80028168,740,0x4214A0,ai,CEnemyAI::DoDefendChecks,Name lead
+0x8002844C,148,0x421710,ai,CEnemyAI::MergeGroups,Name lead
+0x800284E0,136,,ai,CEnemyAI::HowManyUnitsSelected,Source lead
+0x80028568,416,,ai,CEnemyAI::GrabExistingUnits,Source lead
+0x80028708,96,0x421800,ai,GetSquaredTileDistanceFromUnit,Inferred
+0x80028768,88,0x421860,ai,IsUnitSandworm,Inferred
+0x800287C0,72,0x4218A0,ai,IsUnitExcludedFromAITargeting,Inferred
+0x80028808,128,0x4218E0,ai,CEnemyAI::NeedBuilding,Name lead
+0x80028888,464,0x421950,ai,CEnemyAI::FindNewPositonForBuilding,Name lead
+0x80028A58,220,0x421A90,ai,CEnemyAI::ConcreteAlready,Name lead
+0x80028B34,260,0x421B60,ai,CEnemyAI::FindAlternativePlace,Name lead
+0x80028C38,280,0x421C40,ai,CEnemyAI::UpgradeBuildings,Name lead
+0x80028D50,460,0x421CF0,ai,CEnemyAI::BuyUnitsFromStarport,Name lead
+0x80028F1C,548,0x421E50,ai,CEnemyAI::ShouldIBuyUnit,Name lead
+0x80029140,580,0x421FA0,ai,CEnemyAI::MonitorHarvesters,Name lead
+0x80029384,400,0x422140,ai,CEnemyAI::DoMCVs,Name lead
+0x80029514,8,,ai,CEnemyAI::CheckForPower,Source lead
+0x8002951C,124,0x422230,ai,CEnemyAI::GetDefendGroupId,Name lead
+0x800295A0,1576,0x422270,ai,CEnemyAI::DoSpecialWeapons,Name lead
+0x80029BC8,352,0x422730,ai,CEnemyAI::ItemReady,Name lead
+0x80029D28,476,0x422800,ai,CEnemyAI::GetBestTarget,Name lead
+0x80029F04,568,0x422900,ai,CEnemyAI::DoSaboteur,Name lead
+0x8002A13C,528,0x422A80,ai,CEnemyAI::DoFremen,Name lead
+0x8002A34C,68,0x422BF0,ai,CanSpecialUnitArrive,Inferred
+0x8002A390,1028,0x422C20,ai,CEnemyAI::DoOverrides,Name lead
+0x8002A794,128,0x422E60,ai,CEnemyAI::InIconList,Name lead
+0x8002A814,488,0x422EC0,ai,CEnemyAI::DealWithMCV,Name lead
+0x8002A9FC,244,0x423020,ai,CEnemyAI::CanIDeployMCVHere,Name lead
+0x8002AAF0,480,0x423100,ai,CEnemyAI::KickUnitsOutofArea,Name lead
+0x8002ACD0,388,0x423220,ai,CEnemyAI::GetPlaceToMoveTo,Name lead
+0x8002AE54,400,0x423360,ai,CEnemyAI::SendNearestUnit,Name lead
+0x8002AFE4,336,0x423440,ai,CEnemyAI::SendSomeUnitsToAttackBuilding,Name lead
+0x8002B134,268,0x423500,ai,CEnemyAI::NoFriendlyUnits,Name lead
+0x8002B240,660,0x4235E0,ai,CEnemyAI::TakeOver,Name lead
+0x8002B4D4,200,0x4237A0,ai,CEnemyAI::ValidateGroupTarget,Inferred
+0x8002B59C,8,0x423820,ai,GetAIGroupRetargetBudget,Inferred
+0x8002B5A4,440,0x423850,ai,CEnemyAI::CheckForBerserk,Inferred
+0x8002B75C,120,,ai,CEnemyAI::GetGroupUnitCount,Source lead
+0x8002B7D4,60,0x421770,ai,GetSquaredTileDistanceBetweenUnits,Inferred
+0x8002B934,412,0x45DEE0,pathfind,TryFindFreeAdjacentSquare,Inferred
+0x8002BAD0,84,0x45DFE0,pathfind,GetFacing,Name lead
+0x8002BB24,100,0x45E020,pathfind,GetGridFacing,Inferred
+0x8002BB88,84,0x45E020,pathfind,GetGridFacing,Inferred
+0x8002BBDC,200,0x45E060,pathfind,GetNextSquareOnLineToTarget,Name lead
+0x8002BCA4,180,0x45E0E0,pathfind,GetBestAngle,Name lead
+0x8002BD58,1548,0x45E3B0,pathfind,TracePathAroundObstacle,Inferred
+0x8002C364,864,0x45E960,pathfind,BuildPathObstacleWaypoints,Inferred
+0x8002C6C4,4860,0x45EAF0,pathfind,FindPath,Name lead
+0x8002D9C0,936,0x45FB00,pathfind,StraightenPathCorners,Inferred
+0x8002DD68,340,0x45FD40,pathfind,InitializePathLine,Inferred
+0x8002DEBC,2100,0x4936A0,unit,GetNextSquare,Name lead
+0x8002E6F0,228,0x493EB0,unit,UnitTurnTowards,Inferred
+0x8002E7D4,212,0x493F40,unit,UnitTurnBarrelTowards,Inferred
+0x8002E8A8,196,0x493FD0,unit,BuildingTurnBarrelTowards,Inferred
+0x8002E96C,216,0x494050,unit,UnitSetInfantryAnimation,Inferred
+0x8002EA44,488,0x4940D0,unit,UnitAdvanceInfantryAnimation,Inferred
+0x8002EC2C,128,0x494210,unit,UnitUpdateIdleBarrel,Inferred
+0x8002ECAC,144,,unit,BuildingUpdateIdleBarrel,Source lead
+0x8002ED3C,3108,0x494260,unit,MoveUnit,Name lead
+0x8002F960,1156,0x494CD0,unit,UnitUpdateDeathHand,Inferred
+0x8002FDE4,1920,0x494FD0,unit,UnitUpdateAircraft,Inferred
+0x80030564,12,0x4954A0,unit,UnitSetSpeed,Name lead
+0x80030570,196,0x4954B0,unit,UnitStepFacing,Inferred
+0x80030634,2080,0x495560,unit,MoveUnitSimple,Name lead
+0x80030E54,1532,0x495B90,unit,UnitShootTarget,Name lead
+0x80031450,1072,0x496030,unit,BuildingShootTarget,Name lead
+0x80031880,1116,0x496480,unit,UnitAcquireAndShoot,Inferred
+0x80031CDC,1320,0x496790,unit,BuildingAcquireAndShoot,Inferred
+0x80032204,460,0x496B00,unit,AttackUnit,Name lead
+0x800323D0,812,0x496D10,unit,AttackBuilding,Inferred
+0x800326FC,236,0x496FF0,unit,AttackUnitTile,Inferred
+0x800327E8,168,0x497090,unit,BuildingAttackTile,Inferred
+0x80032890,72,0x4970F0,unit,IsInRange,Name lead
+0x800328D8,360,0x497140,unit,CanBuildingAttackTile,Name lead
+0x80032A40,300,0x497270,unit,CanUnitAttackTile,Name lead
+0x80032B6C,268,0x497390,unit,GetBuildingInRange,Name lead
+0x80032C78,248,0x497490,unit,IsBuildingInRange,Inferred
+0x80032D70,36,0x497530,unit,IsBuildingInRange,Inferred
+0x80032D94,180,0x497550,unit,CanUnitAttackBuilding,Name lead
+0x80032E48,36,,unit,CanUnitAttackBuilding,Source lead
+0x80032E6C,308,0x4975D0,unit,BuildingAttackUnit,Inferred
+0x80032FA0,272,0x4976B0,unit,BuildingAttackBuilding,Inferred
+0x800330B0,724,0x4977A0,unit,BuildingEvacuateCrew,Name lead
+0x80033384,432,0x4979A0,unit,FindBestPositionForCrew,Inferred
+0x80033534,220,0x497AF0,unit,RequestUnitsClearTile,Inferred
+0x80033610,18956,0x497B90,unit,UpdateUnit,Name lead
+0x8003801C,2540,0x49B7F0,unit,UpdateBuilding,Name lead
+0x80038A08,3708,0x49BE60,unit,UpdateBullet,Name lead
+0x80039884,968,0x49CA10,unit,DestroyBuilding,Name lead
+0x80039C4C,1312,0x49CDE0,unit,DestroyUnit,Name lead
+0x8003A16C,264,0x49D170,unit,ClosestBuildingTile,Name lead
+0x8003A274,168,0x49D280,unit,UnitTouchesBuildingCell,Inferred
+0x8003A31C,3908,0x49D2E0,unit,DamageTiles,Name lead
+0x8003B260,424,0x49DD80,unit,UpdateExplosion,Name lead
+0x8003B408,784,0x49DEB0,unit,UnitAdjustState,Name lead
+0x8003B718,32,0x49E120,unit,SetBuildingState,Name lead
+0x8003B738,68,0x49E140,unit,UnitHasMovement,Inferred
+0x8003B77C,416,0x49E160,unit,GetFacingXY,Name lead
+0x8003B91C,1044,0x49E3E0,unit,UnitDeliverPayload,Inferred
+0x8003BD30,264,0x49E6B0,unit,GetFacingRelativeToMap,Name lead
+0x8003BE38,344,0x49E770,unit,MakeOrnithopter,Name lead
+0x8003BF90,392,0x49E860,unit,LaunchDeathHand,Name lead
+0x8003C118,576,0x49E9D0,unit,NewBestBullet,Name lead
+0x8003C358,2020,0x49EBF0,unit,PickupCrate,Inferred
+0x8003CB3C,280,0x49F1B0,unit,ApplyStealthCrate,Inferred
+0x8003CC54,356,0x49F240,unit,PlayUnitResponse,Name lead
+0x8003CDB8,12,0x49F310,unit,UnitStartColourFlash,Inferred
+0x8003CDC4,12,0x49F320,unit,BuildingStartColourFlash,Inferred
+0x8003CDD0,140,0x49F330,unit,ClearTileAirborneOccupancy,Inferred
+0x8003CE5C,136,0x49F370,unit,SetTileAirborneOccupancy,Inferred
+0x8003CEE4,332,0x49F3B0,unit,GetSpeed,Name lead
+0x8003D030,100,0x49F4A0,unit,UnitCanMove,Name lead
+0x8003D094,332,0x49F4D0,unit,UpdateSideVisibility,Inferred
+0x8003D1E0,80,0x49F580,unit,UnitBeginConcealment,Inferred
+0x8003D230,76,0x49F5C0,unit,UnitEndConcealment,Inferred
+0x8003D27C,64,0x49F5F0,unit,UnitIsConcealed,Inferred
+0x8003D2BC,580,0x49F610,unit,UnitUpdateConcealment,Inferred
+0x8003D500,56,0x49F870,unit,MakeSidesHostile,Inferred
+0x8003D538,428,0x49F8F0,unit,CrushUnit,Inferred
+0x8003D6E4,104,0x49FB40,unit,IsDeviatedUnitOldSidePresent,Inferred
+0x8003D77C,156,0x442910,main,IsBuildingWithBehaviorBuilt,Inferred
+0x8003D818,132,0x442960,main,GetProductionRateModifier,Inferred
+0x8003D89C,132,0x4429B0,main,GetCostModifier,Inferred
+0x8003D920,444,0x442A00,main,GetUnitProductionRate,Inferred
+0x8003DADC,320,0x442B10,main,GetBuildingProductionRate,Inferred
+0x8003DC1C,92,0x442BB0,main,GetUnitCost,Name lead
+0x8003DC78,124,0x442BE0,main,GetBuildingCost,Name lead
+0x8003DCF4,1552,0x442C20,main,FindUnitArrivalBuilding,Inferred
+0x8003E30C,288,0x4430D0,main,CanUnitBeBuilt,Name lead
+0x8003E42C,228,0x4431D0,main,CanBuildingBeUpgraded,Inferred
+0x8003E510,220,0x443250,main,CanDeployHere,Inferred
+0x8003E5EC,184,0x4432F0,main,CanChoosePrimaryBuilding,Inferred
+0x8003E6A4,100,0x443370,main,HasPendingUnitDeliveries,Inferred
+0x8003E710,112,0x446690,main,DoScreenShake,Inferred
+0x8003E780,288,0x4466E0,main,UpdateSpecialUnitProduction,Inferred
+0x8003E8A0,156,,main,IsBuildingWithGroupBuilt,Source lead
+0x8003E93C,208,0x446760,main,HasUpgradeableBuildingIcon,Inferred
+0x8003EA0C,2600,0x4467E0,main,DoIconBuild,Name lead
+0x8003F434,180,0x4481B0,main,InitOrder,Inferred
+0x8003F4F0,32,0x448460,main,Random,Inferred
+0x8003F510,44,0x448470,main,InitOverlayExplosions,Inferred
+0x8003F544,4680,0x448550,main,GameLoop,Name lead
+0x80040AE4,432,0x44A9F0,main,DoRepairs,Inferred
+0x80040C94,444,0x44AAE0,main,DoPower,Name lead
+0x80040E50,352,0x44ABE0,main,DoCash,Name lead
+0x80040FB0,64,0x44ACA0,main,DoUpdates,Name lead
+0x80041000,148,0x44B170,main,AssignSelectedUnitGroup,Inferred
+0x80041094,248,,main,CheckGameOver,Source lead
+0x8004118C,56,0x44B1D0,main,SellBuildingImmediately,Inferred
+0x800411C4,132,,main,FindOtherBuildingOfType,Source lead
+0x80041248,796,0x44B1F0,main,BuildingSetPrimary,Inferred
+0x80041784,276,0x44C480,main,RevealMap,Name lead
+0x800418E0,132,0x44C520,main,RecordDefeatedPlayers,Inferred
+0x80041974,912,0x44C6D0,map,LoadMapData,Name lead
+0x80041D04,1004,0x44CD10,map,MapRevealArea,Inferred
+0x800420F0,396,0x44CFF0,map,HandleUnitShroudCircles,Name lead
+0x8004227C,108,0x44D0E0,map,CheckAllMarkedTilesHaveUnitOnThem,Inferred
+0x800422E8,76,0x44D1D0,map,CheckAllMarkedTilesHaveBuildingOnThem,Inferred
+0x80042334,196,0x44D250,map,CheckAllUnitsAreMarkingTiles,Inferred
+0x800423F8,460,0x44D500,map,FindSandwormThumperTarget,Inferred
+0x800425C4,352,0x44D970,map,FindDenseSpiceNeighbor,Inferred
+0x80042724,72,0x44DA90,map,GetFreeInfantrySlotMask,Inferred
+0x8004276C,256,0x44DAC0,map,GetBuildingOnConcreteCount,Inferred
+0x8004286C,1244,0x44DBD0,map,MarkBuildingTileData,Inferred
+0x80042D48,216,0x44DEE0,map,RemoveBuildingAndSkirt,Inferred
+0x80042E20,568,0x44DF60,map,RemoveBuildingTileData,Inferred
+0x80043058,596,0x44E120,map,RemoveUnitTileData,Inferred
+0x800432AC,196,0x44E330,map,RevealBuildingShroud,Inferred
+0x80043370,412,0x44E3B0,map,MapRevealCircle,Inferred
+0x8004350C,124,0x44E4D0,map,TileHasAnySpice,Inferred
+0x80043588,72,0x44E510,map,IsInsidePlayArea,Inferred
+0x800435D0,120,0x44E540,map,IsWallBlockValid,Inferred
+0x80043648,316,0x44E580,map,ResolveWall,Inferred
+0x80043784,296,0x44E6D0,map,CheckAdjacentWalls,Inferred
+0x800438B4,40,0x44E770,map,InitCrates,Name lead
+0x800438DC,80,0x44E790,map,GetFreeCrateIndex,Inferred
+0x8004392C,68,0x44E7C0,map,CreateCrate,Name lead
+0x80043970,348,0x44E800,map,FindCrateLocation,Inferred
+0x80043ACC,252,0x44E8E0,map,PlaceCrate,Name lead
+0x80043BC8,112,0x44E970,map,CheckCrateAt,Inferred
+0x80043C38,248,0x44E9D0,map,GetCrateFromMap,Inferred
+0x80043D30,728,0x44EA70,map,UpdateCrates,Inferred
+0x80044008,636,0x44EF10,map,SpiceMound,Name lead
+0x80044284,220,0x44F110,map,PickUpCrate,Inferred
+0x80044360,316,0x44F1B0,map,AddSkirt,Inferred
+0x8004449C,408,0x44F2F0,map,RemoveSkirt,Inferred
+0x80044634,128,0x44F440,map,GetMapShroudChecksum,Inferred
+0x800446B4,852,0x46B990,side,TSide::Init,Name lead
+0x80044A08,32,0x46BD20,side,TSide::SetInitialCash,Inferred
+0x80044A28,48,0x46BD40,side,TSide::TakePoolSlot,Inferred
+0x80044A58,100,0x46BD60,side,TSide::AddThingToLists,Inferred
+0x80044ABC,196,0x46BDB0,side,TSide::RemoveThingFromLists,Inferred
+0x80044B80,32,,side,TSide::CountObjects,Source lead
+0x80044BA0,2112,0x46BE50,side,TSide::RecalcBuildings,Inferred
+0x800453E0,260,0x46C450,side,TSide::MyVersionOfBuilding,Name lead
+0x800454E4,220,0x46C570,side,TSide::MyVersionOfUnit,Name lead
+0x800455C0,172,0x46C640,side,TSide::ClearBuildIcons,Inferred
+0x8004566C,144,0x46C680,side,TSide::AddBuildingIcon,Inferred
+0x800456FC,144,0x46C6D0,side,TSide::AddUnitIcon,Inferred
+0x8004578C,104,0x46C720,side,TSide::SpendMoney,Inferred
+0x800457F4,24,0x46C790,side,TSide::AddSpiceDrip,Inferred
+0x8004580C,20,0x46C7B0,side,TSide::AddCashDrip,Inferred
+0x80045820,624,0x46C7D0,side,TSide::UpdateCashDrip,Name lead
+0x80045A90,316,0x46CA00,side,TSide::UpdatePower,Inferred
+0x80045BCC,44,0x46CB00,side,TSide::ClearUnitSelection,Inferred
+0x80045BF8,44,0x46CB20,side,TSide::ClearBuildingSelection,Inferred
+0x80045C24,264,0x46CB40,side,TSide::SelectUnitGroup,Inferred
+0x80045D2C,320,0x46CBD0,side,TSide::GetUnitGroupViewport,Inferred
+0x80045E6C,120,0x46CCA0,side,TSide::GetFreeQueuePos,Inferred
+0x80045EE4,192,0x46CD00,side,TSide::AddToQueue,Name lead
+0x80045FA4,168,0x46CE00,side,TSide::FindPickupQueuePos,Inferred
+0x8004604C,252,0x46CE70,side,TSide::IsClosestPickupCarrier,Inferred
+0x80046148,868,0x46CF10,side,TSide::GetBattleFieldPos,Inferred
+0x800464AC,512,0x46D180,side,TSide::UpdateQueue,Inferred
+0x800466AC,1400,0x46D2E0,side,TransferUnitToSide,Inferred
+0x80046C24,1068,0x46D6D0,side,TransferBuildingToSide,Inferred
+0x80047050,1504,0x46D9A0,side,TSide::RemovePrimaryBuilding,Inferred
+0x80047630,420,0x46DDC0,side,TSide::UpdateStarport,Inferred
+0x800477D4,1284,0x46DEF0,side,TSide::UpdateDeliveries,Inferred
+0x80047CD8,804,0x46E3F0,side,TSide::FindBestBasePosition,Inferred
+0x80047FFC,96,,side,TSide::CountUnitsTargeting,Source lead
+0x8004805C,220,0x46E6B0,side,TSide::BlowupAllSurrender,Inferred
+0x80048138,172,0x46E740,side,FindOtherGroupBuilding,Inferred
+0x800481E4,668,0x46E7A0,side,TSide::ISideList,Name lead
+0x80048480,8,0x46E9C0,side,TSide::LetAITakeOver,Name lead
+0x80048490,68,0x46EAC0,side,TSide::ApplyRefund,Inferred
+0x800484DC,172,0x46EB00,side,TSide::ResetEnemy,Inferred
+0x80048588,44,,world,ResetSides,Source lead
+0x800485B4,168,0x4A45D0,world,CreateSide,Inferred
+0x80048694,40,,world,ClearSideActiveFlags,Source lead
+0x800486BC,144,0x4A4740,world,GetBuilding,Inferred
+0x8004874C,308,0x4A47F0,world,IsNearBuildingTile,Inferred
+0x80048880,2776,0x4A4900,world,FindEnemyUnitInRange,Inferred
+0x80049358,824,0x4A4FD0,world,FindEnemyBuildingInRange,Inferred
+0x80049690,192,0x4A5200,world,IsUnitOnTile,Inferred
+0x80049750,864,0x4A5270,world,GetUnitOnTile,Name lead
+0x80049AB0,300,0x4A54A0,world,GetNextUnitOnTile,Name lead
+0x80049BDC,228,0x4A5570,world,IsBuildingTile,Inferred
+0x80049CC0,352,0x4A5640,world,GetBuildingOnTile,Inferred
+0x80049E20,132,0x4A5750,world,ClearSideSelection,Inferred
+0x80049EA4,72,0x4A5790,world,ClearAllSelections,Inferred
+0x80049EEC,124,0x4A57C0,world,AreAnyUnitsSelected,Name lead
+0x80049F68,168,0x4A57F0,world,IsUnitWithBehaviorSelected,Name lead
+0x8004A010,124,0x4A5830,world,AreAnyBuildingsSelected,Inferred
+0x8004A08C,180,0x4A5860,world,GetSelectedBuildingWithBarrelArt,Inferred
+0x8004A140,164,0x4A58B0,world,AreAnySelectedUnitsArmed,Inferred
+0x8004A1E4,176,0x4A58F0,world,AreOtherSelectedUnitsArmed,Inferred
+0x8004A294,160,0x4A5940,world,AreAnySelectedUnitsNonInfantry,Inferred
+0x8004A334,160,0x4A5980,world,AreAnySelectedUnitsInfantry,Inferred
+0x8004A3D4,172,0x4A59C0,world,AreAllSelectedUnitsOfBehavior,Inferred
+0x8004A480,160,0x4A5A10,world,CanAnySelectedUnitCrush,Inferred
+0x8004A520,196,0x4A5A50,world,SelectUnit,Inferred
+0x8004A5E4,112,0x4A5AB0,world,SelectBuilding,Inferred
+0x8004A654,556,0x4A5AE0,world,DragSelect,Name lead
+0x8004A880,360,0x4A5C00,world,CenterViewportOnCurrentUnit,Name lead
+0x8004A9E8,420,0x4A5CD0,world,CenterViewportOnCurrentBuilding,Name lead
+0x8004AB8C,392,0x4A5DE0,world,SelectNextUnit,Name lead
+0x8004AD14,536,0x4A5E80,world,GetRefineryIndex,Name lead
+0x8004AF2C,364,0x4A5F80,world,FindNearestBuildingOfBehavior,Inferred
+0x8004B098,128,0x4A6070,world,GetBuildingGroupOfBehavior,Inferred
+0x8004B118,292,0x4A60E0,world,FindWalkableAndDriveableTile,Inferred
+0x8004B34C,32,0x455500,mission,CreateSide,Inferred
+0x8004B36C,616,0x455510,model,ModelUnitPick,Name lead
+0x8004B5D4,320,0x455750,model,ModelUnitCancel,Inferred
+0x8004B714,2344,0x455870,model,ModelAddUnit,Inferred
+0x8004C03C,248,0x455FC0,model,ModelBuildBuildingPick,Name lead
+0x8004C134,260,0x4560F0,model,ModelBuildBuildingCancel,Name lead
+0x8004C238,624,0x456210,model,AddConcrete,Name lead
+0x8004C4A8,1964,0x4563B0,model,ModelAddBuilding,Inferred
+0x8004CC54,996,0x456A30,model,ModelAddBullet,Name lead
+0x8004D038,200,0x456D50,model,AddOverlayExplosion,Inferred
+0x8004D100,372,0x456DF0,model,ModelAddExplosion,Name lead
+0x8004D274,304,0x456EE0,model,ModelBuildingSell,Inferred
+0x8004D3A4,64,0x456FB0,model,ModelBuildingRepair,Inferred
+0x8004D3E4,312,0x456FD0,model,ModelStarportPick,Name lead
+0x8004D51C,164,0x4570D0,model,ModelStarportUnpick,Inferred
+0x8004D5C0,484,0x457140,model,ModelStarportPurchase,Name lead
+0x8004D7A4,180,0x4572F0,model,ModelStarportCancel,Inferred
+0x8004D858,312,0x457350,model,ModelUpgradePick,Inferred
+0x8004D990,252,0x457490,model,ModelUpgradeCancel,Inferred
+0x8004DA8C,496,0x457580,model,ModelScatter,Inferred
+0x8004DC7C,192,0x4576B0,model,ModelStopUnit,Inferred
+0x8004DD3C,52,0x457710,model,ModelStopBuilding,Inferred
+0x8004DD70,244,0x457740,model,CanPlace,Inferred
+0x8004DE64,5856,0x457810,model,ProcessOrder,Name lead
+0x8004F544,1896,0x458E90,model,ModelUpdates,Name lead
+0x8004FCAC,256,0x459450,model,GenerateUnitMoveOrder,Name lead
+0x8004FDAC,244,0x459540,model,GenerateUnitDockOrder,Inferred
+0x8004FEA0,284,0x4595E0,model,GenerateUnitRepairOrder,Inferred
+0x8004FFBC,80,0x459690,model,GenerateUnitRepairDefaultOrder,Inferred
+0x8005000C,288,0x4596F0,model,GenerateUnitAttackUnitOrder,Inferred
+0x8005012C,336,0x459800,model,GenerateUnitAttackBuildingOrder,Inferred
+0x8005027C,288,0x4598D0,model,GenerateUnitAttackTileOrder,Inferred
+0x8005039C,280,0x459980,model,GenerateUnitGuardOrder,Inferred
+0x800504B4,236,0x459A20,model,GenerateUnitScatterOrder,Inferred
+0x800505A0,256,0x459AB0,model,GenerateUnitRetreatOrder,Inferred
+0x800506A0,316,0x459B50,model,GenerateAllianceOrder,Inferred
+0x800507DC,384,0x459C40,model,GenerateStopOrders,Inferred
+0x8005095C,304,0x459D20,model,GenerateBuildingAttackUnitOrder,Inferred
+0x80050A8C,304,0x459DE0,model,GenerateBuildingAttackBuildingOrder,Inferred
+0x80050BBC,236,0x459EA0,model,GenerateSetPrimaryOrder,Inferred
+0x80050CA8,72,0x459F30,model,GenerateBuildBuildingPickOrder,Inferred
+0x80050CF0,72,0x459F80,model,GenerateBuildBuildingCancelOrder,Inferred
+0x80050D38,88,0x459FD0,model,GenerateBuildPlaceBuildingOrder,Inferred
+0x80050D90,72,0x45A0B0,model,GenerateBuildUnitPickOrder,Inferred
+0x80050DD8,72,0x45A100,model,GenerateBuildUnitCancelOrder,Inferred
+0x80050E20,68,0x45A150,model,GenerateBuildingRepairOrder,Inferred
+0x80050E64,104,0x45A1A0,model,GenerateBuildingSellOrder,Inferred
+0x80050ECC,140,0x45A200,model,GenerateStarportPickOrder,Inferred
+0x80050F58,72,0x45A260,model,GenerateStarportUnpickOrder,Inferred
+0x80050FA0,136,0x45A2B0,model,GenerateStarportPurchaseOrder,Inferred
+0x80051028,60,0x45A310,model,GenerateStarportCancelOrder,Inferred
+0x80051064,72,0x45A350,model,GenerateUpgradePickOrder,Inferred
+0x800510AC,72,0x45A3A0,model,GenerateUpgradeCancelOrder,Inferred
+0x800510F4,68,0x45A3F0,model,GenerateUnitDeployOrder,Inferred
+0x80051138,88,0x45A440,model,GenerateSuperWeaponOrder,Inferred
+0x80051EC0,3492,0x469790,setup,SetupMapStuff,Name lead
+0x80052C94,44,0x4544E0,mission,ReadVariables,Inferred
+0x80052CC0,44,0x454E00,mission,LoadTechPos,Name lead
+0x80052CEC,2432,0x44F8E0,mission,LoadMission,Name lead
+0x8005366C,68,0x44F770,mission,InitializeMissionSideState,Inferred
+0x800536B0,516,0x455290,mission,RecountMissionSidePresence,Inferred
+0x800538B4,280,0x4553E0,mission,HasOppositionWithoutRelation,Inferred
+0x800539CC,2400,0x453B90,mission,HandleCondition,Name lead
+0x8005432C,1208,0x454120,mission,HandleEvent,Name lead
+0x800547E4,264,0x455480,mission,RevealConcealedSurvivor,Inferred
+0x8005491C,8,0x45CDA0,order,ProcessMiscOrderQueue,Name lead
+0x80054924,348,0x45D120,order,ProcessOrderQueue,Name lead
+0x80054A80,216,0x45D230,order,DoOrders,Name lead
+0x80054B58,292,0x45BF00,order,SubmitModelOrder,Inferred
+0x80054C8C,704,0x45B9B0,order,AddOrderQueueEntry,Inferred
+0x80054FC8,144,0x45A670,order,DestroyOrderQueue,Inferred
+0x80055058,188,0x428C30,display,GetCellOwnershipStatus,Inferred
+0x80059B1C,1080,0x4285C0,display,HandleBuildingPlacement,Name lead
+0x80059F54,1276,0x4288D0,display,HandleConcretePlacement,Name lead
+0x8005A450,24,0x4255C0,display,InitMessageData,Inferred
+0x8005A468,216,0x4255E0,display,BlitMessages,Name lead
+0x8005A540,264,0x425720,display,QueueMessage,Name lead
+0x8005A648,80,0x425830,display,FreeMessageSlot,Name lead
+0x8005E4A8,2120,0x4433A0,main,HandleGameLoopEvents,Name lead
+0x8005F148,748,0x44B5C0,main,HandleTooltips,Name lead

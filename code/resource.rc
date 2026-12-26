@@ -1,0 +1,220 @@
+/*******************************************************************************
+ *                                O P E N  T S
+ *******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2026 OpenTS contributors
+ *
+ * See LICENSE.md for applicable additional terms and warranty disclaimers.
+ ******************************************************************************/
+
+//Microsoft Developer Studio generated resource script.
+//
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "resource.h"
+#include <windows.h>
+
+#ifndef IDC_STATIC
+#define IDC_STATIC (-1)
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.K.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_NET_GAME_CONFIG_DIALOG DIALOG DISCARDABLE  0, 0, 186, 97
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Configure Network Game"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "Host New Game",IDOK,13,76,63,14
+    PUSHBUTTON      "Join Existing Game",IDCANCEL,109,76,63,14
+    EDITTEXT        IDC_NUM_PLAYERS_EDIT,89,47,40,14,ES_NUMBER
+    RTEXT           "Enter number of players:",IDC_STATIC,7,47,79,14
+    EDITTEXT        IDC_YOUR_NAME_EDIT,88,7,84,14
+    RTEXT           "Enter your name:",IDC_STATIC,33,7,53,14
+END
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+ FILEFLAGS VS_FF_DEBUG
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080904b0"
+        BEGIN
+            VALUE "CompanyName", "Intelligent Games\0"
+            VALUE "FileDescription", "Dune2000\0"
+            VALUE "FileVersion", "1, 0, 0, 1\0"
+            VALUE "InternalName", "Dune2000\0"
+            VALUE "LegalCopyright", "Copyright © 1998\0"
+            VALUE "OriginalFilename", "Dune2000.exe\0"
+            VALUE "ProductName", "Intelligent Games Dune2000\0"
+            VALUE "ProductVersion", "1, 0, 0, 2\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x809, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MAIN_ICON               ICON    DISCARDABLE     "icon1.ico"
+
+IDD_NET_SEL_DIALOG DIALOG DISCARDABLE  0, 0, 129, 106
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Select Network"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,7,85,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,72,85,50,14
+    CONTROL         "IPX Lan",IDC_IPX_LAN_RADIO,"Button",BS_AUTORADIOBUTTON,
+                    29,16,70,10
+    CONTROL         "TCP/IP Internet",IDC_TCP_IP_RADIO,"Button",
+                    BS_AUTORADIOBUTTON,29,31,70,10
+    CONTROL         "Modem to Modem",IDC_MODEM_TO_MODEM_RADIO,"Button",
+                    BS_AUTORADIOBUTTON,29,46,70,10
+    CONTROL         "Serial connection",IDC_SERIAL_RADIO,"Button",
+                    BS_AUTORADIOBUTTON,29,61,70,10
+END
+
+IDD_NET_PICK_GAME_SESSION_DIALOG DIALOG DISCARDABLE  0, 0, 240, 90
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Choose a Game Session"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,125,70,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,184,70,50,14
+    LISTBOX         IDC_SESSION_LIST,7,7,226,60,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "Refresh",IDC_REFRESH_BUTTON,7,70,50,14
+END
+
+IDD_NET_PLAYER_LIST_DIALOG DIALOG DISCARDABLE  0, 0, 292, 186
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Player List"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,235,165,50,14
+    LISTBOX         IDC_PLAYER_LIST,5,10,280,140,LBS_SORT | LBS_NOINTEGRALHEIGHT | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_NET_GAME_CONFIG_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 85
+    END
+
+    IDD_NET_SEL_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 85
+    END
+
+    IDD_NET_PICK_GAME_SESSION_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 85
+    END
+
+    IDD_NET_PLAYER_LIST_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 85
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    STR_LISTBOX_PLACEHOLDER               "Dummy for list box "
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    STR_NETWORK_MESSAGE               "Network Message"
+    STR_NETWORK_SEND_ERROR               "Network send error"
+    STR_NETWORK_SESSION_LOST               "Network session lost"
+    STR_HOST_GAME_UNAVAILABLE               "Host game system not currently available"
+    STR_NETWORK               "Network"
+END
+
+#endif    // English (U.K.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

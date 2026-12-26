@@ -1,0 +1,72 @@
+# The compiler, assembler, resource and linker inputs and options of the Dune 2000 build. `ws build dune2000` turns this file into
+# an NMAKE file in local/build/dune2000/native and runs it in this folder, with paths relative to it.
+# Game code is built with Visual C++ 5.0, the VQA libraries with Visual C++ 6.0, MovieCode assembly with TASM 4 and the VQA
+# assembly with MASM. These are the settings that reproduce the executable, not a recovered original build profile.
+
+# Visual C++ 5.0, code/. {vqalib} is the VQA library source, {directx} the DirectX 5.2 headers (Visual C++ 5.0 ships the DirectX 3 ones)
+# and {dplay} the build folder's copy of the DirectPlay headers for "lib/dplay.h".
+game_flags = ["/nologo", "/W3", "/GX", "/Zi", "/O2", "/I{vqalib}", "/I{directx}", "/I{dplay}", "/DWIN32", "/DNDEBUG", "/D_WINDOWS", "/DD2K", "/FD"]
+# Visual C++ 6.0, libs/vqalib/code. LINK 5 cannot link objects built with /Gy, which /O2 implies; /Ogityb1 is /O2 without it.
+vqa_flags = ["/nologo", "/GB", "/W3", "/Gi-", "/GX-", "/Ob1", "/DD2K", "/DWIN32", "/DNDEBUG", "/D_MBCS", "/D_LIB", "/YX", "/FD",
+             "/Ogityb1", "/Zi"]
+# TASM 4, asm/moviecode. Multipass (/m) unless a source below says otherwise.
+tasm_flags = ["/t", "/m", "/w+", "/jJUMPS", "/ml"]
+# VC6 MASM 6.15 emits plain .text and the original PROC frames. /Zd makes it record the size of each PROC for the comparison.
+masm = "vc6"
+masm_flags = ["/nologo", "/coff", "/Cp", "/X", "/DD2K", "/Zd"]
+# Suffixes that give variables without a known original name their original place. The objects keep the plain names.
+bss_suffixes = "bss_suffixes.toml"
+resource_flags = ["/l", "0x426", "/d", "NDEBUG", "/i", "code"]
+resource = "code/resource.rc"
+# LINK 5 cannot read the newer debug records, so the debug output is COFF.
+link_flags = ["/nologo", "/subsystem:windows", "/machine:I386", "/incremental:no", "/OPT:REF,ICF", "/STACK:2000000"]
+libraries = ["volcheck", "dxguid", "wsock32", "winmm", "mss32", "dplayx", "ddraw", "dsound",
+             "kernel32", "user32", "gdi32", "winspool", "comdlg32", "advapi32", "shell32", "ole32", "oleaut32", "uuid", "odbc32", "odbccp32",
+             "VQALib", "VQM"]
+
+# wignet.cpp defines the DirectDraw identifiers itself.
+dxguid_symbols = []
+
+# Import libraries made from module-definition files; the hint object only gives LIB the decorated names and is never linked.
+[[import_libraries]]
+definition = "sdk/mss32.def"
+hint = "sdk/mss32_hint.cpp"
+hint_flags = ["/nologo", "/c", "/Od", "/Z7", "/Icode"]
+
+# Per-source settings: extra compiler flags or a replacement TASM flag set.
+[sources."code/volcheck.cpp"]
+flags = ["/Od", "/MLd"]   # a debug build of this object: retail searches LIBCD after LIBC and OLDNAMES
+[sources."asm/moviecode/bitblit.asm"]
+tasm_flags = ["/t", "/w+", "/jJUMPS", "/ml"]   # single pass, as for clear.asm
+[sources."asm/moviecode/clear.asm"]
+tasm_flags = ["/t", "/w+", "/jJUMPS", "/ml"]   # single pass, so the JUMPS padding matches all 116 original bytes
+[sources."asm/moviecode/scale.asm"]
+tasm_flags = ["/t", "/w+", "/jJUMPS", "/ml"]   # single pass, as for clear.asm
+
+[link]
+# Game and MovieCode objects are LINK inputs in the original code order. Never sort.
+game = [
+    "code/moviecode/ahandle.cpp", "code/moviecode/assert.cpp", "code/moviecode/audio.cpp", "asm/moviecode/bitblit.asm",
+    "code/moviecode/buffer.cpp", "asm/moviecode/clear.asm", "code/moviecode/ddstuff.cpp", "code/moviecode/ddstuff2.cpp",
+    "code/moviecode/gametime.cpp", "code/moviecode/gbuffer.cpp", "code/moviecode/ipaddr.cpp", "code/moviecode/monochrm.cpp",
+    "code/moviecode/movies.cpp", "code/moviecode/option.cpp", "code/moviecode/packets.cpp", "code/moviecode/palette.cpp",
+    "asm/moviecode/scale.asm", "asm/moviecode/soscodec.asm", "asm/moviecode/unvqtbla.asm", "code/moviecode/unvqtblc.cpp",
+    "code/moviecode/vqa.cpp", "code/moviecode/wnd_file.cpp",
+    "code/networkcode/connect.cpp", "code/networkcode/field.cpp", "code/networkcode/packet.cpp", "code/networkcode/wonline.cpp",
+    "code/ai.cpp", "code/display.cpp", "code/error.cpp", "code/file.cpp", "code/globe.cpp", "code/graphlib.cpp", "code/image.cpp",
+    "code/interface.cpp", "code/loadsave.cpp", "code/main.cpp", "code/map.cpp", "code/memory.cpp", "code/mission.cpp", "code/model.cpp",
+    "code/order.cpp", "code/particle.cpp", "code/pathfind.cpp", "code/setup.cpp", "code/side.cpp", "code/sound.cpp",
+    "code/dderror.cpp", "code/uimanager.cpp", "code/uiobject.cpp", "code/unit.cpp", "code/wignet.cpp", "code/winmain.cpp",
+    "code/world.cpp",
+]
+# volcheck.lib, the first library: its code precedes the import thunks, and LINK had already requested the entry point.
+volcheck = ["code/volcheck.cpp"]
+# VQALib.lib members in the original code order; LINK extracts the ones the game refers to. A bare name is in libs/vqalib/code.
+vqalib = [
+    "unvqbuff.asm", "config.cpp", "task.cpp", "loader.cpp", "drawer.cpp", "audio.cpp", "buffer_.cpp", "dstream.cpp",
+    "timer.cpp", "unvqtran.cpp", "unvq.cpp",
+]
+# Archive members with no place in the code order: the version tag is only in the archive.
+vqalib_unordered = ["vertag.cpp"]
+# VQM.lib members, the codecs in libs/vqalib/vqm. LINK searches it after the complete player library.
+vqm = ["vqasos.asm", "vqlcwunc.asm", "vqaudunz.asm"]

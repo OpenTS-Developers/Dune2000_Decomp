@@ -1,0 +1,4 @@
+LIBRARY DPLAYX.dll
+EXPORTS
+    _DirectPlayCreate@12 @1 NONAME
+    _DirectPlayLobbyCreateA@20 @4 NONAME

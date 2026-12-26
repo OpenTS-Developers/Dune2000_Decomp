@@ -1,0 +1,51 @@
+# Dune 2000 game description for the workspace toolkit (`ws`). Read by toolkit/ws_paths.py (game()).
+# File paths are relative to this file. Adapter scripts are relative to the workspace root.
+schema = 1
+id = "dune2000"
+name = "Dune 2000 1.06 US"
+project = "project"   # diffzilla project (project.toml, diff.toml); diffzilla rejects extra files there
+source = "."  # source tree; object paths in diff.toml are relative to the build output
+image = "DUNE2000.DAT"      # the binary that diff.toml units compare against
+
+[[binaries]]
+name = "DUNE2000.DAT"
+version = "1.06 US"
+size = 999936
+sha256 = "51082bd7306b5e76b93fc694fc6455ce1704140918f9abe2d42394682b85e8f2"
+
+[toolchain]
+# Environment module that builds PATH/INCLUDE/LIB and runs the preflight (toolkit/ws_toolchain.py).
+environment = "vc5"
+psx_probe = "psx-probe"  # Optional standalone component, excluded from desktop setup.
+library_dirs = ["vc5/DXSDK52/Lib"]  # The DirectX 5.2 import libraries, searched before the ones of VC5.
+comparison_library_dir = "vc5/DEVSTUDIO/VC/LIB"
+# Components (toolkit/toolchains/<id>.toml), installed under local/toolchains/ by `ws toolchain install dune2000`.
+# VC6 builds the VQA modules, its MASM their assembly; the SP3 linker is optional. The build links with VC5 RTM LINK, sorting as it did in 1999.
+components = ["vc5-rtm-compiler", "vc5-headers", "vc5-crt", "directx52-sdk", "tasm-4.0", "vc6-compiler", "vc6-headers", "vc6-build-tools", "vc5-sp3-linker",
+              "vc5-period-qsort"]
+optional_tools = ["link5sp3", "tasm", "ml"]
+
+[config]
+# Game configuration read by the Dune tools.
+module_layout = "config/dune-module-layout.json"
+reference_selector = "config/reference.json"
+
+[adapters]
+# `ws <command> dune2000 ...` runs these with the workspace Python; extra arguments are passed through.
+build = ["toolkit/dune_build.py", "build"]
+unit = ["toolkit/dune_build.py", "unit"]
+reference = ["toolkit/refresh-reference.py", "dune2000"]
+
+[adapters.audit]
+build = "toolkit/audit-dune-build.py"   # a full build with the receipts source-order reads
+data-regions = "toolkit/audit-dune-data-regions.py"
+source-order = "toolkit/audit-dune-source-order.py"
+link-inputs = "toolkit/check-dune-link-inputs.py"
+
+[instructions]
+# Game profile (at most 8 KB), relative to this file.
+profile = "AGENTS.md"
+rules = ["compilers/vc5"]   # compiler packs in the rules tree that apply to this game
+
+[doctor]
+text_fetch_lines = "tools/check-lines.py"

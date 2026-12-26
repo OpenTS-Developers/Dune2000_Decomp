@@ -1,0 +1,4 @@
+id,name,display_name,contribution,rva,binding,kind,size,type,catalog,provenance
+35add4f1-a74a-00c4-18e5-e258a0b57931,?gUnitTemplateAttributes@@3PAUTUnitTemplateAttributes@@A,,7618dccd-d59d-50fb-b7fe-840fc69bd910,0x37e250,external,data,0x3c00,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:2499
+9e945f63-0108-a33c-960f-758a61f54f5e,?gBuildingSmokeData@@3PAUTBuildingSmokeFileData@@A,,c2ce6154-a614-58aa-956e-5a8a8a0aea7b,0x37d3a0,external,data,0xce4,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:2498
+b6daf022-6d7b-2fe2-bef5-667e3f96d9ab,?gAtreidesRadarImageName@@3PADA,gAtreidesRadarImageName,4fdf7bbe-8a10-2c68-fe22-6ad5986b53a8,0x37e088,external,data,0x1c2,,,7f9b5278-5d65-5472-af3d-312e1adff922:3448
