@@ -25,7 +25,7 @@ Each module change repairs both its source and its native metadata.
 ## Toolchain
 
 The game and MovieCode build with VC5 (CL 11.00.7022, LINK/LIB 5.00.7022, NMAKE 1.62.7022, VS97 Enterprise disc 3); VQALib C++ builds with VC6;
-TASM 4.0 builds the MovieCode assembly and MASM the VQA assembly. The SP3 linker is optional. Rules: [rules/compilers/vc5/](https://github.com/OpenTS-Developers/Decomp_Rules/tree/main/compilers/vc5).
+TASM 4.0 builds the MovieCode assembly and MASM the VQA assembly. The SP3 linker links 1.02 US. Rules: [rules/compilers/vc5/](https://github.com/OpenTS-Developers/Decomp_Rules/tree/main/compilers/vc5).
 Run `ws toolchain check dune2000` before builds. The original compiler profile is
 unproved: establish the toolchain and flags per module. Tiberian Sun compiler observations are leads for VC5, not verified VC5 rules.
 Build: `ws build dune2000` (incremental; `--full` rebuilds); one module into the build: `ws unit dune2000 MODULE --into-build`; isolated:

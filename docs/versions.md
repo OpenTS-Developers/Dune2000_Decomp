@@ -9,6 +9,8 @@ One source builds four versions of *Dune 2000*. `ws build` and `ws compare` take
 | 1.02 international | 21 August 1998 | `dune2000-102i` | `DUNE2000_102I.DAT` | 1,503 of 1,639 |
 | 1.02 US | 20 August 1998 | `dune2000-102` | `DUNE2000_102.DAT` | 1,489 of 1,639 |
 
+The counts of 1.02 can be one lower in another folder: VC5 then gives `DisableINetLeaveButton` another jump that does the same.
+
 Version 1.06 is the main one: addresses in the source are those of 1.06 unless noted, and a change must not cost it a match. Each older version has its own
 target and map in `patches/`.
 
