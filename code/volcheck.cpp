@@ -11,21 +11,29 @@
 
 #include <string.h>
 
-struct TDriveInfo {
+struct VolInfo {
 	UINT driveType;
 	ch volumeName[64];
 	DWORD volumeSerialNumber;
 	ch fileSystemName[64];
 };
-LAYOUT_CHECK(DriveInfoLayoutCheck, sizeof(TDriveInfo) == 0x88 && offsetof(TDriveInfo, driveType) == 0 &&
-	sizeof(((TDriveInfo *)0)->driveType) == 4 && offsetof(TDriveInfo, volumeName) == 0x04 && sizeof(((TDriveInfo *)0)->volumeName) == 0x40 &&
-	offsetof(TDriveInfo, volumeSerialNumber) == 0x44 && sizeof(((TDriveInfo *)0)->volumeSerialNumber) == 4 &&
-	offsetof(TDriveInfo, fileSystemName) == 0x48 && sizeof(((TDriveInfo *)0)->fileSystemName) == 0x40);
+LAYOUT_CHECK(VolInfoLayoutCheck, sizeof(VolInfo) == 0x88 && offsetof(VolInfo, driveType) == 0 &&
+	sizeof(((VolInfo *)0)->driveType) == 4 && offsetof(VolInfo, volumeName) == 0x04 && sizeof(((VolInfo *)0)->volumeName) == 0x40 &&
+	offsetof(VolInfo, volumeSerialNumber) == 0x44 && sizeof(((VolInfo *)0)->volumeSerialNumber) == 4 &&
+	offsetof(VolInfo, fileSystemName) == 0x48 && sizeof(((VolInfo *)0)->fileSystemName) == 0x40);
 
-bf GetVolInfo(const ch *rootPath, TDriveInfo *info);
-void AccumulateDirectoryTreeStats(ch *searchPattern, s4 *directoryCount, s4 *fileCount, DWORD *fileSizeSum);
+bf GetVolInfo(const ch *rootPath, VolInfo *info);
+void CountFiles(const ch *path, s4 &directoryCount, s4 &fileCount, DWORD &fileSizeSum);
 
-#if DUNE_PATCH <= 103
+#if DUNE_PATCH > 103
+#define kVolumeCheckEntryCount 4
+#elif DUNE_PATCH == 103
+#define kVolumeCheckEntryCount 3
+#else
+#define kVolumeCheckEntryCount 1
+#endif
+#define kVolumeTotalBytesThreshold 665600UL
+
 struct TVolumeStats {
 	s4 fileCount;
 	s4 directoryCount;
@@ -34,44 +42,31 @@ struct TVolumeStats {
 
 struct TVolumeCheck {
 	ch marker[8];
-#if DUNE_PATCH <= 102
-	TVolumeStats entry;
-#else
-	TVolumeStats entries[3];
-#endif
+	TVolumeStats entries[kVolumeCheckEntryCount];
 };
 
-// 1.03: 0x004E92D0
+// 0x004EB3B0 The contents of each accepted disc, up to 1.03. The released executables have the real numbers here; unused entries are -1.
+// 1.06 keeps the table but never reads it.
 TVolumeCheck gVolumeCheck =
 {
 	{ '$', 'D', '!', 'f', '8', 'q', '#', '$' },
-#if DUNE_PATCH <= 102
-	{ -1, -1, 0xFFFFFFFF }
-#else
-	{ { -1, -1, 0xFFFFFFFF }, { -1, -1, 0xFFFFFFFF }, { -1, -1, 0xFFFFFFFF } }
+	{
+		{ -1, -1, 0xFFFFFFFF },
+#if DUNE_PATCH > 102
+		{ -1, -1, 0xFFFFFFFF },
+		{ -1, -1, 0xFFFFFFFF },
 #endif
-};
-#else
-#define kVolumeTotalBytesThreshold 665600UL
-
-// 0x004EB3B0 The text "$D!f8q#$" and 48 bytes of 0xFF; never referenced.
-u1 gVolCheckUnknown004EB3B0[] =
-{
-	'$', 'D', '!', 'f', '8', 'q', '#', '$',
-	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
-	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
-	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
-	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
-	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
-	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
-};
+#if DUNE_PATCH > 103
+		{ -1, -1, 0xFFFFFFFF },
 #endif
+	}
+};
 
 // 0x004A61D0
 bf VolumeCheck(void)
 {
 	ch drives[MAX_PATH];
-	TDriveInfo info;
+	VolInfo info;
 
 	if (GetLogicalDriveStrings(sizeof(drives), drives) == 0) {
 		return false;
@@ -100,9 +95,9 @@ bf VolumeCheck(void)
 					} else {
 						strcpy(drives, driveRoot);
 						strcat(drives, "*");
-						AccumulateDirectoryTreeStats(drives, &directoryCount, &fileCount, &fileSizeSum);
+						CountFiles(drives, directoryCount, fileCount, fileSizeSum);
 #if DUNE_PATCH <= 102
-						if (directoryCount != gVolumeCheck.entry.directoryCount || fileCount != gVolumeCheck.entry.fileCount || fileSizeSum != gVolumeCheck.entry.fileSizeSum) return false;
+						if (directoryCount != gVolumeCheck.entries[0].directoryCount || fileCount != gVolumeCheck.entries[0].fileCount || fileSizeSum != gVolumeCheck.entries[0].fileSizeSum) return false;
 						return true;
 #else
 #if DUNE_PATCH == 103
@@ -130,7 +125,7 @@ bf VolumeCheck(void)
 }
 
 // 0x004A637C
-bf GetVolInfo(const ch *rootPath, TDriveInfo *info)
+bf GetVolInfo(const ch *rootPath, VolInfo *info)
 {
 	DWORD fileSystemFlags;
 	DWORD maximumComponentLength;
@@ -145,25 +140,25 @@ bf GetVolInfo(const ch *rootPath, TDriveInfo *info)
 }
 
 // 0x004A63D5
-void AccumulateDirectoryTreeStats(ch *searchPattern, s4 *directoryCount, s4 *fileCount, DWORD *fileSizeSum)
+void CountFiles(const ch *path, s4 &directoryCount, s4 &fileCount, DWORD &fileSizeSum)
 {
 	WIN32_FIND_DATA findData;
-	HANDLE findHandle = FindFirstFile(searchPattern, &findData);
+	HANDLE findHandle = FindFirstFile(path, &findData);
 	while (findHandle != INVALID_HANDLE_VALUE) {
 		if (findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
 			if (strcmpi(findData.cFileName, ".") && strcmpi(findData.cFileName, "..")) {
 				ch childPattern[MAX_PATH];
-				(*directoryCount)++;
+				directoryCount++;
 				/// #BUG A long subdirectory path can overflow childPattern before the recursive search.
-				strcpy(childPattern, searchPattern);
+				strcpy(childPattern, path);
 				childPattern[strlen(childPattern) - 1] = '\0';
 				strcat(childPattern, findData.cFileName);
 				strcat(childPattern, "\\*");
-				AccumulateDirectoryTreeStats(childPattern, directoryCount, fileCount, fileSizeSum);
+				CountFiles(childPattern, directoryCount, fileCount, fileSizeSum);
 			}
 		} else {
-			(*fileCount)++;
-			*fileSizeSum += findData.nFileSizeLow;
+			fileCount++;
+			fileSizeSum += findData.nFileSizeLow;
 		}
 		if (!FindNextFile(findHandle, &findData)) {
 			break;

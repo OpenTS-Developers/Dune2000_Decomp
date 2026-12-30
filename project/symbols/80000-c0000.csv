@@ -345,8 +345,8 @@ fd099e68-c5a8-d8f1-32a6-545ae736372d,?GetTextString@@YAPBDIE@Z,,62d3438d-ea4a-cd
 7643b4eb-ed8f-c37b-a54d-0ef3c167c8db,?UnitTurnBarrelTowards@@YAXPAUTUnit@@E@Z,,3c3ef649-561b-2666-be9d-bbdaaf0e7059,0x93f40,external,function,0x8b,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4939
 76bdc683-7c91-576a-271f-80f75ed59f07,?StaySelected@@YAXPAVCListBox@@@Z,,dde706d0-f580-de36-9994-9eea8854090b,0x910d0,external,function,0x12d,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4893
 77072be9-102a-4071-8849-68549a12c736,_gethostbyname@4,,79b10160-d043-8ae7-021a-4bdfe37f7409,0xa6536,external,function,0x6,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:5111
-775d0d22-7efe-2e7e-e659-ce46c00bbea1,?AccumulateDirectoryTreeStats@@YAXPADPAH1PAK@Z,AccumulateDirectoryTreeStats,22c17fb8-eb43-3d10-7ae8-67be59108efb,0xa63d5,external,function,0x130,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:5102
-77864070-4e44-0a1c-9bbb-2c699bba5517,?GetVolInfo@@YAEPBDPAUTDriveInfo@@@Z,,22c17fb8-eb43-3d10-7ae8-67be59108efb,0xa637c,external,function,0x59,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:5101
+775d0d22-7efe-2e7e-e659-ce46c00bbea1,?CountFiles@@YAXPBDAAH1AAK@Z,,22c17fb8-eb43-3d10-7ae8-67be59108efb,0xa63d5,external,function,0x130,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:5102
+77864070-4e44-0a1c-9bbb-2c699bba5517,?GetVolInfo@@YAEPBDPAUVolInfo@@@Z,,22c17fb8-eb43-3d10-7ae8-67be59108efb,0xa637c,external,function,0x59,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:5101
 77e25f15-ec78-788d-73e2-9605700c5269,?GetStringInit@@YAPADPBD@Z,,62d3438d-ea4a-cd07-ea75-8642161cdb4b,0x8e5b0,external,function,0x7b,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4868
 7a66bbba-ab53-bcf8-3d94-be551a42ba53,_sendto@24,,79b10160-d043-8ae7-021a-4bdfe37f7409,0xa655a,external,function,0x6,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:5117
 7bc69182-833b-af01-1ec5-dc7ba81a5109,?WigNetError@@YAXXZ,,dde706d0-f580-de36-9994-9eea8854090b,0x93190,external,function,0x2b,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4933

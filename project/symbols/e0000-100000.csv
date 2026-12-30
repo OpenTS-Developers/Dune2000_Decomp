@@ -1845,7 +1845,7 @@ c330812e-4a00-5f62-94d2-2420dd5bdcd6,??_C@_06FOBP@?$CFs?$;M?5?$CFs?$AA@,,6399448
 9c7a572c-bff4-598d-903e-e99c0b5aca1c,?gSetupUnknown004E421C@@3HA,gSetupUnknown004E421C,18b1294c-4711-58a1-97bd-593938a87181,0xe421c,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:4461
 bd74ac83-2dd6-5143-b716-141a20ea84ff,?gModelUnknown004E3AF8@@3MA,gModelUnknown004E3AF8,8a944779-cddd-5554-8c44-1c1bc7b9fc70,0xe3af8,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:4461
 f61be12d-04dc-57dc-bb43-89780d23ea83,?gSetupUnknown004E4218@@3HA,gSetupUnknown004E4218,18b1294c-4711-58a1-97bd-593938a87181,0xe4218,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:4461
-b35961ed-0000-4000-8000-0000000eb3b1,?gVolCheckUnknown004EB3B0@@3PAEA,gVolCheckUnknown004EB3B0,b35961ed-0000-4000-8000-00000000eb3b,0xeb3b0,external,data,0x38,,,
+b35961ed-0000-4000-8000-0000000eb3b1,?gVolumeCheck@@3UTVolumeCheck@@A,,b35961ed-0000-4000-8000-00000000eb3b,0xeb3b0,external,data,0x38,,,
 e09b8fa9-0000-4000-8000-0000000e0b00,?gMapUnknown004E0B00@@3PAHA,gMapUnknown004E0B00,e09b8fa9-2da4-5d5f-bbd7-af8be5eda419,0xe0b00,external,data,0x10,,,
 05019a45-97bc-5867-a72a-db1335df4301,?gWChatUnknown004F3D2C@@3IA,,d52d7c2e-1718-5ee3-b95d-e40bbf2b16cd,0xf3d2c,external,data,0x4,,,
 4a8f2fb4-83cf-57f1-8aba-7460ff83e7c7,?gWChatUnknown004F2938@@3PAEA,,79e1e0fd-7060-2cc3-5706-c3bc449694c0,0xf2938,external,data,0x80,,,

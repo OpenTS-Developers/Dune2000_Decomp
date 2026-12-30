@@ -1,7 +1,7 @@
 {
   "export_path": "local/ref/dune2000-102",
-  "export_id": "8c7f6731686797649eaeae624a7a87126cc108eeab0db4adc9a2ba00b0587975",
-  "mapping_digest": "29824bd7aea86f47cd3e27d7b41e9a34d260dec76e872e28c2d39bdc71be1b6f",
+  "export_id": "6449ae99008e8f47fdb7e09bd3144df850d7ed648a7b080d0fa37ac4fbea7df9",
+  "mapping_digest": "1792d3f4d956846abb978decbc79c5cb284815047c01895c15541772e5119856",
   "project_snapshot_digest": null,
   "native_cli": "local/tools/diffzilla/bin/diffzilla.exe",
   "native_cli_sha256": "c8f22dc02281bfd9125601d8da2daba56f401d00231eb761d5ce1c6dbdfa03bc",
