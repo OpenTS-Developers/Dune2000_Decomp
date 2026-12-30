@@ -337,7 +337,11 @@ s2 ISampleManager::PlaySound(s4 sampleId, s4 pan, u4 volume, u4 firstChannel, u4
 	if (fDriver == NULL) {
 		return -1;
 	}
+#if DUNE_PATCH <= 102
+	s4 quietestChannel = -1;
+#else
 	s2 quietestChannel = -1;
+#endif
 	u1 quietestVolume = 255;
 	if (lastChannel < firstChannel) {
 		lastChannel = firstChannel;
@@ -345,7 +349,11 @@ s2 ISampleManager::PlaySound(s4 sampleId, s4 pan, u4 volume, u4 firstChannel, u4
 	if (firstChannel >= kChannelCount || lastChannel >= kChannelCount) {
 		return -1;
 	}
+#if DUNE_PATCH <= 102
+	for (u4 channel = firstChannel; channel <= lastChannel; channel++) {
+#else
 	for (s2 channel = firstChannel; channel <= (s2)lastChannel; channel++) {
+#endif
 		HSAMPLE sample = fChannels[channel].sample;
 		if (!(AIL_sample_status(sample) & SMP_PLAYING)) {
 			PlaySample(sample, channel, sampleId, 1, pan, volume);
@@ -472,7 +480,7 @@ void PlaySoundAt(s4 sampleId, u1 x, u1 y)
 		u4 distanceX = abs(centerX - x);
 		u4 distanceY = abs(centerY - y);
 		u4 pan = kSamplePanCenter;
-		if ((s4)distanceX > halfWidth) {
+		if ((us4)distanceX > halfWidth) {
 			pan = kSamplePanCenter - distanceX * kSamplePanCenter / mapWidth;
 			if (pan < kSpatialSoundMinimumPan) {
 				pan = kSpatialSoundMinimumPan;
@@ -482,8 +490,8 @@ void PlaySoundAt(s4 sampleId, u1 x, u1 y)
 			}
 		}
 		u4 volume = kSpatialSoundNearVolume;
-		s4 distance = max(distanceX, distanceY);
-		if ((s4)distanceX > halfWidth || (s4)distanceY > halfHeight) {
+		us4 distance = max(distanceX, distanceY);
+		if ((us4)distanceX > halfWidth || (us4)distanceY > halfHeight) {
 			if (distance >= mapWidth) {
 				volume = kSpatialSoundMinimumVolume;
 			} else {
@@ -509,6 +517,11 @@ void AudioQueueInit(void)
 // 0x0046F6C0
 bf AudioQueueIsEmpty(u4 priority)
 {
+#if DUNE_PATCH <= 102
+	if (priority >= kAudioPriorityCount) {
+		DebugFatal("Sound", "Error with SFX priority %d", priority);
+	}
+#endif
 	return gAudioQueueHead[priority] == gAudioQueueTail[priority];
 }
 
@@ -843,6 +856,9 @@ void ISampleManager::SetStreamVolume(s4 volume)
 // 0x004700E0
 void OpenAudioStream(const ch *filename)
 {
+#if DUNE_PATCH <= 102
+	if (gGameState == GameStateMainLoop && gGameType != GameTypeCampaign) return;
+#endif
 	if (gSampleMgr != NULL) {
 		if ((!gSpawnedGame || gMusicFound) && (gMusicFound || FileExistsOnCD(filename) || CheckForCD(NULL, true))) {
 			if (gSampleMgr->OpenStream(filename)) {

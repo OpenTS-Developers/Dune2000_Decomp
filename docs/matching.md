@@ -1,7 +1,16 @@
 # Notes on matching
 
-Every compared function matches, and all code and data in the linked executable stand at their original addresses. `ws compare dune2000` gives the current
+All compared functions of 1.06 match, and all code and data in the linked executable stand at their original addresses. `ws compare dune2000` gives the current
 figures. The only bytes that differ from `DUNE2000.DAT` are time stamps: 4 in the file header and 72 in the resources.
+
+## File names and borders from 1.02
+
+The US version of 1.02 was linked in one alphabetical list of files, so it shows between which names a file stood.
+
+- `wchat`, `network` and `surferror` fit their places there. The names are ours.
+- `patch.cpp` holds only the ATL implementation. In 1.02 that code stands between `particle` and `pathfind`, away from `wchat`. The name fits the place, and
+  nothing else supports it.
+- `FileFatal` stands with the functions of `error.cpp`, apart from the rest of `file.cpp`.
 
 ## Declarations count
 
@@ -25,7 +34,7 @@ executable still decide which copy of a merged function stays, and the order of 
 ## Order of uninitialized variables
 
 VC5 places the uninitialized variables of a file by a hash of their names, and variables with `= 0` or `= {0}` after them in source order. The first variables of
-`setup.cpp` and `wonline.cpp` were uninitialized in the original, and most of our names for them do not have the right hash. `bss_suffixes.toml` gives each
+`setup.cpp` and `wchat.cpp` were uninitialized in the original, and most of our names for them do not have the right hash. `bss_suffixes.toml` gives each
 of these names a suffix that has it. The build passes the suffixes as options and takes them out of the objects again, so the source, the map and the
 comparison show the plain names. When you rename one of these variables, its entry has to change too. With the original name it would need no entry.
 

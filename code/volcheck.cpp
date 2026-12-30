@@ -25,6 +25,33 @@ LAYOUT_CHECK(DriveInfoLayoutCheck, sizeof(TDriveInfo) == 0x88 && offsetof(TDrive
 bf GetVolInfo(const ch *rootPath, TDriveInfo *info);
 void AccumulateDirectoryTreeStats(ch *searchPattern, s4 *directoryCount, s4 *fileCount, DWORD *fileSizeSum);
 
+#if DUNE_PATCH <= 103
+struct TVolumeStats {
+	s4 fileCount;
+	s4 directoryCount;
+	DWORD fileSizeSum;
+};
+
+struct TVolumeCheck {
+	ch marker[8];
+#if DUNE_PATCH <= 102
+	TVolumeStats entry;
+#else
+	TVolumeStats entries[3];
+#endif
+};
+
+// 1.03: 0x004E92D0
+TVolumeCheck gVolumeCheck =
+{
+	{ '$', 'D', '!', 'f', '8', 'q', '#', '$' },
+#if DUNE_PATCH <= 102
+	{ -1, -1, 0xFFFFFFFF }
+#else
+	{ { -1, -1, 0xFFFFFFFF }, { -1, -1, 0xFFFFFFFF }, { -1, -1, 0xFFFFFFFF } }
+#endif
+};
+#else
 #define kVolumeTotalBytesThreshold 665600UL
 
 // 0x004EB3B0 The text "$D!f8q#$" and 48 bytes of 0xFF; never referenced.
@@ -38,6 +65,7 @@ u1 gVolCheckUnknown004EB3B0[] =
 	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
 	0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
 };
+#endif
 
 // 0x004A61D0
 bf VolumeCheck(void)
@@ -54,10 +82,15 @@ bf VolumeCheck(void)
 			if (driveType == DRIVE_CDROM) {
 				GetVolInfo(driveRoot, &info);
 				if (strcmp(info.volumeName,"DUNE2000") == 0) {
+#if DUNE_PATCH == 103
+					s4 i;
+#endif
 					s4 fileCount = 0;
 					s4 directoryCount = 0;
 					DWORD fileSizeSum = 0;
+#if DUNE_PATCH > 102
 					bf checkResult = false;
+#endif
 					if (strcmpi(info.fileSystemName, "CDFS") != 0) {
 						return false;
 					}
@@ -68,12 +101,25 @@ bf VolumeCheck(void)
 						strcpy(drives, driveRoot);
 						strcat(drives, "*");
 						AccumulateDirectoryTreeStats(drives, &directoryCount, &fileCount, &fileSizeSum);
+#if DUNE_PATCH <= 102
+						if (directoryCount != gVolumeCheck.entry.directoryCount || fileCount != gVolumeCheck.entry.fileCount || fileSizeSum != gVolumeCheck.entry.fileSizeSum) return false;
+						return true;
+#else
+#if DUNE_PATCH == 103
+						for (i = 0; i < 3; i++) {
+							if (directoryCount == gVolumeCheck.entries[i].directoryCount && fileCount == gVolumeCheck.entries[i].fileCount && fileSizeSum == gVolumeCheck.entries[i].fileSizeSum) {
+								checkResult = true;
+							}
+						}
+#else
 						if (fileSizeSum > kVolumeTotalBytesThreshold) {
 							checkResult = true;
 						} else {
 							checkResult = false;
 						}
+#endif
 						return checkResult;
+#endif
 					}
 				}
 			}

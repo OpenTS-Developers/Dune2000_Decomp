@@ -419,12 +419,12 @@ psx_va,psx_bytes,pc_va,module,function,evidence
 0x800539CC,2400,0x453B90,mission,HandleCondition,Name lead
 0x8005432C,1208,0x454120,mission,HandleEvent,Name lead
 0x800547E4,264,0x455480,mission,RevealConcealedSurvivor,Inferred
-0x8005491C,8,0x45CDA0,order,ProcessMiscOrderQueue,Name lead
-0x80054924,348,0x45D120,order,ProcessOrderQueue,Name lead
-0x80054A80,216,0x45D230,order,DoOrders,Name lead
-0x80054B58,292,0x45BF00,order,SubmitModelOrder,Inferred
-0x80054C8C,704,0x45B9B0,order,AddOrderQueueEntry,Inferred
-0x80054FC8,144,0x45A670,order,DestroyOrderQueue,Inferred
+0x8005491C,8,0x45CDA0,network,ProcessMiscOrderQueue,Name lead
+0x80054924,348,0x45D120,network,ProcessOrderQueue,Name lead
+0x80054A80,216,0x45D230,network,DoOrders,Name lead
+0x80054B58,292,0x45BF00,network,SubmitModelOrder,Inferred
+0x80054C8C,704,0x45B9B0,network,AddOrderQueueEntry,Inferred
+0x80054FC8,144,0x45A670,network,DestroyOrderQueue,Inferred
 0x80055058,188,0x428C30,display,GetCellOwnershipStatus,Inferred
 0x80059B1C,1080,0x4285C0,display,HandleBuildingPlacement,Name lead
 0x80059F54,1276,0x4288D0,display,HandleConcretePlacement,Name lead

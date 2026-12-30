@@ -1,0 +1,139 @@
+schema_version = 1
+original = "../../../../../local/originals/dune2000-103/DUNE2000_103.DAT"
+source_root = "../../.."
+rebuilt_root = "../../../../../local/build/dune2000-103/native/objects"
+library_paths = [
+    "../../../../../local/toolchains/vc5/DEVSTUDIO/VC/LIB/DXGUID.LIB",
+    "../../../../../local/toolchains/vc5/DEVSTUDIO/VC/LIB/UUID.LIB",
+]
+
+[units."f3a519fc-eba9-40c3-9db9-1a26de1d9880"]
+object_path = "code/moviecode/ahandle.obj"
+
+[units."3d3ddf77-dffd-8361-fa78-265b5562f240"]
+object_path = "code/moviecode/assert.obj"
+
+[units."eeaa4788-7173-3556-0ea4-c94979906fed"]
+object_path = "code/moviecode/audio.obj"
+
+[units."4e8ed71c-e446-db60-0a50-984d1b57b935"]
+object_path = "code/moviecode/bitblit.obj"
+
+[units."4f4ffefe-3cd4-67b9-b548-1f3b7c43a0c5"]
+object_path = "code/moviecode/buffer.obj"
+
+[units."ec796107-c086-569c-de08-0a9d2effa3d9"]
+object_path = "code/moviecode/clear.obj"
+
+[units."3b9cb77d-0156-510e-8306-5c51dddf04d5"]
+object_path = "code/moviecode/ddstuff.obj"
+
+[units."197df1c0-1454-49c4-97be-4adc1b6fdd67"]
+object_path = "code/moviecode/ddstuff2.obj"
+
+[units."72130920-cf65-0cf7-c88f-75c21dab2d0b"]
+object_path = "code/moviecode/gametime.obj"
+
+[units."e364eb3a-5477-56c8-8345-7632dd6a1828"]
+object_path = "code/moviecode/gbuffer.obj"
+
+[units."52d48724-92fa-5f00-9a06-be80355880f3"]
+object_path = "code/moviecode/ipaddr.obj"
+
+[units."eb21c2d0-e8de-aed0-f639-53b5fb08b79b"]
+object_path = "code/moviecode/monochrm.obj"
+
+[units."2362c696-58fa-483a-8b4b-17d5eb97a2ff"]
+object_path = "code/moviecode/movies.obj"
+
+[units."86e67447-1ec4-0415-2975-c021c2bfb19f"]
+object_path = "code/moviecode/option.obj"
+
+[units."89e95003-fe53-550e-b2aa-d8c563d69422"]
+object_path = "code/moviecode/packets.obj"
+
+[units."b87863e5-a7ef-ad5a-26d0-6ff9a070a572"]
+object_path = "code/moviecode/palette.obj"
+
+[units."1b51d8e4-f83b-b3ec-4559-0fa042a1fb77"]
+object_path = "code/moviecode/scale.obj"
+
+[units."023f83fc-e44b-25e2-d7a8-26e106ac8d3c"]
+object_path = "code/moviecode/soscodec.obj"
+
+[units."d3df5a3d-34cf-59e1-83c5-ceecc94bc0b6"]
+object_path = "code/moviecode/unvqtbla.obj"
+
+[units."9c6d4d89-3dd5-661b-e54e-f6c21654ba8d"]
+object_path = "code/moviecode/unvqtblc.obj"
+
+[units."e752ed6a-37cb-5461-b431-a86ea46a3823"]
+object_path = "code/moviecode/vqa.obj"
+
+[units."56c3cb33-a5fc-01f9-5067-a01b58c35e6d"]
+object_path = "code/moviecode/wnd_file.obj"
+
+[units."16f74509-9d2f-52d3-a0b2-7cf4d8168ca1"]
+object_path = "code/networkcode/connect.obj"
+
+[units."69133775-5a23-d9d7-074c-c4531960f71b"]
+object_path = "code/networkcode/field.obj"
+
+[units."0e7451e3-7293-b0c0-b836-cb5bf9d623d0"]
+object_path = "code/networkcode/packet.obj"
+
+[units."323c9b32-c348-5d19-bf60-0777ed23a7ed"]
+object_path = "code/networkcode/patch.obj"
+
+[units."c4304450-4af6-50e4-884e-d357daf4a2fb"]
+object_path = "code/networkcode/wchat.obj"
+
+[units."b5e0dafa-d036-e82f-3ec4-4bfc2ef5e2b9"]
+object_path = "code/vqalib/audio.obj"
+
+[units."462a2474-57dc-ecf4-1c5e-8f6d39da4d34"]
+object_path = "code/vqalib/buffer_.obj"
+
+[units."1c09496a-b0af-8a2d-2dbc-c89c72ab3d82"]
+object_path = "code/vqalib/config.obj"
+
+[units."ba93410a-331c-96c7-30d8-afe6bed052cb"]
+object_path = "code/vqalib/drawer.obj"
+
+[units."7b613353-c5b9-ce2b-3f93-2bae46ef7b40"]
+object_path = "code/vqalib/dstream.obj"
+
+[units."3529b40b-e639-a7c9-ba80-6ff69b88dcd7"]
+object_path = "code/vqalib/loader.obj"
+
+[units."f9a7d62f-f62c-4494-9f26-9149423c10bd"]
+object_path = "code/vqalib/task.obj"
+
+[units."e93b24e9-976a-8bd1-f367-1b34f0208852"]
+object_path = "code/vqalib/timer.obj"
+
+[units."cb2148b6-14aa-a186-737a-63ddac3f89b8"]
+object_path = "code/vqalib/unvq.obj"
+
+[units."8b64ec40-7dc3-46b5-9388-55e51e7d181c"]
+object_path = "code/vqalib/unvqtran.obj"
+
+[units."115ea7aa-5efb-9193-00c7-7b2a20fca130"]
+object_path = "code/vqalib/unvqbuff.obj"
+
+[units."e9e00fed-db2e-579a-9280-59364dff4d34"]
+object_path = "code/vqm/vqlcwunc.obj"
+
+[units."7f15e558-c54d-5087-9bc0-35e99cad286e"]
+object_path = "code/vqm/vqaudunz.obj"
+
+[build]
+run_in = "../../../../.."
+command = '.\ws.cmd build dune2000-103'
+object_command = '.\ws.cmd unit dune2000-103 {object_name} --into-build'
+timeout_minutes = 60
+
+[linked]
+image_path = "../../../../../local/build/dune2000-103/native/Dune2000.exe"
+map_path = "../../../../../local/build/dune2000-103/native/Dune2000.map"
+inputs_path = "../../../../../local/build/dune2000-103/native/link-inputs.json"

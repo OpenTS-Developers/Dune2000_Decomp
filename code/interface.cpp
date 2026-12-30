@@ -18,13 +18,13 @@
 #include "memory.h"
 #include "mission.h"
 #include "moviecode/ddstuff.h"
-#include "networkcode/wonline.h"
+#include "networkcode/wchat.h"
 #include "side.h"
 #include "sound.h"
 #include "uimanager.h"
 #include "wignet.h"
 #include "winmain.h"
-#include "order.h"
+#include "network.h"
 #include "uiobject.h"
 #include "world.h"
 #include "display.h"
@@ -337,7 +337,11 @@ CInterface::CInterface(const ch *menuName, s2 stackIndex)
 	}
 	gMouseCursorId = 0;
 	if (strcmp(fMenuName, "ABORTING") && strcmp(fMenuName, "WIN") && strcmp(fMenuName, "LOSE") &&
+#if DUNE_PATCH <= 102
+		strcmp(fMenuName, "LOADING") && strcmp(fMenuName, "DOWNLOADING_RESULTS") &&
+#else
 		strcmp(fMenuName, "LOADING") && strcmp(fMenuName, "DOWNLOADING_RESULTS") && strcmp(fMenuName, "DOWNLOADING_RESULTX") &&
+#endif
 		strcmp(fMenuName, "ENTERING_ONLINE") && strcmp(fMenuName, "FOUND_PLAYERS") && strcmp(fMenuName, "NOT_ALL_FOUND") &&
 		strcmp(fMenuName, "FAILED_MP_CONNECT"))
 		fNonTransitionMenu = 1;
@@ -1825,6 +1829,9 @@ void CInterface::ParseCommands(ch *line, CUIObject *object, ch *debug)
 		ch arg3[200];
 		ch arg2[200];
 		ch command[200];
+#if DUNE_PATCH <= 102
+		bf unknownCommand = true;
+#endif
 		arg3[0] = 0;
 		arg2[0] = 0;
 		arg1[0] = 0;
@@ -1838,6 +1845,9 @@ void CInterface::ParseCommands(ch *line, CUIObject *object, ch *debug)
 		GetStringFromLine(line, 0, command);
 		for (u1 i = 0; i < ARRAY_SIZE(gUICommandDescriptors); i++) {
 			if (!strcmp(command, gUICommandDescriptors[i].commandName)) {
+#if DUNE_PATCH <= 102
+				unknownCommand = false;
+#endif
 				if (gUICommandDescriptors[i].executeOnLoad) {
 					object->HandleCommand(gUICommandDescriptors[i].id, arg1, arg2, arg3, this);
 				} else {
@@ -1845,6 +1855,13 @@ void CInterface::ParseCommands(ch *line, CUIObject *object, ch *debug)
 				}
 			}
 		}
+#if DUNE_PATCH <= 102
+		if (unknownCommand) {
+			ch buffer[200];
+			sprintf(buffer, "UI command {%s} is unknown -%s-, and was ignored.\n", line, debug);
+			OutputDebugString(buffer);
+		}
+#endif
 	}
 }
 
@@ -1858,7 +1875,9 @@ bf CInterface::Draw(TImage *image)
 		UpdateINetScreen();
 	if (fIsCreditsMenu && gUIMgr->fMenus[gUIMgr->fCurrentMenu] == this && !gUIMgr->fInputBlocked) {
 		SetMouseState(false);
+#if DUNE_PATCH > 102
 		FlagToRedraw();
+#endif
 	} else if (gUIMgr->fMenus[gUIMgr->fCurrentMenu] == this &&
 		(!strcmp("GAMEMESSAGE", fMenuName) || !strcmp("PAGE_INGAME", fMenuName))) {
 		SetMouseState(false);
@@ -1916,7 +1935,11 @@ bf CInterface::Draw(TImage *image)
 		}
 	}
 	for (i = 0; i < ARRAY_SIZE(fTextBoxes); i++) {
+#if DUNE_PATCH <= 102
+		if (fTextBoxes[i] && fTextBoxes[i]->GetfRedrawPending()) {
+#else
 		if (fTextBoxes[i] && fTextBoxes[i]->GetfRedrawPending() && strcmpi("tooltip", fTextBoxes[i]->GetfUniqueName())) {
+#endif
 			fTextBoxes[i]->Draw(image, &rect);
 			drawn = true;
 		}
@@ -1954,18 +1977,22 @@ bf CInterface::Draw(TImage *image)
 		CCheckBox *crate = gUIMgr->FindCheckBox("crateCheck", this);
 		if (crate)
 			crate->Draw(image, &rect);
+#if DUNE_PATCH > 102
 		for (i = 0; i < ARRAY_SIZE(fTextBoxes); i++) {
 			if (fTextBoxes[i] && fTextBoxes[i]->GetfRedrawPending() && !strcmpi("tooltip", fTextBoxes[i]->GetfUniqueName()))
 				fTextBoxes[i]->Draw(image, &rect);
 		}
+#endif
 		return true;
 	}
+#if DUNE_PATCH > 102
 	for (i = 0; i < ARRAY_SIZE(fTextBoxes); i++) {
 		if (fTextBoxes[i] && fTextBoxes[i]->GetfRedrawPending() && !strcmpi("tooltip", fTextBoxes[i]->GetfUniqueName())) {
 			fTextBoxes[i]->Draw(image, &rect);
 			drawn = true;
 		}
 	}
+#endif
 	return drawn;
 }
 

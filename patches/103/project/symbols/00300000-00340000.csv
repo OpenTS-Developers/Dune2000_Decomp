@@ -1,0 +1,7 @@
+id,name,display_name,contribution,rva,binding,kind,size,type,catalog,provenance,absolute_value
+12567ee9-58d6-d5ee-3b32-8ff89839335c,?gOrdosRadarImageName@@3PADA,gOrdosRadarImageName,13f29505-69b8-57e2-8e75-2cc08c267285,0x3027b0,external,data,0x1c2,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15339,
+9b523ed4-aac3-6c9a-c24b-96475983690c,?gCosValues@@3PAY0CAA@HA,,4b37e5e7-7fea-5da6-9244-b7a81aea4132,0x302978,external,data,0x10000,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15333,
+dcb1c7d5-2e93-3da9-42e1-44a2d0219783,?gBuildupArtFrames@@3PAEA,,9d00abe4-26c2-5cac-adca-ec5c0d6fbb19,0x312978,external,data,0x64,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15335,
+fb3aeea9-c342-6240-8e9b-3233510000c5,?gBulletElements@@3PAY0CA@PAUTImage@@A,,e4458154-11fb-5c24-8857-3e0963121016,0x3129e0,external,data,0x2000,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15337,
+61e25af5-722f-1f89-5604-2c10216bcd85,?gBuildingAnimationImages@@3PAY0CK@PAUTImage@@A,,9b91b0d2-bc76-5b30-9d79-e515d78fdc51,0x3149e0,external,data,0x41a0,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15329,
+87bd1ec8-a2a0-311f-9750-7873431f72cf,?gUnitElements@@3PAY1CD@CA@PAUTImage@@A,,6eb7bde0-9fb0-5629-ac7e-5dbbdcc517be,0x318b80,external,data,0x62700,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15331,

@@ -1,0 +1,9 @@
+{
+  "export_path": "local/ref/dune2000-103",
+  "export_id": "8d1ef5d6fa449c1f0be3d8f6f21be78834125d61fa018fcca07b1ef9f39ba45f",
+  "mapping_digest": "c76ef8c07d5813f82ed495771db34b46b9eed4e5613564688c04a3e5a8acf4fd",
+  "project_snapshot_digest": null,
+  "native_cli": "local/tools/diffzilla/bin/diffzilla.exe",
+  "native_cli_sha256": "c8f22dc02281bfd9125601d8da2daba56f401d00231eb761d5ce1c6dbdfa03bc",
+  "note": "Current reference selector. History is in git."
+}

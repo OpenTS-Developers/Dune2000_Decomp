@@ -25,7 +25,7 @@
 #include "winmain.h"
 #include "world.h"
 #include "image.h"
-#include "order.h"
+#include "network.h"
 #include "uiobject.h"
 #include "unit.h"
 

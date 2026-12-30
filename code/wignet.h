@@ -17,7 +17,9 @@
 #define kWignetMemberNameBytes 128
 #define kWignetSessionNameBytes 1024
 
+#if DUNE_PATCH > 102
 class UDPInterfaceClass;
+#endif
 
 struct TWignetNetworkType {
 	TWignetNetworkType *fNext;
@@ -45,6 +47,9 @@ struct TWignetBufferNode {
 enum eWignetMessageType {
 	WIGNET_SESSION_LOST = 10,
 	WIGNET_MEMBER_REMOVED = 20,
+#if DUNE_PATCH <= 102
+	WIGNET_VERSION_ERROR = 30,
+#endif
 	WIGNET_TEMP_BUFFER_READY = 40,
 	WIGNET_TEMP_PACKET = 50,
 	WIGNET_HOST_CHANGED = 60,
@@ -71,7 +76,9 @@ enum eNetworkType {
 	WIGNET_INET = 2,
 	WIGNET_SERIAL = 3,
 	WIGNET_PIX = 4,
+#if DUNE_PATCH > 102
 	WIGNET_UDP = 5,
+#endif
 	WIGNET_COUNT = 5
 };
 
@@ -107,12 +114,17 @@ public:
 	bf EnterSession(void);
 	TWignetNetMessage *GetNetMessage(void);
 	s4 SendNetMessage(void *address, void *messageBytes, s4 size, s4 sendFlags);
+#if DUNE_PATCH <= 102
+	s4 SendVersionError(DPID *from);
+#endif
 	bf StoreInTempBuffer(const TWignetTempPacketView *packet);
 	s4 ShowFailMessage(s4 id, const ch *msg);
 	s4 LoadFailString(s4 id, ch *buffer, s4 buflen);
+#if DUNE_PATCH > 102
 	void InitUDP(void);
 	void AddMember(const ch *name, DPID id);
 	void RemoveMember(DPID id);
+#endif
 
 public:
 	bf fHostSession;
@@ -152,11 +164,13 @@ public:
 	DWORD dwParity;
 	DWORD dwFlowControl;
 	LPDIRECTPLAY DirectPlayIa;
-	LPDIRECTPLAY3A DirectPlay3Ia;
+	LPDIRECTPLAY3A fDirectPlayIa;
 	DPSESSIONDESC2 SessionDesc;
 	LPDIRECTPLAYLOBBY DirectPlayLobbyIa;
 	LPDIRECTPLAYLOBBY2 DirectPlayLobby2Ia;
+#if DUNE_PATCH > 102
 	UDPInterfaceClass *UDP;
+#endif
 };
 
 #endif

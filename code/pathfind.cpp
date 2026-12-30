@@ -1036,7 +1036,7 @@ POINT *RemoveAdjacentPathDetours(POINT square, POINT *points, u4 *count)
 		first++;
 		middle++;
 		last++;
-		if (last - points >= (s4)*count) {
+		if (last - points >= (us4)*count) {
 			return points;
 		}
 	}
@@ -1112,7 +1112,7 @@ POINT *StraightenPathCorners(POINT square, TUnit *unit, u1 side,
 		first++;
 		middle++;
 		last++;
-		if (last - points >= (s4)count) {
+		if (last - points >= (us4)count) {
 			break;
 		}
 	}

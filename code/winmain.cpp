@@ -15,12 +15,14 @@
 #include "memory.h"
 #include "moviecode/ddstuff.h"
 #include "moviecode/gbuffer.h"
-#include "networkcode/wonline.h"
+#include "networkcode/wchat.h"
 #include "uimanager.h"
 #include "wignet.h"
-#include "dderror.h"
+#include "surferror.h"
+#if DUNE_PATCH > 102
 #include "networkcode/connect.h"
-#include "order.h"
+#endif
+#include "network.h"
 #include "file.h"
 
 #include <ctype.h>
@@ -286,19 +288,21 @@ const ch *GetFailureMessage(s4 index)
 
 LAYOUT_CHECK(WindowInputLayoutCheck, offsetof(CUIManager, fReplacementMode) == 0x110 && sizeof(((CUIManager *)0)->fReplacementMode) == 4 &&
 	offsetof(CUIManager, fInputBlocked) == 0x11D && sizeof(((CUIManager *)0)->fInputBlocked) == 1 &&
-	sizeof(POINT) == 8 && sizeof(PAINTSTRUCT) == 0x40 && offsetof(Wignet, UDP) == 0x15DC);
+	sizeof(POINT) == 8 && sizeof(PAINTSTRUCT) == 0x40);
 
 // 0x004A31D0
 LRESULT CALLBACK Main_Window_Procedure(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	gWindowLeftDoubleClick = false;
 	gWindowKeyDown = false;
+#if DUNE_PATCH > 102
 	if (gWigNet != NULL && gWigNet->UDP != NULL && message == gWigNet->UDP->Protocol_Event_Message()) {
 		if (gWigNet->UDP->Message_Handler(window, message, wParam, lParam)) {
 			return DefWindowProc(window, message, wParam, lParam);
 		}
 		return 0;
 	}
+#endif
 	switch (message) {
 	case WM_ERASEBKGND:
 		if (PrimarySurfaceResetPending) {
@@ -336,7 +340,11 @@ LRESULT CALLBACK Main_Window_Procedure(HWND window, UINT message, WPARAM wParam,
 				ch output[80];
 				wsprintf(output, "Key %d pressed - out of range for array\n", wParam);
 				OutputDebugString(output);
+#if DUNE_PATCH <= 102
+			} else {
+#else
 			} else if (!gKeysHeld[wParam] || wParam == VK_UP || wParam == VK_DOWN) {
+#endif
 				gKeysHeld[wParam] = true;
 				gKeyPressPending[wParam] = true;
 			}
@@ -368,7 +376,18 @@ LRESULT CALLBACK Main_Window_Procedure(HWND window, UINT message, WPARAM wParam,
 	case WM_SYSCOMMAND:
 		/// #BUG Compares the full wParam without masking the low four bits.
 		switch (wParam) {
+#if DUNE_PATCH <= 102
+		default:
+			OutputDebugString("Other SYSCOMMAND\n");
+			break;
+		case SC_MAXIMIZE:
+			OutputDebugString("MAXIM\n");
+			break;
+#endif
 		case SC_MINIMIZE:
+#if DUNE_PATCH <= 102
+			OutputDebugString("MINIMISE\n");
+#endif
 			break;
 		case SC_SCREENSAVE:
 			return 0;
@@ -434,16 +453,37 @@ LRESULT CALLBACK Main_Window_Procedure(HWND window, UINT message, WPARAM wParam,
 		switch (wParam) {
 		case kWindowStatisticsTimerID:
 			if (gModelTimerAccountingEnabled) {
+#if DUNE_PATCH > 102
 				gModelLastSentBytes = gModelSentBytes;
 				gModelTimerAccountingSeconds++;
 				gModelSentBytes = 0;
+#endif
 				if (gModelReconnectTimerActive) {
 					gModelReconnectElapsedSeconds++;
 				}
 				gModelAccumulatedFrameCount += gTimerFrameCount;
+#if DUNE_PATCH <= 102
+				if ((s4)gModelFrameRateSampleCount >= 0) {
+#else
 				if ((s4)gModelFrameRateSampleCount >= 8) {
+#endif
 					if (gIsNetworkGame) {
+#if DUNE_PATCH <= 102
+						if (!gWigNet->fHostSession) {
+							TModelRateReportPacket packet;
+							ch buffer[100];
+							packet.packetType = eModelPacketRateReport;
+							packet.frameRate = (s4)gModelAccumulatedFrameCount / ((s4)gModelFrameRateSampleCount + 1);
+							SendNetPacket(gLastDirectPlayPlayerID, &packet, sizeof(packet), true);
+							sprintf(buffer, "Sending FR to %d \n", gLastDirectPlayPlayerID);
+							DebugLog(buffer, 0);
+						} else {
+							gOrderQueue[gSideId].reportedFrameRate = (s4)gModelAccumulatedFrameCount / ((s4)gModelFrameRateSampleCount + 1);
+							UpdateGameSpeed();
+						}
+#else
 						SendFrameRateReport((s4)gModelAccumulatedFrameCount / ((s4)gModelFrameRateSampleCount + 1));
+#endif
 					} else {
 						UpdateGameSpeed();
 					}
@@ -695,6 +735,10 @@ bf PrimarySurfaceInit(void)
 	while (!GameInFocus) {
 		WindowsMessageLoop();
 	}
+#if DUNE_PATCH <= 102
+	OutputDebugString("Set Direct Draw\n");
+	if (PrimaryVideoSurface == NULL) OutputDebugString("Will creat primary...\n");
+#endif
 	if (!(gDirectDrawFlags & PRIMARYSURFACEFLAGS_INITIALIZED)) {
 		result = DirectDrawCreate(NULL, &DirectDrawObject, NULL);
 		if (result != DD_OK) {
@@ -710,6 +754,11 @@ bf PrimarySurfaceInit(void)
 		/// #BUG Ignores the GetCaps result.
 		DirectDraw2Interface->GetCaps(&capabilities, NULL);
 		if (!(capabilities.ddsCaps.dwCaps & DDSCAPS_FLIP)) {
+#if DUNE_PATCH <= 102
+			OutputDebugString("\n***************************************************************\n");
+			OutputDebugString("WARNING: Page Flipping Not Found in Driver.\n>>>>>\nWARNING: Page Flipping Disabled.\n");
+			OutputDebugString("***************************************************************\n\n");
+#endif
 			gUseBackbuffer = false;
 		}
 	}

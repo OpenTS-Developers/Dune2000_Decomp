@@ -180,14 +180,14 @@ def console_bodies(module, kept):
     # GetBuilding tests the sentinel, active bit and record kind only. Keep the two failure returns.
     sub('world.GetBuilding*2', r'\tif \((?:side >= kMaxSides|objIndex >= kMaxUnitsPerSide)\)\n\t\tDebugFatal\([^\n]+\n', '')
     # The console returns on overflow and has no network desync report after processing the queue.
-    literal('order.AddOrderQueueEntry', '\tReportFullOrderQueue();\n\tStoreOverflowMiscOrder(order);\n', '')
+    literal('network.AddOrderQueueEntry', '\tReportFullOrderQueue();\n\tStoreOverflowMiscOrder(order);\n', '')
     # The saves start at sp+d8, leaving the same 200 bytes above the outgoing arguments. Only the diagnostic calls are absent.
-    sub('order.ProcessOrderQueue', r'(\tif \(node->order.timing < gGameTicks && gIsNetworkGame\) \{\n\t\tch buffer\[200\];\n)'
+    sub('network.ProcessOrderQueue', r'(\tif \(node->order.timing < gGameTicks && gIsNetworkGame\) \{\n\t\tch buffer\[200\];\n)'
         r'\t\tsprintf\(buffer, [^\n]+\n\t\tModelNetworkError\(buffer\);\n\t\}\n', r'\1\t}\n')
     # +7c and +ac exit on an empty queue and on reaching the end of the chain.
-    literal('order.ProcessOrderQueue', '\t\tprevious = 0;\n\t\tfor (;;) {\n\t\t\tif (!node) return;',
+    literal('network.ProcessOrderQueue', '\t\tprevious = 0;\n\t\tfor (;;) {\n\t\t\tif (!node) return;',
             '\t\tif (node == NULL) return;\n\t\tprevious = NULL;\n\t\tfor (;;) {')
-    literal('order.ProcessOrderQueue', '\t\t\tnode = node->next;', '\t\t\tnode = node->next;\n\t\t\tif (node == NULL) return;')
+    literal('network.ProcessOrderQueue', '\t\t\tnode = node->next;', '\t\t\tnode = node->next;\n\t\t\tif (node == NULL) return;')
     # Only aggregate statistics remain in TSide. Keep the buildableBuildings clear in the shared loop.
     sub('map.MarkBuildingTileData model.ModelAddBuilding model.ModelAddUnit side.UpdateDeliveries*2 '
         'side.TransferBuildingToSide side.Init*6 unit.CrushUnit*2 unit.DamageTiles*4 unit.UpdateUnit*5',
@@ -570,7 +570,7 @@ def console_bodies(module, kept):
             '\t\t\t\t\t\t\tDebugFatal("Unit.cpp", "refineryIndex out of range (1)");\n'
             '\t\t\t\t\t\t}\n', '')
     # These entry points consist of jr ra and its empty delay slot.
-    for site in ('side.TSide::LetAITakeOver', 'order.ProcessMiscOrderQueue'):  # 80048480, 8005491C
+    for site in ('side.TSide::LetAITakeOver', 'network.ProcessMiscOrderQueue'):  # 80048480, 8005491C
         owner, name = site.split('.')
         if module == owner:
             d, = [d for d in kept if d.name == name]
@@ -747,9 +747,31 @@ def score(function, va, reference):
     return min(99.999, round(100 * difflib.SequenceMatcher(None, left, right, autojunk=False).ratio(), 3))
 
 
+def current_release(text):
+    """Keep the 1.06 side of the DUNE_PATCH guards. The rules see us4 as the s4 that it is there."""
+    result, stack = [], []
+    for line in text.split('\n'):
+        word = line.strip()
+        if word.startswith('#if'):
+            keep = word.startswith('#if DUNE_PATCH >') if 'DUNE_PATCH' in word else None
+            stack.append(keep)
+            if keep is not None:
+                continue
+        elif stack and stack[-1] is not None and word == '#else':
+            stack[-1] = not stack[-1]
+            continue
+        elif stack and word.startswith('#endif'):
+            if stack.pop() is not None:
+                continue
+        if False not in stack:
+            result.append(line)
+    return re.sub(r'\bus4\b', 's4', '\n'.join(result))
+
+
 def read(path):
     """Text of a file without the #line directives, which only set the recorded line numbers of the PC build."""
-    return re.sub(r'^#line .*\n', '', path.read_bytes().decode('latin-1').replace('\r\n', '\n'), flags=re.M)
+    text = re.sub(r'^#line .*\n', '', path.read_bytes().decode('latin-1').replace('\r\n', '\n'), flags=re.M)
+    return current_release(text)
 
 
 class Definition:
@@ -912,7 +934,7 @@ void PsxDrawMarker(s4, s4, s4);
         back += 'extern u2 *gPsxTextOffsets;\nextern ch *gPsxText;\n'
         back += 'static inline const ch *GetTextString(s2 id) { return gPsxText + gPsxTextOffsets[id]; }\n'
     # These two local prototypes would expand the debug macros.
-    late = {'ai': 'AIDebugPrint', 'order': 'NetLog'}
+    late = {'ai': 'AIDebugPrint', 'network': 'NetLog'}
     if module in late:
         rest = checked(module, rest, r'^void ' + late[module] + r'\([^\n]*\);$', '', flags=re.M)
     if module == 'main':

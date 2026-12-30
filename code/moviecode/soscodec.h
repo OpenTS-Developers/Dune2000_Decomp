@@ -50,7 +50,7 @@ LAYOUT_CHECK(SOSCompressInfoSizeCheck, sizeof(_SOS_COMPRESS_INFO) == 0x3C);
 extern "C" {
 	void __cdecl sosCODECInitStream(_SOS_COMPRESS_INFO *state);
 	void __cdecl sosGetIndexAndPredicted(_SOS_COMPRESS_INFO *state, unsigned short *index, long *predicted);
-	void __cdecl sosSetIndexAndPredicted(_SOS_COMPRESS_INFO *state, unsigned short index, long predicted);
+	void __cdecl sosSetIndexAndPredicted(_SOS_COMPRESS_INFO *state, unsigned int index, long predicted);
 	/// #BUG The return value is undefined for formats other than 16-bit mono.
 	unsigned long __cdecl sosCODECDecompressData(_SOS_COMPRESS_INFO *state, unsigned long bytes);
 

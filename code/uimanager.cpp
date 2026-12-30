@@ -24,13 +24,13 @@
 #include "interface.h"
 #include "loadsave.h"
 #include "mission.h"
-#include "order.h"
+#include "network.h"
 
 #include "moviecode/ddstuff.h"
 #include "moviecode/movies.h"
 #include "networkcode/wolapi/wolapi.h"
 #include "networkcode/wolapi/chatdefs.h"
-#include "networkcode/wonline.h"
+#include "networkcode/wchat.h"
 #include "sound.h"
 #include "volcheck.h"
 #include "wignet.h"
@@ -58,17 +58,25 @@ enum eCampaignDirection {
 	eCampaignDirectionNorthWest = 7
 };
 
+#if DUNE_PATCH <= 102
+// 0x00795690
+ch gUIMenuMusicName[kMenuTrackFilenameBytes] = {0};
+#endif
 // 0x00795640
 TImage *gUIHandicapIcons[3] = {0};
 
 // 0x00795650
 ch gUIMusicName[60] = {0};
 
+#if DUNE_PATCH > 102
 // 0x00795690
 ch gUIMenuMusicName[kMenuTrackFilenameBytes] = {0};
+#endif
 
+#if DUNE_PATCH > 102
 // 0x007956A0
 ch gUITooltipKey[100] = {0};
+#endif
 
 // 0x00795708
 TCampaignRecord gCampaignTable[3][10] = {0};
@@ -127,8 +135,10 @@ TUIAllocationRecord **gUIAllocationRecords = 0;
 // 0x007975C4
 u4 gUIAllocationRecordCount = 0;
 
+#if DUNE_PATCH > 102
 // 0x007975C8
 DWORD gUITooltipTick = 0;
+#endif
 
 // 0x007975D0
 ch gNetIPAddress[100] = {0};
@@ -463,6 +473,9 @@ CUIManager::CUIManager(void)
 	gMainInternetResultsReady = false;
 	s4 handle = _findfirst("GameSave", &found);
 	if (handle == -1) {
+#if DUNE_PATCH <= 102
+		OutputDebugString("GameSave directory does not exist - Creating it now.\n");
+#endif
 		CreateDirectoryA("GameSave", NULL);
 	} else {
 		_findclose(handle);
@@ -534,6 +547,9 @@ CUIManager::CUIManager(void)
 	handle = _findfirst(filename, &found);
 	if (handle == -1) {
 		gMusicFound = false;
+#if DUNE_PATCH <= 102
+		OutputDebugString("Music directory does not exist on HD.\n");
+#endif
 	} else {
 		gMusicFound = true;
 		_findclose(handle);
@@ -726,8 +742,35 @@ void CUIManager::OnMouseRightDoubleClick(POINT pt)
 void CUIManager::OnMouseMove(POINT pt)
 {
 	if (fMenus[fCurrentMenu]) {
+#if DUNE_PATCH > 102
 		gUITooltipTick = GetTickCount();
+#endif
 		fMenus[fCurrentMenu]->OnMouseMove(pt);
+#if DUNE_PATCH <= 102
+		CInterface *menu = fMenus[fCurrentMenu];
+		if (!strcmp(menu->fMenuName, "INETLOBBY") || !strcmp(menu->fMenuName, "HOSTINETGAME") || !strcmp(menu->fMenuName, "CLIENTINETGAME")) {
+			CTextBox *tooltip = FindTextBox("tooltip", NULL);
+			if (tooltip) {
+				bf found = false;
+				ch buffer[60];
+				for (s4 i = 0; i < ARRAY_SIZE(menu->fButtons); i++) {
+					if (menu->fButtons[i] && menu->fButtons[i]->IsMouseOverObject(pt)) {
+						sprintf(buffer, "tooltip_%s", menu->fButtons[i]->GetfUniqueName());
+						tooltip->SetfText(GetTextString(GetTextID(buffer), true));
+						found = true;
+					}
+				}
+				for (i = 0; i < ARRAY_SIZE(menu->fCheckBoxes); i++) {
+					if (menu->fCheckBoxes[i] && menu->fCheckBoxes[i]->IsMouseOverObject(pt)) {
+						sprintf(buffer, "tooltip_%s", menu->fCheckBoxes[i]->GetfUniqueName());
+						tooltip->SetfText(GetTextString(GetTextID(buffer), true));
+						found = true;
+					}
+				}
+				if (!found) tooltip->SetfText("");
+			}
+		}
+#endif
 	}
 }
 
@@ -790,12 +833,14 @@ void CUIManager::OnKeyDown(u4 key)
 	if (menu) menu->OnKeyDown(key);
 }
 
+#if DUNE_PATCH > 102
 static inline void SetTooltipColours(CTextBox *tooltip, const ch *background, const ch *edge)
 {
 	tooltip->SetfBackgroundColour(GetColourID(background));
 	tooltip->SetfLowerEdgeColour(GetColourID(edge));
 	tooltip->SetfUpperEdgeColour(GetColourID(edge));
 }
+#endif
 
 static inline void PlayAnimation(const ch *name)
 {
@@ -809,6 +854,7 @@ u4 CUIManager::DoUI(TImage *image, bf all)
 	if (PrimarySurfaceResetPending) PrimarySurfaceResetPending--;
 	StartMenuMusic();
 	if (DrawFade(image)) return 1;
+#if DUNE_PATCH > 102
 	if (gGameState == GameStateBriefing && (IsCurrentlyShown("HOSTINETGAME") || IsCurrentlyShown("CLIENTINETGAME") ||
 		IsCurrentlyShown("INETLOBBY") || IsCurrentlyShown("IPXLOBBY") || IsCurrentlyShown("HOSTHEADTOHEAD") ||
 		IsCurrentlyShown("CLIENTMULTIPLAYER") || IsCurrentlyShown("HOST_MP2") || IsCurrentlyShown("JOIN_MP2") || IsCurrentlyShown("SKIRMISH"))) {
@@ -1149,6 +1195,7 @@ u4 CUIManager::DoUI(TImage *image, bf all)
 			}
 		}
 	}
+#endif
 	if (gGameState == GameStateBriefing && (IsCurrentlyShown("HOSTINETGAME") || IsCurrentlyShown("CLIENTINETGAME"))) {
 		CListBox *list = FindListBox("playerList", NULL);
 		if (list && !list->GetfEntryCount()) UpdateScreenUsers();
@@ -2283,7 +2330,9 @@ void CUIManager::UILoadGame(const ch *name)
 				if (list->GetEntryColour(list->GetfSelectedEntry() - 1) == GetColourID("White")) full = true;
 				sprintf(buffer, "GameSave\\S%d.SAV", list->GetfSelectedEntry() - 1);
 				if (gGameType == GameTypeSkirmish) sprintf(buffer, "GameSave\\P%d.SAV", list->GetfSelectedEntry() - 1);
+#if DUNE_PATCH > 102
 				else if (gUICDVolumeCheckEnabled && !gForceNoCD && !VolumeCheck()) return;
+#endif
 				if (gGameState != GameStateMainLoop) {
 					if (full) {
 						strcpy(gMainSaveGameName, buffer);
@@ -2514,7 +2563,13 @@ void CUIManager::GetCDTracks(CListBox *list)
 		list->Clear();
 		sprintf(pattern, "%s*.aud", gMUSIC_RES_PATH);
 		s4 handle = _findfirst(pattern, &data);
+#if DUNE_PATCH <= 102
+		if (handle == -1) {
+			OutputDebugString("No music tracks found in data\\");
+		} else {
+#else
 		if (handle != -1) {
+#endif
 			sprintf(text, "music_%s", data.name);
 			text[strlen(text) - 4] = 0;
 			if (GetTextID(text)) {
@@ -2543,7 +2598,14 @@ ch *CUIManager::GetMusicName(s4 index)
 	_finddata_t data;
 	sprintf(pattern, "%s*.aud", gMUSIC_RES_PATH);
 	s4 handle = _findfirst(pattern, &data);
+#if DUNE_PATCH <= 102
+	if (handle == -1) {
+		OutputDebugString("No music tracks found in data\\");
+		return NULL;
+	}
+#else
 	if (handle == -1) return NULL;
+#endif
 	if (!index) {
 		_findclose(handle);
 		strcpy(gUIMusicName, data.name);
@@ -3589,15 +3651,19 @@ void CUIManager::EnterLobby(void)
 {
 	bf found;
 	ch tries;
+#if DUNE_PATCH > 102
 	bf retry;
 	GUID instance;
+#endif
 	TUINetControlMessage message;
 	if (!gWigNet) return;
 	gIsNetworkGame = true;
 	gINetAcceptedUserCount = 0;
 	memset(&gINetAcceptedStatus, 0, sizeof(gINetAcceptedStatus));
+#if DUNE_PATCH > 102
 	for (;;) {
 		retry = false;
+#endif
 		gWigNet->SetMode(false, 100, false, true);
 		SetNetworkType();
 		srand(clock());
@@ -3621,17 +3687,24 @@ void CUIManager::EnterLobby(void)
 			for (TWignetMember *member = gWigNet->GetMemberList(NULL); member; member = member->fNext) {
 				if (GetPlayerGroupID(member->fName) == group) SendUINetControlMessage(&message, member->fID);
 			}
+#if DUNE_PATCH > 102
 			break;
+#else
+			RefreshObjects(1);
+			return;
+#endif
 		}
 		gWigNet->CloseSession(1);
 		gWigNet->SetMode(true, 100, false, true);
 		SetNetworkType();
 		gWigNet->SetSessionName(GetMemberName(false, 0), "-Dune Lobby-", NULL);
+#if DUNE_PATCH > 102
 		if (CreateDirectPlay("-Dune Lobby-", &gWigNet->SessionDesc.guidInstance, &instance)) retry = true;
 		if (!retry) break;
 		gWigNet->CloseSession(1);
 		Sleep(2000);
 	}
+#endif
 	RefreshObjects(1);
 }
 
@@ -3818,7 +3891,16 @@ void CUIManager::GetMapList(CListBox *list)
 		if (strncmp(gTextTable[index]->id, "map_", 4)) continue;
 		sprintf(buffer, "%s%s.map", gMAPS_RES_PATH, gTextTable[index]->id + 4);
 		s4 handle = _findfirst(buffer, &data);
+#if DUNE_PATCH <= 102
+		if (handle == -1) {
+			ch message[100];
+			sprintf(message, "Map %s not found\n", gTextTable[index]->id + 4);
+			OutputDebugString(message);
+			continue;
+		}
+#else
 		if (handle == -1) continue;
+#endif
 		if (first) {
 			first = false;
 			strcpy(firstMap, gTextTable[index]->id + 4);
@@ -4075,9 +4157,9 @@ void CUIManager::JoinSession(CUIObject *object, const ch *name)
 		if (count >= 2) return;
 		if (colour == gNetPlayerColour) {
 			while (colour == gNetPlayerColour || gNetPlayerColour == kReservedPlayerColour1 || gNetPlayerColour == kReservedPlayerColour2) {
-#line 6516 "C:\\MsDev\\Projects\\July2000\\code\\UIManager.cpp"
+#line SOURCE_LINE(6025, 6514, 6516) SOURCE_FILE(UIManager.cpp)
 				gNetPlayerColour = Random(__FILE__, __LINE__) % ARRAY_SIZE(gUINetColours);
-#line 4081 "C:\\MsDev\\Projects\\July2000\\code\\UIManager.cpp"
+#line 4163 SOURCE_FILE(UIManager.cpp)
 			}
 		}
 		UpdateNetPlayerColourCheckboxes();
@@ -4311,7 +4393,9 @@ void CUIManager::JoinSessionDbl(CUIObject *object, const ch *command, const ch *
 		return;
 	} else if (!strcmp(command, "TechLevel") && object->GetfType() == CInterface::eUIWidgetValueBar) {
 		if (gINetScreenUpdateEnabled) {
+#if DUNE_PATCH > 102
 			ResetINetGameAcceptance();
+#endif
 			SendGameOptions("HOST_INFO", NULL);
 			return;
 		}
@@ -5270,6 +5354,11 @@ s1 CUIManager::GetValueS1MaxInit(const ch *name)
 			return *(s1 *)gS1Globals[i].global;
 		}
 	}
+#if DUNE_PATCH <= 102
+	ch buffer[200];
+	sprintf(buffer, "UI  s1 var {%s} is unknown, and was ignored.\n", name);
+	OutputDebugString(buffer);
+#endif
 	return 0;
 }
 
@@ -5281,6 +5370,11 @@ s2 CUIManager::GetValueS2MaxInit(const ch *name)
 			return *(s2 *)gS2Globals[i].global;
 		}
 	}
+#if DUNE_PATCH <= 102
+	ch buffer[200];
+	sprintf(buffer, "UI  s2 var {%s} is unknown, and was ignored.\n", name);
+	OutputDebugString(buffer);
+#endif
 	return 0;
 }
 
@@ -5292,6 +5386,11 @@ s4 CUIManager::GetValueS4MaxInit(const ch *name)
 			return *(s4 *)gS4Globals[i].global;
 		}
 	}
+#if DUNE_PATCH <= 102
+	ch buffer[200];
+	sprintf(buffer, "UI  s4 var {%s} is unknown, and was ignored.\n", name);
+	OutputDebugString(buffer);
+#endif
 	return 0;
 }
 
@@ -5303,6 +5402,11 @@ u1 CUIManager::GetValueU1MaxInit(const ch *name)
 			return *(u1 *)gU1Globals[i].global;
 		}
 	}
+#if DUNE_PATCH <= 102
+	ch buffer[200];
+	sprintf(buffer, "UI  u1 var {%s} is unknown, and was ignored.\n", name);
+	OutputDebugString(buffer);
+#endif
 	return 0;
 }
 
@@ -5314,6 +5418,11 @@ u2 CUIManager::GetValueU2MaxInit(const ch *name)
 			return *(u2 *)gU2Globals[i].global;
 		}
 	}
+#if DUNE_PATCH <= 102
+	ch buffer[200];
+	sprintf(buffer, "UI  u2 var {%s} is unknown, and was ignored.\n", name);
+	OutputDebugString(buffer);
+#endif
 	return 0;
 }
 
@@ -5325,6 +5434,11 @@ u4 CUIManager::GetValueU4MaxInit(const ch *name)
 			return *(u4 *)gU4Globals[i].global;
 		}
 	}
+#if DUNE_PATCH <= 102
+	ch buffer[200];
+	sprintf(buffer, "UI  u4 var {%s} is unknown, and was ignored.\n", name);
+	OutputDebugString(buffer);
+#endif
 	return 0;
 }
 
@@ -5336,6 +5450,11 @@ s4 CUIManager::GetValueECInit(const ch *name)
 			return gEC[i].value;
 		}
 	}
+#if DUNE_PATCH <= 102
+	ch buffer[200];
+	sprintf(buffer, "UI  EC value {%s} is unknown, and was ignored.\n", name);
+	OutputDebugString(buffer);
+#endif
 	return 0;
 }
 
@@ -5347,6 +5466,11 @@ ch *CUIManager::GetStringInit(const ch *name)
 			return gSGlobals[i].global;
 		}
 	}
+#if DUNE_PATCH <= 102
+	ch buffer[200];
+	sprintf(buffer, "UI  string var {%s} is unknown, and was ignored.\n", name);
+	OutputDebugString(buffer);
+#endif
 	return NULL;
 }
 
@@ -5689,19 +5813,37 @@ void CUIManager::SetLanguageTo(const ch *language)
 	s4 handle;
 	if (strcmp(language, "ENGLISH") == 0) {
 		handle = _findfirst("data", &data);
+#if DUNE_PATCH <= 102
+		if (handle == -1) {
+			OutputDebugString("No directory Data found");
+		} else {
+#else
 		if (handle != -1) {
+#endif
 			_findclose(handle);
 			strcpy(gRES_PATH, "data\\");
 		}
 	} else if (strcmp(language, "FRENCH") == 0) {
 		handle = _findfirst("french", &data);
+#if DUNE_PATCH <= 102
+		if (handle == -1) {
+			OutputDebugString("No directory French found");
+		} else {
+#else
 		if (handle != -1) {
+#endif
 			_findclose(handle);
 			strcpy(gRES_PATH, "french\\");
 		}
 	} else if (strcmp(language, "GERMAN") == 0) {
 		handle = _findfirst("german", &data);
+#if DUNE_PATCH <= 102
+		if (handle == -1) {
+			OutputDebugString("No directory German found");
+		} else {
+#else
 		if (handle != -1) {
+#endif
 			_findclose(handle);
 			strcpy(gRES_PATH, "german\\");
 		}
@@ -5775,6 +5917,10 @@ void CreateWigNet(void)
 		network = gWigNet;
 		network->PreEnumSessionsCallback = WindowsMessageLoop;
 
+#if DUNE_PATCH <= 102
+	} else {
+		OutputDebugString("CreateWigNet() : WigNet already exists - Warning\n");
+#endif
 	}
 }
 
@@ -5792,6 +5938,10 @@ void DestroyWigNet(bf finalCleanup)
 		delete gWigNet;
 		Sleep(1000);
 		gWigNet = NULL;
+#if DUNE_PATCH <= 102
+	} else {
+		OutputDebugString("DestroyWigNet() : WigNet does not exist - Warning\n");
+#endif
 	}
 }
 
@@ -5883,7 +6033,13 @@ ch *InitMenuMusic(const ch *previous)
 		ch tracks[50][kMenuTrackFilenameBytes];
 		sprintf(pattern, "%s*.aud", gMUSIC_RES_PATH);
 		HANDLE handle = FindFirstFile(pattern, &data);
+#if DUNE_PATCH <= 102
+		if (handle == INVALID_HANDLE_VALUE) {
+			OutputDebugString("No music tracks found in data\\");
+		} else {
+#else
 		if (handle != INVALID_HANDLE_VALUE) {
+#endif
 			if (TrackForHouse(house, data.cFileName)) {
 				strcpy(tracks[count], data.cFileName);
 				count++;
@@ -5897,11 +6053,11 @@ ch *InitMenuMusic(const ch *previous)
 			FindClose(handle);
 		}
 		if (count > 0) { /// #BUG Selection never ends if every track starts with the previous name or the previous name is empty.
-#line 8896 "C:\\MsDev\\Projects\\July2000\\code\\UIManager.cpp"
+#line SOURCE_LINE(8397, 8894, 8896) SOURCE_FILE(UIManager.cpp)
 			strcpy(gUIMenuMusicName, tracks[Random(__FILE__, __LINE__) % count]);
 			while (!strnicmp(gUIMenuMusicName, previous, strlen(previous))) {
 				strcpy(gUIMenuMusicName, tracks[Random(__FILE__, __LINE__) % count]);
-#line 5905 "C:\\MsDev\\Projects\\July2000\\code\\UIManager.cpp"
+#line 6061 SOURCE_FILE(UIManager.cpp)
 			}
 			memset(gMissionCurrentMusicName, 0, sizeof(gMissionCurrentMusicName));
 			strncpy(gMissionCurrentMusicName, gUIMenuMusicName, strlen(gUIMenuMusicName) - 4);
@@ -6100,7 +6256,13 @@ void CUIManager::ConvertToBinaryUIData(void)
 	ch buffer[256];
 	sprintf(buffer, "%sui_data\\*.uid", gRES_PATH);
 	s4 handle = _findfirst(buffer, &data);
+#if DUNE_PATCH <= 102
+	if (handle == -1) {
+		OutputDebugString("No uid files found in data\\ui_data");
+	} else {
+#else
 	if (handle != -1) {
+#endif
 		ConvertToBinary(data.name);
 		strcpy(stem, data.name);
 		stem[strlen(stem) - 4] = 0;
@@ -6225,6 +6387,3 @@ bf gCallerIDModem = false;
 
 // 0x00797E48
 bf gCallerIDOn = false;
-
-// 0x00797E50 Never referenced.
-u1 gUIManagerUnknown00797E50[24] = {0};

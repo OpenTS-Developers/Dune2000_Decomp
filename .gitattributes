@@ -1,2 +1,4 @@
 project/**/*.csv text eol=lf
 project/**/*.toml text eol=lf
+patches/*/project/**/*.csv text eol=lf
+patches/*/project/**/*.toml text eol=lf

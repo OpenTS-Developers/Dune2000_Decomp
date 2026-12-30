@@ -163,11 +163,11 @@ void GetNextSquare(TUnit *unit, u1 side, u2 unitIndex)
 						points = SimplifyPath(from, unit, side, points, &count, ePathRouteStrictOccupancy);
 					}
 					if (status == ePathResultReached) {
-						if ((s4)count < unit->routeLength + 10) {
+						if ((us4)count < unit->routeLength + 10) {
 							unit->routeMode = ePathRouteStrictOccupancy;
 							unit->routeLength = count;
 							unit->routeCount = min(count - 1, ARRAY_SIZE(unit->routeX));
-							for (s4 i = 0; i < unit->routeCount; i++) {
+							for (us4 i = 0; i < unit->routeCount; i++) {
 								unit->routeX[unit->routeCount - i - 1] = points[i].x;
 								unit->routeY[unit->routeCount - i - 1] = points[i].y;
 							}
@@ -224,11 +224,11 @@ void GetNextSquare(TUnit *unit, u1 side, u2 unitIndex)
 					points = SimplifyPath(from, unit, side, points, &count, ePathRouteStrictOccupancy);
 				}
 				if (status == ePathResultReached) {
-					if ((s4)count < unit->routeLength + 10) {
+					if ((us4)count < unit->routeLength + 10) {
 						unit->routeMode = ePathRouteStrictOccupancy;
 						unit->routeLength = count;
 						unit->routeCount = min(count - 1, ARRAY_SIZE(unit->routeX));
-						for (s4 i = 0; i < unit->routeCount; i++) {
+						for (us4 i = 0; i < unit->routeCount; i++) {
 							unit->routeX[unit->routeCount - i - 1] = points[i].x;
 							unit->routeY[unit->routeCount - i - 1] = points[i].y;
 						}
@@ -282,18 +282,18 @@ void GetNextSquare(TUnit *unit, u1 side, u2 unitIndex)
 		unit->routeLength = count;
 		if (count != 0) {
 			if (!gFullscreen) {
-				for (s4 i = 0; i < 12; i++) {
+				for (us4 i = 0; i < 12; i++) {
 					unit->routeX[i] = 0;
 					unit->routeY[i] = 0;
 				}
 			}
 			unit->routeCount = min(count - 1, ARRAY_SIZE(unit->routeX));
-			for (s4 i = 0; i < unit->routeCount; i++) {
+			for (us4 i = 0; i < unit->routeCount; i++) {
 				unit->routeX[unit->routeCount - i - 1] = points[i + 1].x;
 				unit->routeY[unit->routeCount - i - 1] = points[i + 1].y;
 			}
 			if (!gFullscreen && unit->routeCount > 0) {
-				for (s4 i = 0; i < unit->routeCount - 1; i++) {
+				for (us4 i = 0; i < unit->routeCount - 1; i++) {
 					if (abs(unit->routeX[i] - unit->routeX[i + 1]) > 1) {
 						DebugFatal("GetNextSquare", "Invalid unit->route");
 					}
@@ -336,12 +336,14 @@ static inline bf IsUnitAtBlockTo(TUnit *unit)
 	return false;
 }
 
+#if DUNE_PATCH > 102
 static inline void CheckMapShroud(void)
 {
 	if (gLastMapShroudChecksum != GetMapShroudChecksum()) {
 		gPlayerCheatReportFlags[gSideId] |= CHEATREPORTFLAGS_SHROUDOFF;
 	}
 }
+#endif
 
 // 0x00493EB0
 bf UnitTurnTowards(TUnit *unit, u1 facing)
@@ -474,23 +476,27 @@ void UnitAdvanceInfantryAnimation(TUnit *unit)
 		return;
 	}
 	if (!unit->activityAge) {
-#line 852 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 852 SOURCE_FILE(unit.cpp)
 		if (Random(__FILE__, __LINE__) % 5 == 0) {
-#line 480 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 482 SOURCE_FILE(unit.cpp)
 			unit->infantryAnimationBank = 1;
 			unit->infantryAnimation = 4;
 		}
+#if DUNE_PATCH <= 103
+	} else if (unit->infantryAnimationBank != 1 || unit->activityAge >= 40) {
+#else
 	} else if (unit->infantryAnimationBank == 1 && unit->activityAge < 40) {
 		unit->infantryAnimation = 4;
 	} else {
+#endif
 		unit->infantryAnimationBank = 0;
 		unit->infantryAnimation = 0;
 	}
 
 	if (unit->activityAge == 0xFF) {
-#line 891 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(889, 889, 891) SOURCE_FILE(unit.cpp)
 		u4 choice = Random(__FILE__, __LINE__) % 400;
-#line 494 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 500 SOURCE_FILE(unit.cpp)
 		if (choice <= 1) {
 			if (unit->facing < ePathGridFacingEast) {
 				UnitStepFacing(ePathGridFacingEast, unit);
@@ -512,9 +518,9 @@ void UnitUpdateIdleBarrel(TUnit *unit)
 	}
 	if (unit->barrelFacing == unit->targetBarrelFacing) {
 		/// #BUG The idle barrel never picks the last facing. The same test applies to buildings.
-#line 926 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(924, 924, 926) SOURCE_FILE(unit.cpp)
 		u4 facing = Random(__FILE__, __LINE__);
-#line 518 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 524 SOURCE_FILE(unit.cpp)
 		if (facing < kFacingCount - 1) {
 			unit->targetBarrelFacing = facing & kFacingMask;
 		}
@@ -668,9 +674,9 @@ bf MoveUnit(TUnit *unit, u1 side, u2 index)
 					unit->speed = GetSpeed(unit, side);
 				}
 			} else {
-				if (3 * (s4)unit->health < (s4)gUnitTemplateAttributes[unit->type].hitPoints) {
+				if (3 * (us4)unit->health < (us4)gUnitTemplateAttributes[unit->type].hitPoints) {
 					unit->speed = GetSpeed(unit, side) * kUnitThirdHealthSpeedFactor;
-				} else if (2 * (s4)unit->health < (s4)gUnitTemplateAttributes[unit->type].hitPoints) {
+				} else if (2 * (us4)unit->health < (us4)gUnitTemplateAttributes[unit->type].hitPoints) {
 					unit->speed = GetSpeed(unit, side) * kUnitHalfHealthSpeedFactor;
 				} else {
 					unit->speed = GetSpeed(unit, side);
@@ -809,11 +815,11 @@ bf UnitUpdateDeathHand(TUnit *unit, u1 side, u2 unitIndex)
 				gSinValues[unit->facing][unit->speed * kDirectionStepsPerPixel / kPositionOnePixel], -gCosValues[unit->facing][unit->speed * kDirectionStepsPerPixel / kPositionOnePixel]);
 		}
 		for (u4 i = 0; i < 40; i++) {
-#line 1456 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(1453, 1454, 1456) SOURCE_FILE(unit.cpp)
 			u1 angle = Random(__FILE__, __LINE__) % kFacingCount;
 			u1 spread = Random(__FILE__, __LINE__) % 8;
 			u1 scatter = Random(__FILE__, __LINE__);
-#line 817 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 823 SOURCE_FILE(unit.cpp)
 			/// #BUG Adds the fixed-point table value directly to pixel coordinates, with a positive Y sign.
 			s4 targetX = unit->x / kPositionOnePixel + gSinValues[angle][scatter];
 			s4 targetY = unit->y / kPositionOnePixel + gCosValues[angle][scatter];
@@ -822,9 +828,9 @@ bf UnitUpdateDeathHand(TUnit *unit, u1 side, u2 unitIndex)
 				targetX, targetY, kNoPoolIndex, -1);
 			if (bullet != kNoPoolIndex) {
 				TBullet *slot = &GetSide(side)->objectArray[bullet].bullet;
-#line 1470 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(1467, 1468, 1470) SOURCE_FILE(unit.cpp)
 				slot->fallSpeed = (u2)Random(__FILE__, __LINE__);
-#line 828 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 834 SOURCE_FILE(unit.cpp)
 			}
 		}
 		return false;
@@ -1162,19 +1168,23 @@ void UnitShootTarget(TUnit *unit, u1 side, u2 unitIndex, s4 targetX, s4 targetY,
 		u2 scatter = distance / kMapTilePixels * kScatterPixelsPerTile;
 		unit->firingAge = 0;
 		if (scatter) {
-#line 2208 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(2205, 2206, 2208) SOURCE_FILE(unit.cpp)
 			targetX += Random(__FILE__, __LINE__) % (scatter * 2) - scatter;
 			targetY += Random(__FILE__, __LINE__) % (scatter * 2) - scatter;
-#line 1169 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 1175 SOURCE_FILE(unit.cpp)
 		}
 		PlaySoundAt(gBulletTemplateAttributes[bullet].firingSound,
 			sourceX / kMapTilePixels, sourceY / kMapTilePixels);
 		if (targetSide == gSideId) {
+#if DUNE_PATCH > 102
 			CheckMapShroud();
+#endif
 			gGameMap.map[unit->blockToX + gCellRows[unit->blockToY]].shroudIndex = 0;
 			RECT rect = {unit->blockToX - 2, unit->blockToY - 2, unit->blockToX + 2, unit->blockToY + 2};
 			MapRevealArea(&rect, gGameMap.width, gGameMap.height);
+#if DUNE_PATCH > 102
 			gLastMapShroudChecksum = GetMapShroudChecksum();
+#endif
 		}
 		if (targetKind == eObjectKindUnit) {
 			ModelAddBullet(side, bullet, 0, unitIndex, sourceX, sourceY,
@@ -1228,10 +1238,10 @@ void BuildingShootTarget(TBuilding *building, u1 side, u2 buildingIndex, s4 targ
 		}
 		u2 scatter = distance / kMapTilePixels * kScatterPixelsPerTile;
 		if (scatter) {
-#line 2337 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(2327, 2335, 2337) SOURCE_FILE(unit.cpp)
 			targetX += Random(__FILE__, __LINE__) % (scatter * 2) - scatter;
 			targetY += Random(__FILE__, __LINE__) % (scatter * 2) - scatter;
-#line 1235 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 1245 SOURCE_FILE(unit.cpp)
 		}
 		u1 explosionType = gBuildingTemplateAttributes[building->type].firingExplosion;
 		if (explosionType != kNoExplosion) {
@@ -1252,11 +1262,15 @@ void BuildingShootTarget(TBuilding *building, u1 side, u2 buildingIndex, s4 targ
 		if (targetSide == gSideId) {
 			u1 x = sourceX / kMapTilePixels;
 			u1 y = sourceY / kMapTilePixels;
+#if DUNE_PATCH > 102
 			CheckMapShroud();
+#endif
 			gGameMap.map[x + gCellRows[y]].shroudIndex = 0;
 			RECT rect = {x - 2, y - 2, x + 2, y + 2};
 			MapRevealArea(&rect, gGameMap.width, gGameMap.height);
+#if DUNE_PATCH > 102
 			gLastMapShroudChecksum = GetMapShroudChecksum();
+#endif
 		}
 		if (targetKind == eObjectKindUnit) {
 			ModelAddBullet(side, bullet, 0, buildingIndex, sourceX, sourceY,
@@ -1757,7 +1771,11 @@ bf BuildingAttackUnit(TBuilding *building, u1 side, u2 buildingIndex)
 		return false;
 	}
 	TUnit *targetUnit = &targetObject->unit;
+#if DUNE_PATCH <= 102
+	if (CanBuildingAttackTile(building, targetUnit->blockFromX, targetUnit->blockFromY, targetUnit->flags & UFLAGS_AIRBORNE)) {
+#else
 	if (CanBuildingAttackTile(building, targetUnit->blockFromX, targetUnit->blockFromY, (targetUnit->flags & UFLAGS_AIRBORNE) > 0)) {
+#endif
 		if (building->firingCountdown) {
 			return true;
 		}
@@ -1832,9 +1850,9 @@ void BuildingEvacuateCrew(TBuilding *building, u1 side)
 	bf found;
 	for (u1 i = 0; i < survivors; i++) {
 		do {
-#line 3461 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(3441, 3459, 3461) SOURCE_FILE(unit.cpp)
 			cell = Random(__FILE__, __LINE__) & 15;
-#line 1838 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 1856 SOURCE_FILE(unit.cpp)
 			targetX = x = (cell & 3) + tile[0];
 			targetY = y = (cell >> 2) + tile[1];
 			found = FindBestPositionForCrew(&targetX, &targetY, side);
@@ -1866,9 +1884,9 @@ bf FindBestPositionForCrew(u1 *x, u1 *y, u1 side)
 				if (flags & CFLAGS_DRIVEABLE) {
 					*x = column;
 					*y = row;
-#line 3521 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(3501, 3519, 3521) SOURCE_FILE(unit.cpp)
 					if (Random(__FILE__, __LINE__) & 1) {
-#line 1872 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 1890 SOURCE_FILE(unit.cpp)
 						return true;
 					}
 				}
@@ -1906,7 +1924,11 @@ static inline TSideQueueEntry *GetQueueEntry(TSideQueueEntry *queue, s1 index)
 	return &queue[index];
 }
 
+#if DUNE_PATCH <= 102
+static inline u4 GetTargetDistanceSquared(TUnit *unit)
+#else
 static inline s4 GetTargetDistanceSquared(TUnit *unit)
+#endif
 {
 	return (unit->blockFromX - unit->targetX) * (unit->blockFromX - unit->targetX) + (unit->blockFromY - unit->targetY) * (unit->blockFromY - unit->targetY);
 }
@@ -1936,7 +1958,7 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 	if (infantry) {
 		UnitAdvanceInfantryAnimation(unit);
 	}
-	if ((unit->flags & (u4)UFLAGS_REGENERATESHEALTH) && 2 * (s4)unit->health < (s4)gUnitTemplateAttributes[unit->type].hitPoints && !(gGameTicks & 3)) {
+	if ((unit->flags & (u4)UFLAGS_REGENERATESHEALTH) && 2 * (us4)unit->health < (us4)gUnitTemplateAttributes[unit->type].hitPoints && !(gGameTicks & 3)) {
 		unit->health++;
 	}
 	TSide *owner = GetSide(side);
@@ -2008,13 +2030,13 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 		DebugFatal("UpdateUnit", "myIndex >= kMaxUnitsPerSide");
 	}
 	if (unit->smokeCountdown && !gUnitTemplateAttributes[unit->type].isInfantry) {
-		if ((s4)unit->health > (s4)(gUnitTemplateAttributes[unit->type].hitPoints / 2)) {
+		if ((us4)unit->health > (us4)(gUnitTemplateAttributes[unit->type].hitPoints / 2)) {
 			unit->smokeCountdown = 0;
 		} else {
-#line 3771 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(3751, 3769, 3771) SOURCE_FILE(unit.cpp)
 			if (!((gGameTicks + (Random(__FILE__, __LINE__) & 1)) & 3)) {
 				ModelAddExplosion(side, gTemplateGroupIDs.smoke3Explosion, unit->x / kPositionOnePixel + (u2)((Random(__FILE__, __LINE__) & 7) - 4), unit->y / kPositionOnePixel + (u2)((Random(__FILE__, __LINE__) & 3) - 2), unit->height, 0, 0, 0, 0);
-#line 2018 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 2040 SOURCE_FILE(unit.cpp)
 			}
 			if (!(gGameTicks & 3)) {
 				unit->smokeCountdown--;
@@ -2089,10 +2111,10 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 		}
 		u1 behavior = gUnitTemplateAttributes[unit->type].behavior;
 		if (behavior == eUnitBehaviorBird) {
-#line 3892 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(3872, 3890, 3892) SOURCE_FILE(unit.cpp)
 			unit->targetX = Random(__FILE__, __LINE__) % gGameMap.width;
 			unit->targetY = Random(__FILE__, __LINE__) % gGameMap.height;
-#line 2096 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 2118 SOURCE_FILE(unit.cpp)
 			UnitAdjustState(unit, esMoving);
 		} else if (behavior == eUnitBehaviorCarryall || behavior == eUnitBehaviorFrigate) {
 			if (unit->flags & (u4)UFLAGS_TEMPORARYAIRCRAFT) {
@@ -2566,9 +2588,9 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 			case eMapSpiceLevel1:
 				gGameMap.map[gCellRows[unit->blockFromY] + unit->blockFromX].flags &= ~kMapCellSpiceMask;
 				gGameMap.map[gCellRows[unit->blockFromY] + unit->blockFromX].tileIndex =
-#line 4955 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(4933, 4953, 4955) SOURCE_FILE(unit.cpp)
 					gHarvestedSandTiles[Random(__FILE__, __LINE__) &
-#line 2572 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 2594 SOURCE_FILE(unit.cpp)
 						(ARRAY_SIZE(gHarvestedSandTiles) - 1)];
 				if (gBitsPerPixel == eImageBitDepthRGB16) {
 					SetPixelOnRadar16(unit->blockFromX, unit->blockFromY, gRadarSandColor16);
@@ -2755,9 +2777,11 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 		}
 		break;
 	case esDestroyed:
+#if DUNE_PATCH > 103
 		if (unit->destructionCountdown == 46 && !strcmpi(gUnitResourceNames[unit->type], "Grenadier")) {
 			DamageTiles(unit->blockFromX * kMapTilePixels, unit->blockFromY * kMapTilePixels, 0, 0x21, side, kNoPoolIndex, false);
 		}
+#endif
 		if (unit->destructionCountdown <= 0) {
 			if (unit->type >= kMaxAllowableUnitTypes) {
 				DebugFatal("UpdateUnit", "Invalid unitType %d", unit->type);
@@ -2963,7 +2987,7 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 		if (owner->SpendMoney(amount, 0)) {
 			building->flags |= (u4)BFLAGS_ANIMATIONONCE;
 			unit->health += gMissionVariables.unitRepairValue;
-			if ((s4)unit->health > (s4)gUnitTemplateAttributes[unit->type].hitPoints) {
+			if ((us4)unit->health > (us4)gUnitTemplateAttributes[unit->type].hitPoints) {
 				unit->health = gUnitTemplateAttributes[unit->type].hitPoints;
 			} else if (side == gSideId) {
 				if (owner->GetRealMoney() == 0) {
@@ -2989,10 +3013,10 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 			unit->targetY = next.y;
 			UnitAdjustState(unit, esMovingSimple);
 		} else if (!unit->stateDelay) {
-#line 5836 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(5803, 5824, 5836) SOURCE_FILE(unit.cpp)
 			exitX = unit->blockFromX + (u1)(Random(__FILE__, __LINE__) % 3 - 1);
 			exitY = unit->blockFromY + (u1)(Random(__FILE__, __LINE__) % 3 - 1);
-#line 2996 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3020 SOURCE_FILE(unit.cpp)
 			TUnit *obstacle = GetUnitOnTile(exitX * kMapTilePixels, exitY * kMapTilePixels, &foundSide, &foundIndex, false);
 			if (obstacle != NULL && obstacle != unit && !gDiplomacy[side][foundSide] && UnitCanMove(obstacle, 0)) {
 				UnitAdjustState(obstacle, esClearingTile);
@@ -3001,7 +3025,7 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 		}
 		break;
 	case esSandwormMoving:
-		if ((s4)unit->health < (s4)(gUnitTemplateAttributes[unit->type].hitPoints / 2)) {
+		if ((us4)unit->health < (us4)(gUnitTemplateAttributes[unit->type].hitPoints / 2)) {
 			UnitAdjustState(unit, esSandwormSleeping);
 			unit->stateDelay = gMissionVariables.sandWormShotSleep;
 		} else if (!MoveUnit(unit, side, index)) {
@@ -3041,12 +3065,12 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 			}
 		} else if (!(unit->flags & (u4)UFLAGS_STEALTH) && (!unit->stepsMin || unit->movementSteps < 2 * unit->stepsMin)) {
 			CreateParticles(unit->x / kPositionOnePixel, unit->y / kPositionOnePixel);
-#line 5959 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(5926, 5947, 5959) SOURCE_FILE(unit.cpp)
 			if (!(Random(__FILE__, __LINE__) % 80)) {
-#line 3047 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
-#line 5961 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3071 SOURCE_FILE(unit.cpp)
+#line SOURCE_LINE(5928, 5949, 5961) SOURCE_FILE(unit.cpp)
 				explosion = gTemplateGroupIDs.wormSwallow[Random(__FILE__, __LINE__) % 6];
-#line 3050 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3074 SOURCE_FILE(unit.cpp)
 				ModelAddExplosion(side, explosion, unit->x / kPositionOnePixel, unit->y / kPositionOnePixel, 0, 0, 0, 0, 0);
 				if (unit->x / kPositionOnePixel >= gViewportX && unit->x / kPositionOnePixel <= gViewportX + gViewportWidth && unit->y / kPositionOnePixel >= gViewportY &&
 					unit->y / kPositionOnePixel <= gViewportY + gViewportHeight &&
@@ -3088,10 +3112,10 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 				unit->targetY = exitY;
 			}
 		} else {
-#line 6051 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(6018, 6039, 6051) SOURCE_FILE(unit.cpp)
 			unit->targetX = Random(__FILE__, __LINE__) % gGameMap.width;
 			unit->targetY = Random(__FILE__, __LINE__) % gGameMap.height;
-#line 3095 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3119 SOURCE_FILE(unit.cpp)
 		}
 		UnitAdjustState(unit, esSandwormMoving);
 		break;
@@ -3105,10 +3129,10 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 			}
 		} else {
 			unit->health = gUnitTemplateAttributes[unit->type].hitPoints;
-#line 6080 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(6047, 6068, 6080) SOURCE_FILE(unit.cpp)
 			unit->targetX = Random(__FILE__, __LINE__) % gGameMap.width;
 			unit->targetY = Random(__FILE__, __LINE__) % gGameMap.height;
-#line 3112 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3136 SOURCE_FILE(unit.cpp)
 			UnitAdjustState(unit, esSandwormMoving);
 		}
 		break;
@@ -3146,11 +3170,10 @@ bf UpdateUnit(TUnit *unit, u1 side, u2 index)
 			ReturnToSavedTarget(unit);
 			MoveUnit(unit, side, index);
 		} else {
-#line 6186 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(6153, 6174, 6186) SOURCE_FILE(unit.cpp)
 			if (!(Random(__FILE__, __LINE__) % 3)) {
-				ModelAddExplosion(side, gTemplateGroupIDs.devastatorSpark[Random(__FILE__, __LINE__) % 3],
-#line 3153 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
-					unit->x / kPositionOnePixel, unit->y / kPositionOnePixel, 0, 0, 0, 0, 0);
+				ModelAddExplosion(side, gTemplateGroupIDs.devastatorSpark[Random(__FILE__, __LINE__) % 3], unit->x / kPositionOnePixel, unit->y / kPositionOnePixel, 0, 0, 0, 0, 0);
+#line 3177 SOURCE_FILE(unit.cpp)
 			}
 			if (unit->behaviorData) {
 				unit->behaviorData--;
@@ -3235,7 +3258,7 @@ bf UpdateBuilding(TBuilding *building, u1 side, u2 index)
 			}
 		}
 	} else if ((building->flags & BFLAGS_ANIMATIONSTATEMASK) && (building->flags & BFLAGS_HASANIMATION)) {
-		if ((s4)building->health >= (s4)(gBuildingTemplateAttributes[building->type].hitPoints / 2)) {
+		if ((us4)building->health >= (us4)(gBuildingTemplateAttributes[building->type].hitPoints / 2)) {
 			building->animationFrame++;
 			if (building->animationFrame / gBuildingTemplateAttributes[building->type].animationSpeed >=
 				gBuildingAnimationFrames[gBuildingTemplateAttributes[building->type].buildingAnimation]) {
@@ -3279,7 +3302,7 @@ bf UpdateBuilding(TBuilding *building, u1 side, u2 index)
 		BuildingEvacuateCrew(building, side);
 		building->flags &= ~(u4)BFLAGS_CREWEVACUATIONPENDING;
 	}
-	if ((s4)building->health > (s4)(gBuildingTemplateAttributes[building->type].hitPoints / 2) &&
+	if ((us4)building->health > (us4)(gBuildingTemplateAttributes[building->type].hitPoints / 2) &&
 		(building->flags & (u4)BFLAGS_HEALTHDECAY) && !(gGameTicks & 15)) {
 		building->health--;
 	}
@@ -3307,15 +3330,14 @@ bf UpdateBuilding(TBuilding *building, u1 side, u2 index)
 			if (image == NULL) {
 				image = gBuildingDataImages[art];
 			}
-#line 6483 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(6450, 6471, 6483) SOURCE_FILE(unit.cpp)
 			if (!((gGameTicks + (Random(__FILE__, __LINE__) & 1)) % gBuildingSmokeData[building->type].emissionInterval[i]) && (building->smokeMask & (1 << i))) {
-#line 3313 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3336 SOURCE_FILE(unit.cpp)
 				ModelAddExplosion(side, gBuildingSmokeData[building->type].explosion[i], building->x / kPositionOnePixel + gBuildingSmokeData[building->type].offsetX[i], building->y / kPositionOnePixel + gBuildingSmokeData[building->type].offsetY[i] - image->originalHeight, 0, 0, 0, 0, 0);
 			}
-#line 6487 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
-			if ((!(Random(__FILE__, __LINE__) & 0x7F) && building->smokeCountdown < 50) ||
-#line 3318 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
-				(s4)building->health > (s4)(gBuildingTemplateAttributes[building->type].hitPoints / 2)) {
+#line SOURCE_LINE(6454, 6475, 6487) SOURCE_FILE(unit.cpp)
+			if ((!(Random(__FILE__, __LINE__) & 0x7F) && building->smokeCountdown < 50) || (s4)building->health > (s4)(gBuildingTemplateAttributes[building->type].hitPoints / 2)) {
+#line 3341 SOURCE_FILE(unit.cpp)
 				building->smokeMask &= ~(1 << i);
 			}
 		}
@@ -3404,7 +3426,11 @@ bf UpdateBullet(TBullet *bullet, u1 side)
 	}
 	if ((bullet->flags & BULLETFLAGS_COLLIDEWITHWALLSANDTURRETS) &&
 		(gGameMap.map[POSITION_TO_TILE(bullet->x) + gCellRows[POSITION_TO_TILE(bullet->y)]].flags & CFLAGS_WALLORTURRET)) {
+#if DUNE_PATCH <= 102
+		DamageTiles(bullet->x / kPositionOnePixel, bullet->y / kPositionOnePixel, bullet->height, bullet->type, side, bullet->sourceIndex, bullet->flags & BULLETFLAGS_DAMAGEAIRBORNE);
+#else
 		DamageTiles(bullet->x / kPositionOnePixel, bullet->y / kPositionOnePixel, bullet->height, bullet->type, side, bullet->sourceIndex, (bullet->flags & BULLETFLAGS_DAMAGEAIRBORNE) > 0);
+#endif
 		s4 hitExplosion = gBulletTemplateAttributes[bullet->type].hitExplosion;
 		if (hitExplosion >= 0) {
 			PlaySoundAt(gExplosionAttributes[hitExplosion].sound, POSITION_TO_TILE(bullet->x),
@@ -3507,7 +3533,11 @@ bf UpdateBullet(TBullet *bullet, u1 side)
 			return true;
 		}
 		DamageTiles(bullet->x / kPositionOnePixel, bullet->y / kPositionOnePixel, bullet->height, bullet->type, side,
+#if DUNE_PATCH <= 102
+			bullet->sourceIndex, bullet->flags & BULLETFLAGS_DAMAGEAIRBORNE);
+#else
 			bullet->sourceIndex, (bullet->flags & BULLETFLAGS_DAMAGEAIRBORNE) > 0);
+#endif
 		s4 hitExplosion = gBulletTemplateAttributes[bullet->type].hitExplosion;
 		if (hitExplosion >= 0) {
 			PlaySoundAt(gExplosionAttributes[hitExplosion].sound, POSITION_TO_TILE(bullet->x),
@@ -3526,10 +3556,9 @@ bf UpdateBullet(TBullet *bullet, u1 side)
 		bullet->targetY = bullet->y / kPositionOnePixel;
 		bullet->height -= bullet->fallSpeed;
 		if (bullet->height <= 0) {
-#line 6870 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
-			if ((bullet->flags & BULLETFLAGS_BOUNCEONIMPACT) && (Random(__FILE__, __LINE__) & 3) != 1 &&
-#line 3532 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
-				bullet->fallSpeed > 6553.6) {
+#line SOURCE_LINE(6836, 6858, 6870) SOURCE_FILE(unit.cpp)
+			if ((bullet->flags & BULLETFLAGS_BOUNCEONIMPACT) && (Random(__FILE__, __LINE__) & 3) != 1 && bullet->fallSpeed > 6553.6) {
+#line 3562 SOURCE_FILE(unit.cpp)
 				bullet->fallSpeed /= -2;
 			} else {
 				bullet->height = 0;
@@ -3576,7 +3605,11 @@ bf UpdateBullet(TBullet *bullet, u1 side)
 		if (bullet->targetX >= 0 && bullet->targetX / kMapTilePixels < gGameMap.width &&
 			bullet->targetY >= 0 && bullet->targetY / kMapTilePixels < gGameMap.height) {
 			DamageTiles(bullet->targetX, bullet->targetY, bullet->height, bullet->type, side,
+#if DUNE_PATCH <= 102
+				bullet->sourceIndex, bullet->flags & BULLETFLAGS_DAMAGEAIRBORNE);
+#else
 				bullet->sourceIndex, (bullet->flags & BULLETFLAGS_DAMAGEAIRBORNE) > 0);
+#endif
 		}
 		s4 hitExplosion = gBulletTemplateAttributes[bullet->type].hitExplosion;
 		if (hitExplosion >= 0) {
@@ -3626,18 +3659,26 @@ void DestroyBuilding(u1 side, u2 index, bf sold)
 		u2 bulletIndex;
 		for (i = 0; i < count * kDebrisPerOccupiedCell; i++) {
 			do {
-#line 7048 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(7014, 7036, 7048) SOURCE_FILE(unit.cpp)
 				x = Random(__FILE__, __LINE__) % kBuildingFootprintSide;
 				y = Random(__FILE__, __LINE__) % kBuildingFootprintSide;
-#line 3633 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3666 SOURCE_FILE(unit.cpp)
 			} while (!(occupied & (1 << (x + y * kBuildingFootprintSide))));
 			x *= kMapTilePixels;
 			y *= kMapTilePixels;
-#line 7054 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#if DUNE_PATCH <= 102
+#line 7020 SOURCE_FILE(unit.cpp)
+			x += pixelX + Random(__FILE__, __LINE__) % kMapTilePixels;
+			y += pixelY + Random(__FILE__, __LINE__) % kMapTilePixels;
+			ModelAddExplosion(side, explosionType, x, y, 0, EXPLOSIONFLAGS_DELAYDRAWING, Random(__FILE__, __LINE__) & 31, 0, 0);
+#line 3675 SOURCE_FILE(unit.cpp)
+#else
+#line SOURCE_LINE(7020, 7042, 7054) SOURCE_FILE(unit.cpp)
 			x += pixelX + Random(__FILE__, __LINE__) % kMapTilePixels;
 			y += pixelY + Random(__FILE__, __LINE__) % kMapTilePixels;
 			ModelAddExplosion(side, explosionType, x, y, 0, EXPLOSIONFLAGS_DELAYDRAWING, (u1)(Random(__FILE__, __LINE__) & 31) > 0, 0, 0);
-#line 3641 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3681 SOURCE_FILE(unit.cpp)
+#endif
 			if (gTemplateGroupIDs.debrisCount) {
 				image = gBuildingElements[gBuildingTemplateAttributes[building->type].buildingArtIndex][0];
 				if (image == NULL) {
@@ -3645,21 +3686,21 @@ void DestroyBuilding(u1 side, u2 index, bf sold)
 				}
 				x = pixelX + image->originalWidth / 2;
 				y = pixelY + image->originalHeight / 2;
-#line 7068 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(7034, 7056, 7068) SOURCE_FILE(unit.cpp)
 				debris = Random(__FILE__, __LINE__) % gTemplateGroupIDs.debrisCount;
-				bulletIndex = ModelAddBullet(side, gTemplateGroupIDs.debris[debris],
-					(Random(__FILE__, __LINE__) & 15) + 8, index, x, y, x, y, kNoPoolIndex, kNoSideIndex);
-#line 3653 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+
+				bulletIndex = ModelAddBullet(side, gTemplateGroupIDs.debris[debris], (Random(__FILE__, __LINE__) & 15) + 8, index, x, y, x, y, kNoPoolIndex, kNoSideIndex);
+#line 3694 SOURCE_FILE(unit.cpp)
 				if (bulletIndex != kNoPoolIndex) {
 					if (side >= kMaxSides || bulletIndex > kMaxUnitsPerSide) {
 						DebugFatal("Unit.cpp", "Oh dear. Stuff out of range");
 					}
-#line 7077 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(7043, 7065, 7077) SOURCE_FILE(unit.cpp)
 					GetSide(side)->objectArray[bulletIndex].bullet.velocityX = ((Random(__FILE__, __LINE__) & 31) - 16) * kDebrisVelocityStep;
 					GetSide(side)->objectArray[bulletIndex].bullet.velocityY = ((Random(__FILE__, __LINE__) & 31) - 16) * kDebrisVelocityStep;
 					GetSide(side)->objectArray[bulletIndex].bullet.height = (Random(__FILE__, __LINE__) & 3) << kPositionFractionBits;
 					GetSide(side)->objectArray[bulletIndex].bullet.fallSpeed = -(((Random(__FILE__, __LINE__) & 1) + 2) << kPositionFractionBits);
-#line 3663 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3704 SOURCE_FILE(unit.cpp)
 					GetSide(side)->objectArray[bulletIndex].bullet.flags |= BULLETFLAGS_BOUNCEONIMPACT;
 				}
 			}
@@ -3690,9 +3731,9 @@ void DestroyUnit(u1 side, u2 index)
 		DestroyUnit(side, unit->enemyIndex);
 	}
 	if (gUnitTemplateAttributes[unit->type].isInfantry && (unit->infantryAnimation < 9 || unit->infantryAnimation > 13)) {
-#line 7122 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(7088, 7110, 7122) SOURCE_FILE(unit.cpp)
 		UnitSetInfantryAnimation(unit, (Random(__FILE__, __LINE__) & 3) + 9);
-#line 3696 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3737 SOURCE_FILE(unit.cpp)
 	}
 	if (gUnitTemplateAttributes[unit->type].behavior == eUnitBehaviorCarryall) {
 		for (u1 i = 0; i < owner->queueCount; i++) {
@@ -3718,9 +3759,9 @@ void DestroyUnit(u1 side, u2 index)
 	}
 	if (gUnitTemplateAttributes[unit->type].isInfantry && unit->state != esInfiltrating) {
 		ch soundName[20];
-#line 7163 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(7129, 7151, 7163) SOURCE_FILE(unit.cpp)
 		sprintf(soundName, "S_MANDYING%d", Random(__FILE__, __LINE__) % 9 + 1);
-#line 3724 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3765 SOURCE_FILE(unit.cpp)
 		PlaySoundAt(GetSampleID(soundName), POSITION_TO_TILE(unit->x), POSITION_TO_TILE(unit->y));
 	}
 	unit->health = 0;
@@ -3740,7 +3781,7 @@ void ClosestBuildingTile(TBuilding *building, s4 x, s4 y, s4 *tileX, s4 *tileY)
 	firstY /= kMapTilePixels;
 	u4 occupancy = gBuildingTemplateAttributes[building->type].occupancyMask;
 	u4 bit = 1;
-	s4 bestDistance = 0x800;
+	us4 bestDistance = 0x800;
 	bf found = false;
 	for (s4 row = 0; row < kBuildingFootprintSide; row++) {
 		for (s4 column = 0; column < kBuildingFootprintSide; column++) {
@@ -3824,7 +3865,7 @@ void DamageTiles(u4 x, u4 y, u4 height, u1 bulletType,
 				s4 centerY = TILE_TO_CENTER_PIXEL(nearestY);
 				s4 dx = x - centerX;
 				s4 dy = y - centerY;
-				if (abs(dx) < (s4)radius && abs(dy) < (s4)radius) {
+				if (abs(dx) < (us4)radius && abs(dy) < (us4)radius) {
 					float distance = sqrt((float)(dx * dx) + dy * dy);
 					if (distance < radius) {
 						damage = gBulletTemplateAttributes[bulletType].damage;
@@ -3864,10 +3905,10 @@ void DamageTiles(u4 x, u4 y, u4 height, u1 bulletType,
 							building->health = health;
 							if ((s4)building->health < (s4)(gBuildingTemplateAttributes[building->type].hitPoints / 2) &&
 								(gBuildingTemplateAttributes[building->type].flags & BTFLAGS_SELECTABLE)) {
-#line 7450 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(7415, 7437, 7450) SOURCE_FILE(unit.cpp)
 								building->smokeCountdown = (Random(__FILE__, __LINE__) % 128) + 64;
 								building->smokeMask |= Random(__FILE__, __LINE__) % 0xFFFFFFFF;
-#line 3871 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3912 SOURCE_FILE(unit.cpp)
 							}
 						}
 					}
@@ -3904,14 +3945,14 @@ void DamageTiles(u4 x, u4 y, u4 height, u1 bulletType,
 			s4 unitY = unit->y / kPositionOnePixel;
 			s4 dx = x - unitX;
 			s4 dy = y - unitY;
-			if (abs(dx) < (s4)radius && abs(dy) < (s4)radius) {
+			if (abs(dx) < (us4)radius && abs(dy) < (us4)radius) {
 				float distance = sqrt((float)(dx * dx) + dy * dy);
 				if (distance < radius) {
 					damage = gBulletTemplateAttributes[bulletType].damage;
 					damage = damage * gWarheadData[gBulletTemplateAttributes[bulletType].warhead].armourValues[gUnitTemplateAttributes[unit->type].armour] / 100;
 					damage = damage * ((radius - distance) / radius);
 					unit->flags |= UFLAGS_DAMAGEDTHISTICK;
-					if ((s4)damage >= (s4)unit->health) {
+					if ((us4)damage >= (us4)unit->health) {
 						if (bulletType != gTemplateGroupIDs.spiceExplosionBullet) {
 							if (attackingSide != kNoSideIndex && gDiplomacy[side][attackingSide] == eSideDiplomacyNeutral) {
 								MakeSidesHostile(side, attackingSide);
@@ -3951,10 +3992,10 @@ void DamageTiles(u4 x, u4 y, u4 height, u1 bulletType,
 						} else {
 							unit->flags &= ~UFLAGS_SUPPRESSATTACKWARNINGONCE;
 						}
-						if (!worm && (s4)unit->health < (s4)(gUnitTemplateAttributes[unit->type].hitPoints / 2)) {
-#line 7610 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+						if (!worm && (us4)unit->health < (us4)(gUnitTemplateAttributes[unit->type].hitPoints / 2)) {
+#line SOURCE_LINE(7575, 7597, 7610) SOURCE_FILE(unit.cpp)
 							unit->smokeCountdown = (Random(__FILE__, __LINE__) % 128) + 64;
-#line 3958 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 3999 SOURCE_FILE(unit.cpp)
 						}
 						if (unit->damageSourceIndex == kNoPoolIndex && bulletType != gTemplateGroupIDs.spiceExplosionBullet && attackingSide != side) {
 							unit->damageSourceIndex = attackingIndex;
@@ -3991,9 +4032,9 @@ void DamageTiles(u4 x, u4 y, u4 height, u1 bulletType,
 				cell->craterDamage += (u1)(damage / kDamagePerCraterStep);
 				if (cell->craterDamage > kCraterDamageThreshold && (cell->flags & CFLAGS_CONCRETE) && (cell->flags & CFLAGS_BUILDABLE)) {
 					cell->flags &= ~CFLAGS_CONCRETE;
-#line 7688 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(7653, 7675, 7688) SOURCE_FILE(unit.cpp)
 					cell->tileIndex = gMapGroundRestorationTiles[Random(__FILE__, __LINE__) % 8];
-#line 3997 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 4038 SOURCE_FILE(unit.cpp)
 				}
 			} else {
 				gGameMap.map[tileX + gCellRows[tileY]].craterDamage = 255;
@@ -4023,8 +4064,13 @@ bf UpdateExplosion(TExplosion *explosion, u1 side)
 	if (explosion->flags & EXPLOSIONFLAGS_APPLYVELOCITY) {
 		explosion->x += explosion->velocityX;
 		explosion->y += explosion->velocityY;
+#if DUNE_PATCH <= 102
+		explosion->velocityX *= 0.92;
+		explosion->velocityY *= 0.92;
+#else
 		explosion->velocityX = 0;
 		explosion->velocityY = 0;
+#endif
 	}
 	if (explosion->flags & EXPLOSIONFLAGS_FIRINGPATTERN) {
 		u4 mask = 1 << explosion->delay;
@@ -4044,8 +4090,8 @@ bf UpdateExplosion(TExplosion *explosion, u1 side)
 		explosion->delay--;
 	} else {
 		explosion->flags &= ~EXPLOSIONFLAGS_DELAYDRAWING;
-		explosion->delay = 2;
 		explosion->animationFrame++;
+		explosion->delay = 2;
 		if (explosion->animationFrame >= gExplosionArtFrameCounts[explosion->type]) {
 			explosion->animationFrame = 0;
 			return false;
@@ -4571,16 +4617,20 @@ bf PickupCrate(TUnit *unit, u1 side, u2 index)
 				}
 				if (side == gSideId) {
 					ClearTImage(gRadarRevealedMap, 0, 0);
+#if DUNE_PATCH > 102
 					if (GetMapShroudChecksum() != gLastMapShroudChecksum) {
 						gPlayerCheatReportFlags[gSideId] |= CHEATREPORTFLAGS_SHROUDOFF;
 					}
-					s4 x;
-					for (s4 y = 0; y < gGameMap.height; y++) {
+#endif
+					us4 x;
+					for (us4 y = 0; y < gGameMap.height; y++) {
 						for (x = 0; x < gGameMap.width; x++) {
 							gGameMap.map[x + gCellRows[y]].shroudIndex = 1;
 						}
 					}
+#if DUNE_PATCH > 102
 					gLastMapShroudChecksum = GetMapShroudChecksum();
+#endif
 					UpdateSideVisibility(side);
 				}
 				break;
@@ -4588,17 +4638,17 @@ bf PickupCrate(TUnit *unit, u1 side, u2 index)
 				u1 group;
 				u1 behavior;
 				do {
-#line 8928 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(8885, 8915, 8928) SOURCE_FILE(unit.cpp)
 					group = Random(__FILE__, __LINE__) % gSetupUnitTemplateCount;
-#line 4594 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 4644 SOURCE_FILE(unit.cpp)
 					behavior = gUnitTemplateAttributes[GetSide(side)->MyVersionOfUnit(group, false)].behavior;
 				} while (behavior == eUnitBehaviorSandworm || behavior == eUnitBehaviorFrigate || behavior == eUnitBehaviorOrnithopter || behavior == eUnitBehaviorCarryall || behavior == eUnitBehaviorDeathHand);
 				if (gUnitTemplateAttributes[GetSide(side)->MyVersionOfUnit(group, false)].isInfantry) {
 					for (u4 i = 0; i < 5; i++) {
 						do {
-#line 8939 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line SOURCE_LINE(8896, 8926, 8939) SOURCE_FILE(unit.cpp)
 							group = Random(__FILE__, __LINE__) % gSetupUnitTemplateCount;
-#line 4602 "C:\\MsDev\\Projects\\July2000\\code\\unit.cpp"
+#line 4652 SOURCE_FILE(unit.cpp)
 						} while (!gUnitTemplateAttributes[GetSide(side)->MyVersionOfUnit(group, false)].isInfantry);
 						ModelAddUnit(side, GetSide(side)->MyVersionOfUnit(group, false), unit->blockToX, unit->blockToY, unit->blockToX, unit->blockToY, 0, 0);
 					}
@@ -4772,7 +4822,9 @@ bf UnitCanMove(TUnit *unit, s4 allowAwaitingPickup)
 // 0x0049F4D0
 void UpdateSideVisibility(u1 side)
 {
+#if DUNE_PATCH > 102
 	CheckMapShroud();
+#endif
 	for (u1 i = 0; i < 8; i++) {
 		HandleUnitShroudCircles();
 	}
@@ -4781,7 +4833,9 @@ void UpdateSideVisibility(u1 side)
 		building = &buildingObject->building;
 		RevealBuildingShroud(building->type, building->x / kMapTilePixels / kPositionOnePixel, (building->y / kPositionOnePixel - gBuildingTemplateAttributes[building->type].artHeight) / kMapTilePixels);
 	}
+#if DUNE_PATCH > 102
 	gLastMapShroudChecksum = GetMapShroudChecksum();
+#endif
 }
 
 // 0x0049F580
@@ -4857,7 +4911,7 @@ void UnitUpdateConcealment(TUnit *unit, u1 side)
 	} else if (HasOtherSideConcealmentDetectorNearTile(unit->blockFromX, unit->blockFromY, side, 1)) {
 		inhibited = true;
 	}
-	if ((s4)unit->health < (s4)(gUnitTemplateAttributes[unit->type].hitPoints / 3) && UnitIsConcealed(unit)) {
+	if ((us4)unit->health < (us4)(gUnitTemplateAttributes[unit->type].hitPoints / 3) && UnitIsConcealed(unit)) {
 		UnitEndConcealment(unit);
 		return;
 	}

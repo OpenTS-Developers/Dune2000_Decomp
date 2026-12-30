@@ -107,7 +107,7 @@ void BlitParticles(TImage *image)
 		TParticle *p = gParticles;
 		for (s4 i = 0; i < kMaxParticles; i++, p++) {
 			if (p->used) {
-				s4 tabHeight;
+				us4 tabHeight;
 				s4 worldX;
 				s4 worldY;
 
@@ -179,17 +179,17 @@ void CreateParticles(u2 x, u2 y)
 	TParticleVector step;
 	TParticleVector stationaryStep;
 	for (s4 i = 0; i < kParticleEmissionAttempts; i++) {
-#line 276 "C:\\MsDev\\Projects\\July2000\\code\\particle.cpp"
+#line SOURCE_LINE(273, 276, 276) SOURCE_FILE(particle.cpp)
 		s4 spreadX = kParticleSpreadRadius - (Random(__FILE__, __LINE__) % (2 * kParticleSpreadRadius + 1));
 		s4 spreadY = kParticleSpreadRadius - (Random(__FILE__, __LINE__) % (2 * kParticleSpreadRadius + 1));
-#line 186 "C:\\MsDev\\Projects\\July2000\\code\\particle.cpp"
+#line 186 SOURCE_FILE(particle.cpp)
 		if (spreadX * spreadX + spreadY * spreadY < kParticleSpreadRadius * kParticleSpreadRadius) {
 			position.x = x + spreadX;
 			position.y = y + spreadY;
-#line 285 "C:\\MsDev\\Projects\\July2000\\code\\particle.cpp"
+#line SOURCE_LINE(282, 285, 285) SOURCE_FILE(particle.cpp)
 			step.x = (Random(__FILE__, __LINE__) % kParticleStepRange) / (double)kParticleStepDivisor;
 			step.y = (Random(__FILE__, __LINE__) % kParticleStepRange) / (double)kParticleStepDivisor;
-#line 193 "C:\\MsDev\\Projects\\July2000\\code\\particle.cpp"
+#line 193 SOURCE_FILE(particle.cpp)
 			if (spreadX < 0) {
 				step.x = -step.x;
 			}
@@ -205,10 +205,10 @@ void CreateParticles(u2 x, u2 y)
 			} else {
 				colour = gRemapToBlackTables[kParticleBlackRemapOffset + gTilesetResource[tileIndex]->buffer[tilePixelY * kMapTilePixels + tilePixelX]];
 			}
-#line 324 "C:\\MsDev\\Projects\\July2000\\code\\particle.cpp"
+#line SOURCE_LINE(321, 324, 324) SOURCE_FILE(particle.cpp)
 			AddParticle(position, step, Random(__FILE__, __LINE__) % kParticleLifetimeRange + kParticleMovingLifetimeBase, colour);
 			AddParticle(position, stationaryStep, Random(__FILE__, __LINE__) % kParticleLifetimeRange + kParticleStillLifetimeBase, colour);
-#line 212 "C:\\MsDev\\Projects\\July2000\\code\\particle.cpp"
+#line 212 SOURCE_FILE(particle.cpp)
 		}
 	}
 }

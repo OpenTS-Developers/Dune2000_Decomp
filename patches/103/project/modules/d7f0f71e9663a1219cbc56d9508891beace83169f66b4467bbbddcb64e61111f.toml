@@ -1,0 +1,4 @@
+id = '30e83fbc-d140-b059-a05c-1ac747f97b92'
+name = 'image/import-descriptors'
+object_path = 'image/import-descriptors.obj'
+origin = 'linker'

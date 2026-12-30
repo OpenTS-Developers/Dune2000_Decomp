@@ -428,7 +428,7 @@ fea1aed4-ca72-4f7c-c7e5-2bac915a1175,?BanUser@@YAXXZ,,a12769a3-28f3-6c0c-d453-ec
 9ca9481d-3676-3548-5417-8efde6bf09f4,??0GraphicBufferClass@@QAE@HHW4GBC_Enum@@@Z,,74c457b5-91ae-7f74-f14d-f78b15a713bb,0x2b50,external,function,0x69,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:3889
 9e25f914-c1a4-a29a-df2e-6e33a3367697,?FileSeek@@YAHPAU_iobuf@@HH@Z,,7503aea9-aad3-eec7-d15e-fa1ae7a49a46,0x2bba0,external,function,0x18,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:3900
 9e33e632-c71f-ec35-7e1e-08dcdea7c633,?Movie_Unlock_Surface@@YAHXZ,,db0f750c-af9a-2bd5-131c-f12f96c61fb1,0x38a0,external,function,0xb,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4025
-9e632878-915c-3043-5f28-6345a0eea047,?FileFatal@@YAXPBDE@Z,,7503aea9-aad3-eec7-d15e-fa1ae7a49a46,0x2b730,external,function,0x97,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:3892
+9e632878-915c-3043-5f28-6345a0eea047,?FileFatal@@YAXPBDE@Z,,77932f09-acf3-7f8c-8e14-58114f304d22,0x2b730,external,function,0x97,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:3892
 9ed23665-50b4-ad7a-c9a5-e2c871bd310b,?FileWrite@@YAIPAXIIPAU_iobuf@@@Z,,7503aea9-aad3-eec7-d15e-fa1ae7a49a46,0x2bb80,external,function,0x1d,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:3899
 9f117bdc-e15b-3dc9-b088-b26f79ead6bf,?BlitSidebarButtons@@YAXPAUTImage@@@Z,,07d81fbd-c8bb-89ae-7a00-7c9775d35935,0x27cc0,external,function,0x8c,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:3860
 a1245584-d416-efb0-d507-ee3abb2ee97d,?SaveHighScores@@YAXXZ,,8aa23664-e72e-6b1f-0557-75ea2519e455,0x3efd0,external,function,0x57,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4075
@@ -588,7 +588,7 @@ f6b75dd6-a340-6c02-ad3c-ba7c422c097b,?Add_Broadcast_Address@WinsockInterfaceClas
 38f0f7c0-7423-eaec-1b4d-cae214726872,?Discard_In_Buffers@WinsockInterfaceClass@@UAEXXZ,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7ad0,external,function,0x8,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4618
 3c4e324a-2cf4-7583-6dce-d81957842aa8,??0FieldClass@@QAE@PADJ@Z,,a82aca12-d1e5-e742-8188-3ea4bec501df,0x8310,external,function,0x57,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4742
 42d8d4ab-5ed8-bdb4-ecf5-11c486e9b862,?Read@WinsockInterfaceClass@@UAEHPAXAAH01@Z,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7b80,external,function,0x6a,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4624
-46b28ba2-94e0-2467-c94f-515d038009d2,?AtlUnadvise@ATL@@YGJPAUIUnknown@@ABU_GUID@@K@Z,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x8820,external,function,0xae,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4792
+46b28ba2-94e0-2467-c94f-515d038009d2,?AtlUnadvise@ATL@@YGJPAUIUnknown@@ABU_GUID@@K@Z,,4992e7b4-2f45-56b4-b728-03254d5340e8,0x8820,external,function,0xae,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4792
 4857f707-5af3-0f5e-cdc4-80301aecf0dd,?OnServerBannedYou@CChatEventSink@@UAGJJJ@Z,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x8970,external,function,0xa3,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4800
 52baffb2-bf11-d2e4-c0e3-37e31795e328,?Get_Host_Name@WinsockInterfaceClass@@UAE_NPADH@Z,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7d70,external,function,0x18,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4639
 56af5819-0909-e98e-770f-c02c67b99e47,?Stop_Listening@WinsockInterfaceClass@@UAEXXZ,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7ab0,external,function,0x1a,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4616
@@ -597,7 +597,7 @@ f6b75dd6-a340-6c02-ad3c-ba7c422c097b,?Add_Broadcast_Address@WinsockInterfaceClas
 6cc13254-9ce5-308b-7bd1-1d2478563c94,??0UDPInterfaceClass@@QAE@XZ,,95d6b3b5-b1c4-7e3e-8285-bce7e08d915e,0x7d90,external,function,0x5d,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4643
 7ca57a52-22b4-7b44-db2d-e8f580c8cec7,??_GUDPInterfaceClass@@UAEPAXI@Z,,95d6b3b5-b1c4-7e3e-8285-bce7e08d915e,0x7e10,external,function,0x1e,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4660
 80fe5040-91eb-9267-da35-4096370e8760,?Clear_Socket_Error@WinsockInterfaceClass@@UAEXI@Z,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7ce0,external,function,0x4f,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4630
-8173ad98-86fe-3a14-df81-cd38828e2552,?AtlAdvise@ATL@@YGJPAUIUnknown@@0ABU_GUID@@PAK@Z,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x8750,external,function,0xb3,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4785
+8173ad98-86fe-3a14-df81-cd38828e2552,?AtlAdvise@ATL@@YGJPAUIUnknown@@0ABU_GUID@@PAK@Z,,4992e7b4-2f45-56b4-b728-03254d5340e8,0x8750,external,function,0xb3,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4785
 84ef6098-807d-4015-a863-db0d2093d4f3,_$E2,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x8960,local,function,0x1,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4799
 86c78d30-ac0b-1af7-c028-470cb671cbe9,?Remove_Broadcast_Address@UDPInterfaceClass@@UAEXPAX@Z,,95d6b3b5-b1c4-7e3e-8285-bce7e08d915e,0x7f00,external,function,0x13,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4685
 8e04e8ef-55f5-15e2-9806-67f7bf69c1fd,?Get_Protocol@UDPInterfaceClass@@UAE?AW4tProtocolEnum@@XZ,,95d6b3b5-b1c4-7e3e-8285-bce7e08d915e,0x7df0,external,function,0x6,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4655
@@ -608,16 +608,16 @@ f6b75dd6-a340-6c02-ad3c-ba7c422c097b,?Add_Broadcast_Address@WinsockInterfaceClas
 a9781ff4-ecac-6e32-12ab-8417acfa3111,?WriteTo@WinsockInterfaceClass@@UAEXPAXH0@Z,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7bf0,external,function,0x7a,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4628
 b1307089-ab1e-7d91-f42d-84371ed369e6,??1UDPInterfaceClass@@UAE@XZ,,95d6b3b5-b1c4-7e3e-8285-bce7e08d915e,0x7e30,external,function,0x87,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4664
 b213317d-ae3d-b8f7-0d16-e0720cb331ed,?Init@WinsockInterfaceClass@@QAE_NXZ,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7af0,external,function,0x82,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4621
-b7fc8698-4f51-a746-5429-c268d8b906df,??1?$CComPtr@UIConnectionPoint@@@ATL@@QAE@XZ,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x8810,external,function,0xd,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4791
+b7fc8698-4f51-a746-5429-c268d8b906df,??1?$CComPtr@UIConnectionPoint@@@ATL@@QAE@XZ,,4992e7b4-2f45-56b4-b728-03254d5340e8,0x8810,external,function,0xd,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4791
 ba73eb70-7500-7c3c-6521-228b883841e9,??0FieldClass@@QAE@PADE@Z,,a82aca12-d1e5-e742-8188-3ea4bec501df,0x82b0,external,function,0x57,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4741
 c19e1606-765a-92ad-2c1d-ee05845d5d6b,?Open_Socket@UDPInterfaceClass@@UAE_NI@Z,,95d6b3b5-b1c4-7e3e-8285-bce7e08d915e,0x7f20,external,function,0x135,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4688
 c3cc35a5-e2c0-4ac3-3117-d15dc50e07ad,?debugprint@@YAXPBD@Z,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x8930,external,function,0x17,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4797
 ca7c7a5d-66b4-74aa-68c8-795cb2f70ef3,?Net_To_Host@FieldClass@@QAEXXZ,,a82aca12-d1e5-e742-8188-3ea4bec501df,0x84d0,external,function,0x58,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4750
 d0d85622-3807-2035-07bd-64694d63acf1,?OnServerList@CChatEventSink@@UAGJJPAUServer@@@Z,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x8c90,external,function,0x2bd,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4829
 d1ef0ca4-78e8-7240-bdc7-83fef2f19e0b,??0FieldClass@@QAE@PAD0@Z,,a82aca12-d1e5-e742-8188-3ea4bec501df,0x83d0,external,function,0x66,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4745
-e0111831-22a6-7fa2-1c34-41693324efeb,?AtlModuleInit@ATL@@YGJPAU_ATL_MODULE@1@PAU_ATL_OBJMAP_ENTRY@1@PAX@Z,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x88d0,external,function,0x5e,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4796
+e0111831-22a6-7fa2-1c34-41693324efeb,?AtlModuleInit@ATL@@YGJPAU_ATL_MODULE@1@PAU_ATL_OBJMAP_ENTRY@1@PAX@Z,,4992e7b4-2f45-56b4-b728-03254d5340e8,0x88d0,external,function,0x5e,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4796
 e40d81ed-c619-1ad0-e42d-40b476503fef,?Close_Socket@WinsockInterfaceClass@@UAEXXZ,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7a20,external,function,0x1a,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4609
-eb872fcf-6bff-17a9-0a0a-6088e4a3d16c,?AtlInternalQueryInterface@ATL@@YGJPAXPBU_ATL_INTMAP_ENTRY@1@ABU_GUID@@PAPAX@Z,,4c7d2518-9469-2ac5-e125-6d28911fae28,0x8670,external,function,0xdb,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4776
+eb872fcf-6bff-17a9-0a0a-6088e4a3d16c,?AtlInternalQueryInterface@ATL@@YGJPAXPBU_ATL_INTMAP_ENTRY@1@ABU_GUID@@PAPAX@Z,,4992e7b4-2f45-56b4-b728-03254d5340e8,0x8670,external,function,0xdb,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4776
 f05bfca6-f31d-26f8-3bc7-3a42e9582f65,?Broadcast@WinsockInterfaceClass@@UAEXPAXH@Z,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7c70,external,function,0x6c,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4629
 f65e3b34-06ce-48a5-c2df-79f775be1611,?Protocol_Event_Message@UDPInterfaceClass@@UAEHXZ,,95d6b3b5-b1c4-7e3e-8285-bce7e08d915e,0x7e00,external,function,0x6,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4658
 faca6046-217f-1677-93de-f5e6163f2e19,?Discard_Out_Buffers@WinsockInterfaceClass@@UAEXXZ,,9b031c12-6c5b-3e00-413a-4a6bb8110e91,0x7ae0,external,function,0x8,,,ae45cce7-93a1-0d39-b887-ebaa2878981a:4620

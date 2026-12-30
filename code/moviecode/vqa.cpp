@@ -60,27 +60,12 @@ int gVQAUnknown004DB710[128] = {
 	1,	1
 };
 
-// 0x004F0ED8
-GraphicBufferClass *VQASoftwareBuffer = NULL;
-// 0x004F0EDC
-GraphicBufferClass *VQASecondSoftwareBuffer = NULL;
-// 0x004F0EE0
-GraphicBufferClass *VQAVideoBuffer = NULL;
-// 0x004F0EE4
-GraphicBufferClass *VQAVisibleBuffer = NULL;
-// 0x004F0EE8
-extern "C" {
-unsigned short *HicolorTable = NULL;
-}
 // 0x004F0EEC
 int VQAGraphWidth = 0;
 // 0x004F0EF0
 int VQAGraphHeight = 0;
 // 0x004F0EF4
 int VQAGraphMode = VIDEO_SYSTEM_PALETTED_8;
-
-// 0x004F0EF8 Never referenced.
-unsigned char gVQAUnknown004F0EF8[32] = {0};
 
 long __cdecl VQACCFileHandler(VQAHandle * vqa, long action, void * buffer, long nbytes);
 long VQACacheHandler(VQAHandle * vqa, long action, void * buffer, long nbytes);
@@ -348,7 +333,7 @@ VQAClass::~VQAClass(void)
 {
 #line 277 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 	assert(IsFileOpen == FALSE);
-#line 352 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
+#line 337 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 }
 
 // 0x00406930
@@ -358,7 +343,7 @@ long VQAClass::Cache_VQA(unsigned long bytes_to_cache)
 		IsFileOpen = FileHandle.Open(Filename, MODE_READ_ONLY);
 #line 301 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 		assert(IsFileOpen);
-#line 362 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
+#line 347 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 		if (!IsFileOpen) {
 			return(CACHE_OPEN_FILE_ERROR);
 		}
@@ -377,7 +362,11 @@ long VQAClass::Cache_VQA(unsigned long bytes_to_cache)
 	if (bytes_to_cache == CACHE_REST_OF_FILE) {
 		bytes_to_cache = Cache.file_size - Cache.file_offset;
 	} else {
+#if DUNE_PATCH <= 102
+		if (Cache.file_offset + bytes_to_cache > Cache.file_size) {
+#else
 		if ((int)(Cache.file_offset + bytes_to_cache) > Cache.file_size) {
+#endif
 			bytes_to_cache = Cache.file_size - Cache.file_offset;
 		}
 	}
@@ -544,7 +533,7 @@ int VQAClass::Play_VQA(int last_frame_to_play)
 		VQA_GetBlockInfo(Handle, blockw, blockh, cmode);
 #line 663 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 		assert(cmode == 1 || cmode == 4);
-#line 548 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
+#line 537 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 		if (cmode == 1) {
 			Hicolor_Init_Table(PrimaryColorMode);
 			table_initialized = TRUE;
@@ -662,7 +651,11 @@ int VQAClass::Get_Desired_Color_Mode(void)
 }
 
 // 0x004070B0
+#if DUNE_PATCH <= 103
+BOOL VQAClass::Set_Draw_Buffer(void * buffer, int buffer_width, int buffer_height, int x_offset, int y_offset)
+#else
 bool VQAClass::Set_Draw_Buffer(void * buffer, int buffer_width, int buffer_height, int x_offset, int y_offset)
+#endif
 {
 	if (buffer_width == -1) {
 		buffer_width = DrawBufferWidth;
@@ -681,11 +674,22 @@ bool VQAClass::Set_Draw_Buffer(void * buffer, int buffer_width, int buffer_heigh
 		y_offset = 0;
 	}
 
+#if DUNE_PATCH <= 103
+	if (buffer != NULL) {
+		long rc = VQA_Set_DrawBuffer(Handle, (unsigned char *)buffer, buffer_width, buffer_height, x_offset, y_offset);
+#line 999 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
+		assert(rc == VQAERR_NONE);
+#line 683 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
+		if (rc != VQAERR_NONE) return(FALSE);
+	}
+	return(TRUE);
+#else
 	long rc = VQA_Set_DrawBuffer(Handle, (unsigned char *)buffer, buffer_width, buffer_height, x_offset, y_offset);
 #line 999 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 	assert(rc == VQAERR_NONE);
-#line 688 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
+#line 691 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 	return(VQAERR_NONE == rc);
+#endif
 }
 
 // 0x00407140
@@ -743,14 +747,14 @@ long VQAClass::CCFileHandler(long action, void * buffer, long nbytes)
 			IsFileOpen = FileHandle.Open((char *)buffer, MODE_READ_ONLY);
 #line 1114 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 			assert(IsFileOpen);
-#line 747 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
+#line 751 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 			error = (IsFileOpen == FALSE);
 			break;
 
 		case VQACMD_READ:
 #line 1131 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 			assert(nbytes > 0);
-#line 754 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
+#line 758 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Vqa.cpp"
 			if (FileHandle.Read(buffer, nbytes) != nbytes) {
 				error = 1;
 			} else {
@@ -899,3 +903,11 @@ long __cdecl VQAEventHandler(VQAHandle * vqa, long action, void * buffer, long n
 
 	return(error);
 }
+
+#if DUNE_PATCH <= 103
+// 1.03: 0x00407040
+long TestVBIBit(void)
+{
+	return(0);
+}
+#endif

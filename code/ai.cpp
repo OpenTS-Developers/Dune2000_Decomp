@@ -16,7 +16,7 @@
 #include "map.h"
 #include "mission.h"
 #include "model.h"
-#include "order.h"
+#include "network.h"
 #include "setup.h"
 #include "side.h"
 #include "uimanager.h"
@@ -250,21 +250,21 @@ void CEnemyAI::ActivateAI(void)
 		DebugFatal("AI.CPP", "AI not initialised correctly for side %d. Tech %d, Cash %d [%s]", fSide,
 			gMissionSettings.tech[fSide], gMissionSettings.cash[fSide], gMissionBriefingName);
 	}
-#line 226 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 226 SOURCE_FILE(AI.cpp)
 	s4 roll = Random(__FILE__, __LINE__) % 30 + 60;
-#line 256 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 256 SOURCE_FILE(AI.cpp)
 	fStarportPriceFactor = roll;
 	fStarportPriceFactor /= 100.0f;
 	fBuildingAttackCountdown = fFirstAttackBuildingDelay;
 	fRepairBuildingGroup = GetBuildingGroupOfBehavior(eBuildingBehaviorRepair, fSide);
-#line 234 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 234 SOURCE_FILE(AI.cpp)
 	roll = fTimingRandomPercentage - Random(__FILE__, __LINE__) % (fTimingRandomPercentage * 2);
-#line 263 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 263 SOURCE_FILE(AI.cpp)
 	float variation = (roll + 100) / 100.0f;
 	fBuildingAttackCountdown = fFirstAttackBuildingDelay * variation;
-#line 238 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 238 SOURCE_FILE(AI.cpp)
 	roll = fTimingRandomPercentage - Random(__FILE__, __LINE__) % (fTimingRandomPercentage * 2);
-#line 268 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 268 SOURCE_FILE(AI.cpp)
 	variation = (roll + 100) / 100.0f;
 	fUnitAttackCountdown = fFirstAttackUnitDelay * variation;
 	if (gDifficultyLevel == 2) fUnitBuildRate = fUnitBuildRate * 0.75;
@@ -350,9 +350,9 @@ void CEnemyAI::DoAI(void)
 		TBuilding *building;
 		for (TObject *buildingObject = side->buildingHead; buildingObject; buildingObject = buildingObject->next) {
 			building = &buildingObject->building;
-#line 448 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 448 SOURCE_FILE(AI.cpp)
 			if (!(building->flags & (BFLAGS_AISELLREQUESTED | BFLAGS_BUILDUPMASK)) && !(Random(__FILE__, __LINE__) & 31) &&
-#line 356 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 356 SOURCE_FILE(AI.cpp)
 				gBuildingTemplateAttributes[building->type].behavior != eBuildingBehaviorWall) {
 				GenerateBuildingSellOrder(fSide, buildingObject->index);
 				building->flags |= BFLAGS_AISELLREQUESTED;
@@ -427,9 +427,9 @@ s4 CEnemyAI::FindBestUnitToBuild(void)
 		return gTemplateGroupIDs.harvester;
 	if (fPractice && side->primaryConyard == kNoPoolIndex
 		&& side->currentUnits[gTemplateGroupIDs.mcv] == 0
-#line 591 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 591 SOURCE_FILE(AI.cpp)
 		&& (Random(__FILE__, __LINE__) & 7) == 1)
-#line 433 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 433 SOURCE_FILE(AI.cpp)
 		return gTemplateGroupIDs.mcv;
 	u1 bestUnit;
 	u4 totalUnits = 0;
@@ -457,9 +457,9 @@ s4 CEnemyAI::FindBestUnitToBuild(void)
 			if (priorityRatio == 0.0f) {
 				score = 100000.0f;
 			} else {
-#line 635 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 635 SOURCE_FILE(AI.cpp)
 				randomPercent = Random(__FILE__, __LINE__) % fBuildSelectionRandomRange;
-#line 463 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 463 SOURCE_FILE(AI.cpp)
 				score = currentUnitRatio / priorityRatio * (100 + randomPercent) / 100.0f;
 			}
 			if (score < bestScore) {
@@ -509,9 +509,9 @@ TObject *CEnemyAI::GetBestBuilding(u1 side, u1 x, u1 y, float distanceWeightScal
 	float priorityVariation, candidate;
 	for (TObject *buildingObject = owner->buildingHead; buildingObject; buildingObject = buildingObject->next) {
 		building = &buildingObject->building;
-#line 727 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 727 SOURCE_FILE(AI.cpp)
 		variation = fAttackBuildingRandomPercentage - Random(__FILE__, __LINE__) % (fAttackBuildingRandomPercentage * 2);
-#line 515 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 515 SOURCE_FILE(AI.cpp)
 		priorityVariation = variation / 100.0f;
 		randomizedPriorities[count] = fAttackBuildingPriority[building->type] * (priorityVariation + 1.0f);
 		if (randomizedPriorities[count] != 0.0f && count < kAIBuildingCandidateCapacity - 1) {
@@ -628,9 +628,9 @@ void CEnemyAI::DoProtection(void)
 		if (unit->activityAge >= fProtectTicks || (unit->flags & UFLAGS_PROTECTIONREQUESTED) || unit->state == esAwaitingPickup) continue;
 		queued = false;
 		unit->flags |= UFLAGS_PROTECTIONREQUESTED;
-#line 1035 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1035 SOURCE_FILE(AI.cpp)
 		if (Random(__FILE__, __LINE__) % 100 <= fAirliftPercentage) {
-#line 634 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 634 SOURCE_FILE(AI.cpp)
 			position = side->GetFreeQueuePos(unit);
 			if (position != kNoPickupQueuePosition) {
 				unit->targetX = gGameMap.width / 2;
@@ -768,9 +768,9 @@ void CEnemyAI::GroupNewUnits(u1 group, bf force)
 					fGroups[newGroup].targetIndex = kNoPoolIndex;
 					unit->flags &= ~UFLAGS_DEVIATIONREGROUPPENDING;
 					if (gUnitTemplateAttributes[unit->type].behavior == eUnitBehaviorDevastator &&
-#line 1340 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1340 SOURCE_FILE(AI.cpp)
 						(Random(__FILE__, __LINE__) & 1)) {
-#line 774 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 774 SOURCE_FILE(AI.cpp)
 						unit->selectedGroup = true;
 						GenerateUnitDeployOrder(fSide, unitObject->index);
 						unit->selectedGroup = false;
@@ -859,9 +859,9 @@ void CEnemyAI::DoAttackBuildings(void)
 	AIDebugPrint("DoAttackBuildings(AI)\n", 0);
 	u1 x, y;
 	if (fBuildingAttackCountdown-- <= 0) { /// #BUG Negative variation wraps and distorts the next attack delay.
-#line 1532 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1532 SOURCE_FILE(AI.cpp)
 		float variation = (fTimingRandomPercentage - Random(__FILE__, __LINE__) % (2 * fTimingRandomPercentage)) / 100.0f;
-#line 865 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 865 SOURCE_FILE(AI.cpp)
 		fBuildingAttackCountdown = fTimeBetweenBuildingAttacks * (1.0f + variation);
 		u1 sourceGroup = fReserveGroup;
 		u1 group = FindFirstFreeGroup();
@@ -882,9 +882,9 @@ bf CEnemyAI::CreateSplinterGroup(u1 sourceGroup, u1 destinationGroup, s4 strengt
 	AIDebugPrint("CreateSplinterGroup(AI)\n", 0);
 	s4 totalStrength = 0;
 	/// #BUG A negative adjustment wraps to a large positive strength bonus. A zero percentage divides by zero.
-#line 1605 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1605 SOURCE_FILE(AI.cpp)
 	float variation = (fGroupSizeRandomPercentage - Random(__FILE__, __LINE__) % (2 * fGroupSizeRandomPercentage)) / 100.0f;
-#line 888 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 888 SOURCE_FILE(AI.cpp)
 	strength = (u4)strength * (1.0f + variation);
 	TObject *unitObject = GetSide(fSide)->unitHead;
 	TUnit *unit;
@@ -1032,9 +1032,9 @@ u1 CEnemyAI::RecalculateSideToAttack(void)
 			if (distance > 0) score = score / (distance / 128.0f);
 		}
 		score = max(score, 1);
-#line 1884 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1884 SOURCE_FILE(AI.cpp)
 		score = score * (Random(__FILE__, __LINE__) % 40 + 80) / 100;
-#line 1038 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1038 SOURCE_FILE(AI.cpp)
 		if (!gAIArray[side].fIsAI) score *= 4;
 		if (score > bestScore) {
 			bestScore = score;
@@ -1066,7 +1066,7 @@ void CEnemyAI::MonitorGroups(u1 offset)
 	u1 behavior;
 	u4 i, n;
 	if (!group) {
-		s4 counts[kMaxAIGroups];
+		us4 counts[kMaxAIGroups];
 		for (i = 0; i < kMaxAIGroups; i++) counts[i] = 0;
 		for (unitObject = side->unitHead; unitObject; unitObject = unitObject->next)
 			if (unitObject->unit.aiGroup != kNoAIGroup) counts[unitObject->unit.aiGroup]++;
@@ -1165,9 +1165,9 @@ void CEnemyAI::MonitorGroups(u1 offset)
 	case eAIGroupTaskAttackBuildingAlternate:
 		{
 			if (fGroups[group].operationAge > kAIGroupActionDelay && DoStopStartStuff(group, 8, true)) {
-#line 2211 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 2211 SOURCE_FILE(AI.cpp)
 				if ((Random(__FILE__, __LINE__) & 63) && task == eAIGroupTaskAttackBuilding) {
-#line 1171 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1171 SOURCE_FILE(AI.cpp)
 					fGroups[group].retargetAttemptsRemaining = GetAIGroupRetargetBudget();
 					fGroups[group].task = eAIGroupTaskRampaging;
 					fGroups[group].operationState = 4;
@@ -1183,9 +1183,9 @@ void CEnemyAI::MonitorGroups(u1 offset)
 			u1 state = fGroups[group].operationState;
 			if (state == 7) {
 				if (GroupStable(group, 0, 0) && fGroups[group].operationAge > kAIGroupActionDelay) {
-#line 2246 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 2246 SOURCE_FILE(AI.cpp)
 					if (Random(__FILE__, __LINE__) % 100 > fAttackSideRetentionThreshold) {
-#line 1189 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1189 SOURCE_FILE(AI.cpp)
 						GetAveragePositionOfGroup(group, x, y);
 						AttackBestBuilding(group, GetBestSideToAttack(), x, y);
 						fGroups[group].operationAge = 0;
@@ -1335,9 +1335,9 @@ void CEnemyAI::MonitorGroups(u1 offset)
 		{
 			if (!fDefendAreaEnabled) return;
 			DoStopStartStuff(group, 8, true);
-#line 2635 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 2635 SOURCE_FILE(AI.cpp)
 			if (!RecentlyInAction(group) && !(Random(__FILE__, __LINE__) & 1) && (fDefenceAreas[fGroups[group].defenceAreaIndex].maxY - fDefenceAreas[fGroups[group].defenceAreaIndex].minY)) {
-#line 1341 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1341 SOURCE_FILE(AI.cpp)
 				s4 tileX, tileY;
 				u4 tileFlags;
 				for (unitObject = side->unitHead; unitObject; unitObject = unitObject->next) {
@@ -1348,13 +1348,13 @@ void CEnemyAI::MonitorGroups(u1 offset)
 						? 0 : 1;
 					if (patrolUnit->aiGroup == group) { /// #BUG An empty coordinate range divides by zero during patrol selection.
 						if (patrolUnit->state == esWaiting || patrolUnit->state == esGuarding) {
-#line 2647 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 2647 SOURCE_FILE(AI.cpp)
 							if (!(Random(__FILE__, __LINE__) & 127) || patrolUnit->blockFromAge > 200 || outside != 0) {
-#line 1354 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
-#line 2656 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1354 SOURCE_FILE(AI.cpp)
+#line 2656 SOURCE_FILE(AI.cpp)
 								tileX = fDefenceAreas[fGroups[group].defenceAreaIndex].minX + Random(__FILE__, __LINE__) % (fDefenceAreas[fGroups[group].defenceAreaIndex].maxX - fDefenceAreas[fGroups[group].defenceAreaIndex].minX);
 								tileY = fDefenceAreas[fGroups[group].defenceAreaIndex].minY + Random(__FILE__, __LINE__) % (fDefenceAreas[fGroups[group].defenceAreaIndex].maxY - fDefenceAreas[fGroups[group].defenceAreaIndex].minY);
-#line 1358 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 1358 SOURCE_FILE(AI.cpp)
 								tileFlags = gGameMap.map[tileX + gCellRows[tileY]].flags;
 								/// #BUG With exclusion enabled only tiles below and to one side pass. No code here enables the check.
 								if ((tileFlags & (CFLAGS_SAND | CFLAGS_DEPLOYOCCUPIEDMASK)) == 0) {
@@ -2038,9 +2038,9 @@ bf CEnemyAI::DoStopStartStuff(u1 group, u1 interval, bf findTarget)
 			SelectUnit(unitObject->index);
 			acted = true;
 		/// #BUG With interval 8 the unit searches on seven possible remainders and skips only its own.
-#line 4157 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 4157 SOURCE_FILE(AI.cpp)
 		} else if (findTarget && Random(__FILE__, __LINE__) % interval !=
-#line 2044 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 2044 SOURCE_FILE(AI.cpp)
 			unitObject->index % interval) {
 			index = kNoPoolIndex;
 			side = kNoSideIndex;
@@ -2539,9 +2539,9 @@ void CEnemyAI::GetEnemyBaseWaypoint(u1 group, u1 *x, u1 *y, u1 targetX, u1 targe
 {
 	AIDebugPrint("GetEnemyBaseWaypoint(AI)\n", 0);
 	u1 direction = (GetFacingXY(*x - targetX, targetY - *y) + kFineAnglePerFacing / 2) % kFineAngleCount / kFineAnglePerFacing;
-#line 5012 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 5012 SOURCE_FILE(AI.cpp)
 	Random(__FILE__, __LINE__);
-#line 2545 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 2545 SOURCE_FILE(AI.cpp)
 	u1 angle = (u4)(direction - 2) % kFacingCount;
     *x = targetX;
     *y = targetY;
@@ -2676,10 +2676,10 @@ bf CEnemyAI::FindRandomBuildingPosition(u1 &x, u1 &y, u1 type, u1 tries)
 	u1 candidateY;
 	u4 score;
 	for (u4 i = 0; i < tries; i++) {
-#line 5259 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 5259 SOURCE_FILE(AI.cpp)
 		candidateX = Random(__FILE__, __LINE__) % (maxX - minX) + minX;
 		candidateY = Random(__FILE__, __LINE__) % (maxY - minY);
-#line 2683 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 2683 SOURCE_FILE(AI.cpp)
 		candidateY += minY;
 		score = CanAIPlaceBuilding(type, candidateX, candidateY);
 		if (score > best) {
@@ -3003,8 +3003,8 @@ bf CEnemyAI::FindAlternativePlace(u1 &x, u1 &y)
 	s4 maxY = min(y + 2, gGameMap.height - 1);
 	s4 minX = max(x - 1, 0);
 	s4 maxX = min(x + 2, gGameMap.width - 1);
-	s4 column;
-	for (s4 row = minY; row < maxY; row++) {
+	us4 column;
+	for (us4 row = minY; row < maxY; row++) {
 		for (column = minX; column < maxX; column++) {
 			if (!(gGameMap.map[column + gCellRows[row]].flags & CFLAGS_DEPLOYOCCUPIEDMASK) && (gGameMap.map[column + gCellRows[row]].flags & CFLAGS_DRIVEABLE)) {
 				x = column;
@@ -3080,9 +3080,9 @@ bf CEnemyAI::ShouldIBuyUnit(u1 type)
 		if (gUnitTemplateAttributes[type].primaryWeapon != kNoWeapon) return true;
 		if (gUnitTemplateAttributes[type].behavior == eUnitBehaviorHarvester && fNeedsHarvesters) return true;
 		if (type == gTemplateGroupIDs.mcv && side->primaryConyard == kNoPoolIndex && !side->currentUnits[gTemplateGroupIDs.mcv] && !side->pendingUnitCounts[gTemplateGroupIDs.mcv] &&
-#line 6005 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 6005 SOURCE_FILE(AI.cpp)
 			fPractice && (Random(__FILE__, __LINE__) & 7) == 5) {
-#line 3086 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 3086 SOURCE_FILE(AI.cpp)
 			return true;
 		}
 	}
@@ -3115,7 +3115,7 @@ void CEnemyAI::MonitorHarvesters(void)
 		}
 		if (attributes->behavior == eUnitBehaviorHarvester && !(unit->flags & UFLAGS_TRANSPORTATTACHED)) {
 			if (unit->state == esWaiting) UnitAdjustState(unit, esHarvestApproach);
-			if (unit->activityAge < 10 && (s4)unit->health < (s4)(gUnitTemplateAttributes[unit->type].hitPoints / 4) &&
+			if (unit->activityAge < 10 && (us4)unit->health < (us4)(gUnitTemplateAttributes[unit->type].hitPoints / 4) &&
 				unit->state != esRefineryApproach)
 				UnitAdjustState(unit, esRefineryApproach);
 		}
@@ -3197,9 +3197,9 @@ void CEnemyAI::DoSpecialWeapons(void)
 			u1 group = FindFirstFreeGroup();
 			if (!group) return;
 			engineer->aiGroup = group;
-#line 6237 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 6237 SOURCE_FILE(AI.cpp)
 			u1 remaining = Random(__FILE__, __LINE__) & 7;
-#line 3203 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 3203 SOURCE_FILE(AI.cpp)
 			unitObject = side->unitHead;
 			TUnit *escort;
 			while (unitObject && remaining) {
@@ -3349,14 +3349,14 @@ TObject *CEnemyAI::GetBestTarget(u1 side, u1 behavior)
 	}
 	for (TObject *buildingObject = GetSide(side)->buildingHead; buildingObject; buildingObject = buildingObject->next) {
 		if (gBuildingTemplateAttributes[buildingObject->building.type].behavior != eBuildingBehaviorWall &&
-#line 6577 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 6577 SOURCE_FILE(AI.cpp)
 			(u1)(Random(__FILE__, __LINE__) & 127) < buildingChance) return buildingObject;
-#line 3355 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 3355 SOURCE_FILE(AI.cpp)
 	}
 	for (TObject *unitObject = GetSide(side)->unitHead; unitObject; unitObject = unitObject->next) {
-#line 6591 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 6591 SOURCE_FILE(AI.cpp)
 		if ((u1)(Random(__FILE__, __LINE__) & 127) < unitChance &&
-#line 3360 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 3360 SOURCE_FILE(AI.cpp)
 			!(unitObject->unit.flags & (UFLAGS_REMOVEDFROMOCCUPANCY | UFLAGS_AIRBORNE | UFLAGS_TRANSPORTATTACHED)) &&
 			gUnitTemplateAttributes[unitObject->unit.type].behavior != eUnitBehaviorSandworm) return unitObject;
 	}
@@ -3464,7 +3464,7 @@ bf CEnemyAI::DoOverrides(void)
 	TObject *buildingObject;
 	for (buildingObject = side->buildingHead; buildingObject; buildingObject = buildingObject->next) {
 		if (gBuildingTemplateAttributes[buildingObject->building.type].powerDrain < 0
-			&& (s4)buildingObject->building.health < (s4)gBuildingTemplateAttributes[buildingObject->building.type].hitPoints) {
+			&& (us4)buildingObject->building.health < (us4)gBuildingTemplateAttributes[buildingObject->building.type].hitPoints) {
 			repairing = true;
 			buildingObject->building.flags |= BFLAGS_REPAIRENABLED;
 		}
@@ -3681,9 +3681,9 @@ bf CEnemyAI::SendSomeUnitsToAttackBuilding(u1 group, u1 unusedX, u1 unusedY, u2 
 	TUnit *unit;
 	for (TObject *unitObject = GetSide(fSide)->unitHead; unitObject; unitObject = unitObject->next) {
 		unit = &unitObject->unit;
-#line 7182 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 7182 SOURCE_FILE(AI.cpp)
 		if (unit->aiGroup == group && Random(__FILE__, __LINE__) % 100 <= selectionThreshold) {
-#line 3687 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 3687 SOURCE_FILE(AI.cpp)
 			count++;
 			SelectUnit(unitObject->index);
 		}
@@ -3740,9 +3740,9 @@ void CEnemyAI::TakeOver(void)
 				fGroups[group].currentStrength = GetGroupStrength(group, eAIGroupTaskRampaging);
 				fGroups[group].operationState = 4;
 				fGroups[group].operationAge = 0;
-#line 7300 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 7300 SOURCE_FILE(AI.cpp)
 				fGroups[group].retargetAttemptsRemaining = (Random(__FILE__, __LINE__) & 63) + 1;
-#line 3746 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 3746 SOURCE_FILE(AI.cpp)
 				fGroups[group].targetIndex = kNoPoolIndex;
 				GetAveragePositionOfGroup(group, x, y);
 				count = 0;
@@ -3757,9 +3757,9 @@ void CEnemyAI::TakeOver(void)
 	fGroups[group].currentStrength = GetGroupStrength(group, eAIGroupTaskRampaging);
 	fGroups[group].operationState = 4;
 	fGroups[group].operationAge = 0;
-#line 7321 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 7321 SOURCE_FILE(AI.cpp)
 	fGroups[group].retargetAttemptsRemaining = (Random(__FILE__, __LINE__) & 63) + 1;
-#line 3763 "C:\\MsDev\\Projects\\July2000\\code\\AI.cpp"
+#line 3763 SOURCE_FILE(AI.cpp)
 	fGroups[group].targetIndex = kNoPoolIndex;
 	GetAveragePositionOfGroup(group, x, y);
 	fGroups[group].targetX = x;

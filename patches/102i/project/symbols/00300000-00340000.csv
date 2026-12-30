@@ -1,0 +1,5 @@
+id,name,display_name,contribution,rva,binding,kind,size,type,catalog,provenance,absolute_value
+dcb1c7d5-2e93-3da9-42e1-44a2d0219783,?gBuildupArtFrames@@3PAEA,,9d00abe4-26c2-5cac-adca-ec5c0d6fbb19,0x30f818,external,data,0x64,,,9993ae8e-d739-5fd9-aed9-e39082493704:24442,
+fb3aeea9-c342-6240-8e9b-3233510000c5,?gBulletElements@@3PAY0CA@PAUTImage@@A,,e4458154-11fb-5c24-8857-3e0963121016,0x30f880,external,data,0x2000,,,9993ae8e-d739-5fd9-aed9-e39082493704:24444,
+61e25af5-722f-1f89-5604-2c10216bcd85,?gBuildingAnimationImages@@3PAY0CK@PAUTImage@@A,,9b91b0d2-bc76-5b30-9d79-e515d78fdc51,0x311880,external,data,0x41a0,,,9993ae8e-d739-5fd9-aed9-e39082493704:24446,
+87bd1ec8-a2a0-311f-9750-7873431f72cf,?gUnitElements@@3PAY1CD@CA@PAUTImage@@A,,6eb7bde0-9fb0-5629-ac7e-5dbbdcc517be,0x315a20,external,data,0x62700,,,9993ae8e-d739-5fd9-aed9-e39082493704:24448,

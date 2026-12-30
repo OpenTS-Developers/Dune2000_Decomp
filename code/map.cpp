@@ -25,7 +25,7 @@
 #include "winmain.h"
 #include "uiobject.h"
 #include "mission.h"
-#include "order.h"
+#include "network.h"
 #include "graphlib.h"
 
 #include <malloc.h>
@@ -117,8 +117,10 @@ s4 gCellRows[128] = {0};
 
 // 0x00547FF0
 u1 *gMapCircleGrids[8] = {0};
+#if DUNE_PATCH > 102
 // 0x00548010
 s4 gLastMapShroudChecksum = 0;
+#endif
 // 0x00548018
 u1 gMapCircleMask2[25] = {0};
 // 0x00548038
@@ -224,7 +226,9 @@ void LoadMapData(const ch *filename, bf loadCells)
 		}
 	}
 	FileClose(file);
+#if DUNE_PATCH > 102
 	gLastMapShroudChecksum = GetMapShroudChecksum();
+#endif
 	gMapCircleGrids[0] = gMapCircleMask0;
 	gMapCircleGrids[1] = gMapCircleMask1;
 	gMapCircleGrids[2] = gMapCircleMask2;
@@ -367,9 +371,11 @@ void MapRevealArea(tagRECT *rect, u1 width, u1 height)
 // 0x0044CFF0
 void HandleUnitShroudCircles(void)
 {
+#if DUNE_PATCH > 102
 	if (gLastMapShroudChecksum != GetMapShroudChecksum()) {
 		gPlayerCheatReportFlags[gSideId] |= CHEATREPORTFLAGS_SHROUDOFF;
 	}
+#endif
 	gMapShroudCycle++;
 	u1 *relations;
 	TUnit *unit;
@@ -389,7 +395,9 @@ void HandleUnitShroudCircles(void)
 			}
 		}
 	}
+#if DUNE_PATCH > 102
 	gLastMapShroudChecksum = GetMapShroudChecksum();
+#endif
 }
 
 // 0x0044D0E0
@@ -446,8 +454,8 @@ void CheckAllUnitsAreMarkingTiles(void)
 			u4 type = unitObject->unit.type;
 			u1 behavior = gUnitTemplateAttributes[type].behavior;
 			if (behavior == eUnitBehaviorCarryall || behavior == eUnitBehaviorFrigate || behavior == eUnitBehaviorOrnithopter || behavior == eUnitBehaviorDeathHand || behavior == eUnitBehaviorSandworm) continue;
-			s4 cellX = unitObject->unit.blockFromX;
-			s4 cellY = unitObject->unit.blockFromY;
+			us4 cellX = unitObject->unit.blockFromX;
+			us4 cellY = unitObject->unit.blockFromY;
 			if (cellX >= gGameMap.width || cellY >= gGameMap.height) {
 				DebugFatal("CheckAllUnitsAreMarkingTiles", "Unit blockFrom %d,%d is off map", cellX, cellY);
 			}
@@ -882,13 +890,17 @@ void RemoveUnitTileData(TUnit *unit)
 // 0x0044E330
 void RevealBuildingShroud(u1 type, u1 x, u1 y)
 {
+#if DUNE_PATCH > 102
 	if (gLastMapShroudChecksum != GetMapShroudChecksum()) {
 		gPlayerCheatReportFlags[gSideId] |= CHEATREPORTFLAGS_SHROUDOFF;
 	}
+#endif
 	s4 offsetX = gBuildingTemplateAttributes[type].artWidth / (kMapTilePixels * 2);
 	s4 offsetY = gBuildingTemplateAttributes[type].artHeight / (kMapTilePixels * 2);
 	MapRevealCircle(x + offsetX, y + offsetY, gBuildingTemplateAttributes[type].shroudRadius);
+#if DUNE_PATCH > 102
 	gLastMapShroudChecksum = GetMapShroudChecksum();
+#endif
 }
 
 // 0x0044E3B0
@@ -1040,13 +1052,13 @@ u1 gMapCrateTypeThresholds[6] = { 50, 65, 70, 75, 95, 100 };
 void FindCrateLocation(u1 *x, u1 *y, u1 *type)
 {
 	do {
-#line 1873 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line SOURCE_LINE(1842, 1873, 1873) SOURCE_FILE(map.cpp)
 		*x = Random(__FILE__, __LINE__) % gGameMap.width;
 		*y = Random(__FILE__, __LINE__) % gGameMap.height;
 	} while ((gGameMap.map[*x + gCellRows[*y]].flags & (CFLAGS_PLACEMENTBLOCKEDMASK | CFLAGS_DRIVEABLE | CFLAGS_WALKABLE)) !=
 			(CFLAGS_DRIVEABLE | CFLAGS_WALKABLE));
 	u1 chance = Random(__FILE__, __LINE__) % 100U;
-#line 1050 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line 1062 SOURCE_FILE(map.cpp)
 	u1 index = 0;
 	*type = eCrateNone;
 	while (index < 100 && *type == eCrateNone) {
@@ -1147,9 +1159,9 @@ void UpdateCrates(void)
 									gCrates[i].y * kMapTilePixels, 0, 0, 0, 0, 0);
 						}
 					}
-#line 2026 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line SOURCE_LINE(1995, 2026, 2026) SOURCE_FILE(map.cpp)
 					gCrates[i].countdown = Random(__FILE__, __LINE__) % kSpiceBloomDelayRangeTicks + kSpiceBloomMinDelayTicks;
-#line 1153 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line 1165 SOURCE_FILE(map.cpp)
 					break;
 				case eCrateSpiceRange6:
 					if ((gGameMap.map[gCrates[i].x + gCellRows[gCrates[i].y]].flags &
@@ -1157,9 +1169,9 @@ void UpdateCrates(void)
 						SpiceMound(gCrates[i].x, gCrates[i].y, 6);
 						PickUpCrate(i);
 					} else {
-#line 2041 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line SOURCE_LINE(2010, 2041, 2041) SOURCE_FILE(map.cpp)
 						gCrates[i].countdown = Random(__FILE__, __LINE__) % kSpiceBloomDelayRangeTicks + kSpiceBloomMinDelayTicks;
-#line 1163 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line 1175 SOURCE_FILE(map.cpp)
 					}
 					break;
 				default:
@@ -1236,11 +1248,11 @@ void SpiceMound(u1 x, u1 y, u1 radius)
 	u4 count = radius * radius * 2;
 	u1 side = 0;
 	for (u4 i = 0; i < count; i++) {
-#line 2235 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line SOURCE_LINE(2204, 2235, 2235) SOURCE_FILE(map.cpp)
 		s4 direction = Random(__FILE__, __LINE__) & kFacingMask;
 		s4 bulletDelay = Random(__FILE__, __LINE__) & kSpiceMoundBulletDelayMask;
 		u1 step = Random(__FILE__, __LINE__) % radius;
-#line 1244 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line 1256 SOURCE_FILE(map.cpp)
 		s4 cellX = x + gSinValues[direction][step] / 2048;
 		s4 cellY = y + gCosValues[direction][step] / 2048;
 		if (cellX > 0 && cellX < gGameMap.width && cellY > 0 && cellY < gGameMap.height &&
@@ -1249,10 +1261,16 @@ void SpiceMound(u1 x, u1 y, u1 radius)
 				side = (side + 1) % kMaxSides;
 			} while (!GetSide(side)->active);
 			ModelAddBullet(side, gTemplateGroupIDs.spiceExplosionBullet, bulletDelay, kNoPoolIndex, TILE_TO_CENTER_PIXEL(x), TILE_TO_CENTER_PIXEL(y),
-#line 2260 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#if DUNE_PATCH <= 102
+#line 2222 SOURCE_FILE(map.cpp)
+					cellX * kMapTilePixels + (Random(__FILE__, __LINE__) & kMapTilePixelMask), cellY * kMapTilePixels + (Random(__FILE__, __LINE__) & kMapTilePixelMask), kNoPoolIndex, -1);
+#line 1268 SOURCE_FILE(map.cpp)
+#else
+#line 2260 SOURCE_FILE(map.cpp)
 					cellX * kMapTilePixels + (Random(__FILE__, __LINE__) & kMapTilePixelMask),
 					cellY * kMapTilePixels + (Random(__FILE__, __LINE__) & kMapTilePixelMask), kNoPoolIndex, -1);
-#line 1256 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line 1273 SOURCE_FILE(map.cpp)
+#endif
 		}
 	}
 	PlaySoundAt(GetSampleID("S_SPICEMOUND"), x, y);
@@ -1264,9 +1282,9 @@ void PickUpCrate(u1 index)
 	if (gCrates[index].respawnCount) {
 		gCrates[index].respawnCount--;
 		gCrates[index].imageIndex = kSpiceBloomImageIndex;
-#line 2285 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line SOURCE_LINE(2246, 2285, 2285) SOURCE_FILE(map.cpp)
 		gCrates[index].countdown = Random(__FILE__, __LINE__) % kSpiceBloomDelayRangeTicks + kSpiceBloomMinDelayTicks;
-#line 1270 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line 1288 SOURCE_FILE(map.cpp)
 		gCrates[index].type = eCrateRepeatingSpiceBloom;
 	} else {
 		gCrates[index].active = false;
@@ -1339,14 +1357,15 @@ void RemoveSkirt(u1 x, u1 y, u1 type)
 			if (gGameMap.map[x + column + gCellRows[y + row]].flags & CFLAGS_CONCRETE) {
 				gGameMap.map[x + column + gCellRows[y + row]].tileIndex = 651;
 			} else {
-#line 2417 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line SOURCE_LINE(2378, 2417, 2417) SOURCE_FILE(map.cpp)
 				gGameMap.map[x + column + gCellRows[y + row]].tileIndex = gMapGroundRestorationTiles[Random(__FILE__, __LINE__) & 7];
-#line 1345 "C:\\MsDev\\Projects\\July2000\\code\\map.cpp"
+#line 1363 SOURCE_FILE(map.cpp)
 			}
 		}
 	}
 }
 
+#if DUNE_PATCH > 102
 // 0x0044F440
 s4 GetMapShroudChecksum(void)
 {
@@ -1359,3 +1378,4 @@ s4 GetMapShroudChecksum(void)
 	}
 	return state;
 }
+#endif

@@ -1,0 +1,10 @@
+id,name,display_name,contribution,rva,binding,kind,size,type,catalog,provenance,absolute_value
+518ecfd1-2d7c-8527-a58a-f4dda69e628f,?gCellRows@@3PAHA,,ce197585-1ff1-069f-ca15-a43f33e1b5b8,0x145cd0,external,data,0x200,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14975,
+d502a6da-f930-042b-8236-73c0030ace27,?gMapCircleGrids@@3PAPAEA,,7a0728bc-6870-e68f-a794-5130e453788d,0x145ed0,external,data,0x20,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14987,
+3cda3050-2006-8021-3a1e-463152d0838f,?gLastMapShroudChecksum@@3HA,gLastMapShroudChecksum,402bdd20-d214-5f2f-b9ef-393d4f65be46,0x145ef0,external,data,0x4,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14971,
+a28662e2-fe63-b60b-3fdf-e3b53dc407c3,?gMapCircleMask2@@3PAEA,,fed5e5d2-cb99-5aa4-8944-432b256f95f0,0x145ef8,external,data,0x19,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14981,
+43608b3b-1cc6-6e4c-0541-d6b8c03d24af,?gMapCircleMask1@@3PAEA,,9d297f0c-1128-5d1e-b42c-d6b9c9c751d4,0x145f18,external,data,0x9,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14973,
+7494d10e-ebce-ea75-555b-d0b8e3003c94,?gMapCircleMask0@@3PAEA,,16e9cb53-9a9a-5d20-8c21-ea216c2a2b67,0x145f24,external,data,0x1,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14977,
+cb0bcb43-c266-f554-f731-4590ed9ec8cc,?gMaxNumberOfCrates@@3EA,,91fdc98d-f3f1-5ce6-860d-b7790ed74a8d,0x145f28,external,data,0x1,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14985,
+9ac18dc0-70c3-9b08-673b-07001ebc0fc2,?gMapShroudCycle@@3HA,,eafd0ef9-3ccd-5224-a5c3-5fe741f49c92,0x145f2c,external,data,0x4,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14979,
+b10a7144-5769-b408-6fbf-0b211ded2aac,?gMallocs@@3PAUTMemoryRecord@@A,,870ddad2-e1ec-45be-8ddc-dd14fbe16cf4,0x145f30,external,data,0x16e360,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:14983,

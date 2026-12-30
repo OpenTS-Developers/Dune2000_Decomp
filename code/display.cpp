@@ -21,9 +21,9 @@
 #include "particle.h"
 #include "ai.h"
 #include "map.h"
-#include "networkcode/wonline.h"
+#include "networkcode/wchat.h"
 #include "uimanager.h"
-#include "order.h"
+#include "network.h"
 #include "pathfind.h"
 #include "sound.h"
 #include "uiobject.h"
@@ -189,7 +189,11 @@ void BlitTiles(TImage *image)
 	s4 pattern = tileY + tileX;
 	for (s4 screenY = -offsetY; screenY < gViewportHeight - offsetY + kMapTilePixels; screenY += kMapTilePixels) {
 		for (s4 screenX = -offsetX; screenX < gViewportWidth - offsetX + kMapTilePixels; screenX += kMapTilePixels) {
+#if DUNE_PATCH <= 102
+			if (!gShroudEnabled || cell->shroudIndex % kMapShroudVariantStride != kMapHiddenShroudShape) {
+#else
 			if (cell->shroudIndex % kMapShroudVariantStride != kMapHiddenShroudShape) {
+#endif
 				BlitClipTImageCopy(image, &clip, screenX, screenY + gTabHeight, gTilesetResource[cell->tileIndex]);
 				if (cell->craterDamage > kCraterDamageThreshold) {
 					craterType = cell->craterDamage >> kCraterDamageShift;
@@ -430,10 +434,18 @@ void DebugPrintOnScreen(TImage *image)
 	DEBUG_DRAW_STRING(gDisplayDebugText, 420, 370);
 	if (gIsNetworkGame) {
 		if (IsSessionHost()) {
+#if DUNE_PATCH <= 102
+			sprintf(gDisplayDebugText, "%d %d %ld HOST Lat", gModelResentPackets, gModelBadOrderCount, gGameTicksLatency);
+#else
 			sprintf(gDisplayDebugText, "%d %d H(%d)", gModelResentPackets, gModelReceiveMemberCount, gGameTicksLatency);
+#endif
 			DEBUG_DRAW_STRING(gDisplayDebugText, 360, 380);
 		} else {
+#if DUNE_PATCH <= 102
+			sprintf(gDisplayDebugText, "%ld %d C(%d) Lat", gModelResentPackets, gModelBadOrderCount, gGameTicksLatency);
+#else
 			sprintf(gDisplayDebugText, "%ld %d C(%d)", gModelResentPackets, gModelReceiveMemberCount, gGameTicksLatency);
+#endif
 			DEBUG_DRAW_STRING(gDisplayDebugText, 360, 380);
 		}
 	}
@@ -443,11 +455,13 @@ void DebugPrintOnScreen(TImage *image)
 		DEBUG_DRAW_STRING("ACK ACK", 50, 200);
 		gModelPrintAckAck = false;
 	}
+#if DUNE_PATCH > 102
 	sprintf(gDisplayDebugText, "WQS: %d = %d (%d 2WL) (%dbps)\n",
 		gModelResendScanCount, gModelResentPackets, gModelResendDelayMs, gModelLastSentBytes);
 	DEBUG_DRAW_STRING(gDisplayDebugText, 30, 220);
 	sprintf(gDisplayDebugText, "Orders: %d", gModelOrderCount);
 	DEBUG_DRAW_STRING(gDisplayDebugText, 30, 240);
+#endif
 	if (gMousePos.x >= gViewportWidth || gMousePos.y <= gTabHeight) {
 		sprintf(gDisplayDebugText, "Mouse %d %d ", gMousePos.x, gMousePos.y);
 	} else {
@@ -571,7 +585,9 @@ void InitMessageData(void)
 // 0x004255E0
 void BlitMessages(TImage *image)
 {
+#if DUNE_PATCH > 102
 	DrawDrawOfferStatus(image);
+#endif
 	if (gMissionTimerTicks != kMissionTimerDisabled) {
 		ch buffer[80];
 		s4 minutes = gMissionTimerTicks / (25 * 60);
@@ -607,8 +623,13 @@ void QueueMessage(const ch *text, s4 messageKind)
 	ch *buffer = gMessageData.text[slot];
 
 	/// #BUG The loop requires the message to fit, so an overlong message is never shortened.
+#if DUNE_PATCH <= 102
+	if (GL_GetStringWidth(buffer, gFontIndex) + 8U >= gViewportWidth) {
+		while (GL_GetStringWidth(buffer, gFontIndex) + 8U < gViewportWidth) {
+#else
 	if (GL_GetStringWidth(buffer, gFontIndex) + 8 >= gViewportWidth) {
 		while (GL_GetStringWidth(buffer, gFontIndex) + 8 < gViewportWidth) {
+#endif
 			gMessageData.text[slot][strlen(buffer) - 1] = 0;
 		}
 	}
@@ -642,8 +663,8 @@ void BlitPowerbar(TImage *image)
 		previous = 0;
 	}
 	if (barHeight == previous) return;
-	/// #DECOMP Only this height clamp is signed; the other comparisons are unsigned.
-	if ((s4)barHeight > gPowerBarImages[eDisplayPowerBarBackground]->height) barHeight = gPowerBarImages[eDisplayPowerBarBackground]->height;
+	/// #DECOMP Only this height clamp became signed after 1.02; the other comparisons are unsigned.
+	if ((us4)barHeight > gPowerBarImages[eDisplayPowerBarBackground]->height) barHeight = gPowerBarImages[eDisplayPowerBarBackground]->height;
 	if (previous > barHeight) {
 		RECT sourceRect = {0, gPowerBarImages[eDisplayPowerBarBackground]->height - previous, gPowerBarImages[eDisplayPowerBarBackground]->width,
 			gPowerBarImages[eDisplayPowerBarBackground]->height - barHeight};
@@ -795,6 +816,10 @@ void BlitRadar(TImage *image)
 	u1 side;
 	u1 x;
 	u1 y;
+#if DUNE_PATCH <= 102
+	u2 viewportColor;
+	s4 left, top;
+#endif
 	RECT clip = {0, 0, image->width, image->height};
 	if (gTacticalData.radarFade) {
 		BlitTImage(image, gRadarLocationX, gRadarLocationY, gUIImage, 0, 0, 0);
@@ -803,7 +828,15 @@ void BlitRadar(TImage *image)
 	s4 offsetX = (gRadarSideImages[0]->width - gGameMap.width) / 2;
 	s4 offsetY = (gRadarSideImages[0]->height - gGameMap.height) / 2;
 	s4 origin = image->width * (offsetY + gRadarLocationY) + offsetX + gRadarLocationX;
+#if DUNE_PATCH <= 102
+	if (gShroudEnabled) {
+		BlitTImage(image, offsetX + gRadarLocationX, offsetY + gRadarLocationY, gRadarRevealedMap, 0, 0, 0);
+	} else {
+		BlitTImage(image, offsetX + gRadarLocationX, offsetY + gRadarLocationY, gRadarUnshroudedMap, 0, 0, 0);
+	}
+#else
 	BlitTImage(image, offsetX + gRadarLocationX, offsetY + gRadarLocationY, gRadarRevealedMap, 0, 0, 0);
+#endif
 	if (image->bitDepth == eImageBitDepthRGB16) {
 		u2 *pixels = (u2 *)image->buffer + origin;
 		for (side = 0; side < gSidesToProcess; side++) {
@@ -812,7 +845,11 @@ void BlitRadar(TImage *image)
 				TUnit *unit = &unitObject->unit;
 				x = unit->blockToX;
 				y = unit->blockToY;
+#if DUNE_PATCH <= 102
+				if (x < gGameMap.width && y < gGameMap.height && (!gGameMap.map[x + gCellRows[y]].shroudIndex || !gShroudEnabled)
+#else
 				if (x < gGameMap.width && y < gGameMap.height && !gGameMap.map[x + gCellRows[y]].shroudIndex
+#endif
 					&& (side == gSideId || !(unit->flags & UFLAGS_STEALTH))) {
 					u2 *pixel = pixels + image->width * y + x;
 					ch behavior = gUnitTemplateAttributes[unit->type].behavior;
@@ -821,9 +858,15 @@ void BlitRadar(TImage *image)
 				}
 			}
 		}
+#if DUNE_PATCH <= 102
+		left = gViewportX / kMapTilePixels + offsetX + gRadarLocationX;
+		top = gViewportY / kMapTilePixels + offsetY + gRadarLocationY;
+		viewportColor = gColorDarkGreen16;
+#else
 		s4 left = gViewportX / kMapTilePixels + offsetX + gRadarLocationX;
 		s4 top = gViewportY / kMapTilePixels + offsetY + gRadarLocationY;
 		DrawRectClipTImage(image, &clip, left, top, gViewportWidth / kMapTilePixels - 1 + left, gViewportHeight / kMapTilePixels + top, gColorDarkGreen16);
+#endif
 	} else {
 		u1 *pixels = image->buffer + origin;
 		for (side = 0; side < gSidesToProcess; side++) {
@@ -833,7 +876,11 @@ void BlitRadar(TImage *image)
 				TUnit *unit = &unitObject->unit;
 				x = unit->blockToX;
 				y = unit->blockToY;
+#if DUNE_PATCH <= 102
+				if (x < gGameMap.width && y < gGameMap.height && (!gGameMap.map[x + gCellRows[y]].shroudIndex || !gShroudEnabled)
+#else
 				if (x < gGameMap.width && y < gGameMap.height && !gGameMap.map[x + gCellRows[y]].shroudIndex
+#endif
 					&& (side == gSideId || !(unit->flags & UFLAGS_STEALTH))) {
 					u1 *pixel = pixels + image->width * y + x;
 					ch behavior = gUnitTemplateAttributes[unit->type].behavior;
@@ -842,10 +889,19 @@ void BlitRadar(TImage *image)
 				}
 			}
 		}
+#if DUNE_PATCH <= 102
+		left = gViewportX / kMapTilePixels + offsetX + gRadarLocationX;
+		top = gViewportY / kMapTilePixels + offsetY + gRadarLocationY;
+		viewportColor = gColorDarkGreen8;
+#else
 		s4 left = gViewportX / kMapTilePixels + offsetX + gRadarLocationX;
 		s4 top = gViewportY / kMapTilePixels + offsetY + gRadarLocationY;
 		DrawRectClipTImage(image, &clip, left, top, gViewportWidth / kMapTilePixels - 1 + left, gViewportHeight / kMapTilePixels + top, gColorDarkGreen8);
+#endif
 	}
+#if DUNE_PATCH <= 102
+	DrawRectClipTImage(image, &clip, left, top, gViewportWidth / kMapTilePixels - 1 + left, gViewportHeight / kMapTilePixels + top, viewportColor);
+#endif
 }
 
 #define kIconTangentFractionBits 8
@@ -1247,7 +1303,7 @@ void BlitBuildingFoundation(TImage *image)
 					DebugFatal("BlitBuildingFoundation", "Error with data, buildingType = %d", type);
 				s4 art = gBuildingTemplateAttributes[type].buildingArtIndex;
 				TImage *foundation;
-				if (!gBuildingElements[art][0] && (s4)building->health < (s4)gBuildingTemplateAttributes[type].hitPoints / 2
+				if (!gBuildingElements[art][0] && (us4)building->health < (us4)gBuildingTemplateAttributes[type].hitPoints / 2
 					&& !(building->flags & BFLAGS_BUILDUPMASK))
 					foundation = gBuildingAlternateElements[art][0];
 				else
@@ -1268,7 +1324,7 @@ void BlitBuildingFoundation(TImage *image)
 							BlitClipTImage(image, &rect, x, y, foundation, true, true);
 						if (!gBuildingElements[gBuildingTemplateAttributes[type].buildingArtIndex][0]
 							&& (building->flags & BFLAGS_ANIMATIONSTATEMASK) && (building->flags & BFLAGS_HASANIMATION)
-							&& (s4)building->health >= (s4)gBuildingTemplateAttributes[type].hitPoints / 2
+							&& (us4)building->health >= (us4)gBuildingTemplateAttributes[type].hitPoints / 2
 							&& !(building->flags & BFLAGS_BUILDUPMASK)) {
 							foundation = gBuildingAnimationImages[gBuildingTemplateAttributes[type].buildingAnimation]
 								[building->animationFrame / gBuildingTemplateAttributes[gBuildingTemplateAttributes[type].buildingAnimation].animationSpeed];
@@ -1599,9 +1655,15 @@ void BlitGame(TImage *image)
 	BlitSortedObjects(image);
 	BlitBullets(image);
 	BlitOverlayExplosions(image);
+#if DUNE_PATCH <= 102
+	if (gShroudEnabled) BlitShroud(image);
+#else
 	BlitShroud(image);
+#endif
 	RECT clip = {0, 0, gViewportWidth, gViewportHeight};
+#if DUNE_PATCH > 102
 	if (!gLocalDrawOffered || !gRemoteDrawOffered) {
+#endif
 		if (gLose) {
 			BlitClipTImage(image, &clip, (gViewportWidth - gDisplayLoseImage->width) / 2,
 				(gViewportHeight - gDisplayLoseImage->height) / 2 + gTabHeight, gDisplayLoseImage, true, true);
@@ -1611,7 +1673,9 @@ void BlitGame(TImage *image)
 			BlitClipTImage(image, &clip, (gViewportWidth - gDisplayWinImage->width) / 2,
 				(gViewportHeight - gDisplayWinImage->height) / 2 + gTabHeight, gDisplayWinImage, true, true);
 		}
+#if DUNE_PATCH > 102
 	}
+#endif
 }
 
 #define kBuildingRepairDrawTickMask 0x20
@@ -1651,7 +1715,7 @@ void BlitSortedObjects(TImage *image)
 				s4 animationFlags = 0;
 				if (type >= gBuildingTypeNum) DebugFatal("BlitVehicles", "Error with vehicle data");
 				bf damaged;
-				if ((s4)building->health < (s4)(gBuildingTemplateAttributes[type].hitPoints >> 1)) damaged = true;
+				if ((us4)building->health < (us4)(gBuildingTemplateAttributes[type].hitPoints >> 1)) damaged = true;
 				else damaged = false;
 				u1 frame = building->artFrame;
 				u1 behavior = gBuildingTemplateAttributes[type].behavior;
@@ -1662,7 +1726,7 @@ void BlitSortedObjects(TImage *image)
 					if (side->spiceCapacity) {
 						u4 filled = (u4)(4500 * (u4)side->spiceReal) / side->spiceCapacity / 1500;
 						s4 last = gBuildingArtDirectionCounts[art] - 1;
-						if ((s4)filled < last) frame = (u1)filled;
+						if ((us4)filled < last) frame = (u1)filled;
 						else frame = (u1)last;
 					} else {
 						frame = 0;
@@ -1740,7 +1804,7 @@ void BlitSortedObjects(TImage *image)
 		bf damaged = false;
 		if (sprite->spriteKind == eDisplayBuildingSprite) {
 			if (sprite->object->building.type >= 100) DebugFatal("DISPLAY.CPP", "Building type out of range %d / %d", sprite->object->building.type, 100);
-			if ((s4)sprite->object->building.health < (s4)(gBuildingTemplateAttributes[sprite->object->building.type].hitPoints >> 1)) damaged = true;
+			if ((us4)sprite->object->building.health < (us4)(gBuildingTemplateAttributes[sprite->object->building.type].hitPoints >> 1)) damaged = true;
 			else damaged = false;
 		}
 		base = sprite->baseImage;
@@ -1919,12 +1983,12 @@ void BlitSortedObjects(TImage *image)
 					if (gBuildingTemplateAttributes[buildingType].behavior == eBuildingBehaviorRefinery) {
 						blobs = 16;
 						u4 amount = (side->spiceReal << 4) / side->spiceCapacity;
-						if ((s4)amount > 15) filled = 15;
+						if ((us4)amount > 15) filled = 15;
 						else filled = amount;
 					} else if (gBuildingTemplateAttributes[buildingType].behavior == eBuildingBehaviorSilo) {
 						blobs = 8;
 						u4 amount = (side->spiceReal << 3) / side->spiceCapacity;
-						if ((s4)amount > 7) filled = 7;
+						if ((us4)amount > 7) filled = 7;
 						else filled = amount;
 					} else {
 						blobs = 0;
@@ -1932,7 +1996,7 @@ void BlitSortedObjects(TImage *image)
 					}
 					if (blobs) {
 						s4 blobX = x - 1;
-						s4 segment;
+						us4 segment;
 						for (segment = 0; (u4)segment < filled; segment++) {
 							blobX += 3;
 							BlitClipTImage(image, &clip, blobX, y + gHealthBarHeights[healthBarSize] - 1, gTemplateBlobImages[1], true, true);
@@ -1975,7 +2039,7 @@ void BlitSortedObjects(TImage *image)
 					numberOffset = 10;
 				} else if (gUnitTemplateAttributes[sprite->object->unit.type].behavior == eUnitBehaviorSaboteur) {
 					s4 blobY = y + gHealthBarHeights[healthBarSize] + 1;
-					s4 segment;
+					us4 segment;
 					for (segment = 0; segment < (sprite->object->unit.behaviorData >> kSaboteurChargeBarShift); segment++) {
 						blobY -= 3;
 						BlitClipTImage(image, &clip, x, blobY, gTemplateBlobImages[1], true, true);
@@ -2126,8 +2190,8 @@ bf AddToDisplayList(s4 x, s4 y, s4 animationFlags, TImage *baseImage, TImage *ba
 void InitLensData(s4 diameter)
 {
 	TDisplayLensPoint *point = gLensData;
-	for (s4 y = 0; y < diameter; y++) {
-		for (s4 x = 0; x < diameter; x++) {
+	for (us4 y = 0; y < diameter; y++) {
+		for (us4 x = 0; x < diameter; x++) {
 			u4 half = (u4)diameter >> 1;
 			s4 dy = y - half;
 			double radius = half;
@@ -2232,12 +2296,12 @@ void BlitInfantryOnVehicleTiles(TImage *image)
 					s4 healthWidth = (u1)(((gTemplateBarImages[barSize]->width - 3) * unit->health) / strength);
 					s2 color;
 					if (gBitsPerPixel == eImageBitDepthRGB16) {
-						if ((s4)unit->health < (s4)(strength / 3)) color = gColorDarkRed16;
-						else if ((s4)unit->health < (s4)(strength / 2)) color = gColorYellow16;
+						if ((us4)unit->health < (us4)(strength / 3)) color = gColorDarkRed16;
+						else if ((us4)unit->health < (us4)(strength / 2)) color = gColorYellow16;
 						else color = gColorDarkGreen16;
 					} else {
-						if ((s4)unit->health < (s4)(strength / 3)) color = gColorDarkRed8;
-						else if ((s4)unit->health < (s4)(strength / 2)) color = gColorYellow8;
+						if ((us4)unit->health < (us4)(strength / 3)) color = gColorDarkRed8;
+						else if ((us4)unit->health < (us4)(strength / 2)) color = gColorYellow8;
 						else color = gColorDarkGreen8;
 					}
 					s4 endX = healthWidth + x + 1;
@@ -2247,7 +2311,7 @@ void BlitInfantryOnVehicleTiles(TImage *image)
 						u1 numberOffset = 6;
 						if (gUnitTemplateAttributes[unit->type].behavior == eUnitBehaviorSaboteur) {
 							s4 blobY = y + gHealthBarHeights[barSize] + 1;
-							s4 count;
+							us4 count;
 							for (count = 0; count < (unit->behaviorData >> kSaboteurChargeBarShift); count++) {
 								blobY -= 3;
 								BlitClipTImage(image, &clip, x, blobY, gTemplateBlobImages[1], true, true);

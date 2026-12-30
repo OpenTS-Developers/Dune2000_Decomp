@@ -404,3 +404,6 @@ int StandardFileClass::End_Of_File	( void )
    	return( feof( File_Stream_Ptr ));
 	#endif
 }
+
+// 0x004F0EF8 Never referenced.
+unsigned char gWndFileUnknown004F0EF8[32] = {0};

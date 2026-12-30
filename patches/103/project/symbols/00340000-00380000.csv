@@ -1,0 +1,9 @@
+id,name,display_name,contribution,rva,binding,kind,size,type,catalog,provenance,absolute_value
+9e945f63-0108-a33c-960f-758a61f54f5e,?gBuildingSmokeData@@3PAUTBuildingSmokeFileData@@A,,c2ce6154-a614-58aa-956e-5a8a8a0aea7b,0x37b280,external,data,0xce4,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15343,
+b6daf022-6d7b-2fe2-bef5-667e3f96d9ab,?gAtreidesRadarImageName@@3PADA,gAtreidesRadarImageName,4fdf7bbe-8a10-2c68-fe22-6ad5986b53a8,0x37bf68,external,data,0x1c2,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15345,
+35add4f1-a74a-00c4-18e5-e258a0b57931,?gUnitTemplateAttributes@@3PAUTUnitTemplateAttributes@@A,,7618dccd-d59d-50fb-b7fe-840fc69bd910,0x37c130,external,data,0x3c00,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15341,
+07475edd-dac2-6bdc-97b2-144acf9b64d4,?gMouseSavedImage@@3PAUTImage@@A,,a063927a-d9c3-5461-b9cb-c3ff2b79558d,0x37fd30,external,data,0x4,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15349,
+34d8c061-c2d8-05e4-c55a-37c9a7e09569,?gRadarUnshroudedMap@@3PAUTImage@@A,gRadarUnshroudedMap,8b530797-c6a5-5bf7-85fe-bce19b290112,0x37fd34,external,data,0x4,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15377,
+a9be283a-bb54-477c-a2a9-a9832796f2a6,?gExplosionAttributes@@3PAUTExplosionAttributes@@A,,86804330-dec9-5bd9-af28-26c52e1afca9,0x37fd38,external,data,0x200,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15441,
+8eaa90fd-576d-0735-0054-3a1986c5cc28,?gTemplateMiscIconImages@@3PAPAUTImage@@A,,aa955c07-d2e5-5c92-b804-837e049ba171,0x37ff38,external,data,0x10,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15415,
+658eb617-bac6-374d-6f4c-059e11bad73f,?gBulletTemplateAttributes@@3PAUTBulletTemplateAttributes@@A,,956c358e-7c07-5955-987d-eb19d6667ead,0x37ff48,external,data,0x700,,,9ef11ae2-29ef-51b3-8033-1cc2a888f9b2:15397,

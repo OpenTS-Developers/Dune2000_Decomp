@@ -17,7 +17,7 @@
 #include "main.h"
 #include "map.h"
 #include "mission.h"
-#include "networkcode/wonline.h"
+#include "networkcode/wchat.h"
 #include "pathfind.h"
 #include "setup.h"
 #include "side.h"
@@ -27,7 +27,7 @@
 #include "world.h"
 #include "winmain.h"
 
-#include "order.h"
+#include "network.h"
 #include "uiobject.h"
 
 #include "file.h"
@@ -316,7 +316,9 @@ u2 ModelAddUnit(u1 side, u1 unitType,
 			}
 		}
 		if (gUnitTemplateAttributes[unit->type].behavior == eUnitBehaviorFremen) unit->flags |= UFLAGS_CANCONCEAL;
+#if DUNE_PATCH > 103
 		if (!strcmpi(gUnitResourceNames[unit->type], "Stealth Raider")) unit->flags |= UFLAGS_CANCONCEAL;
+#endif
 		return object->index;
 	}
 	QueueMessage(GetTextString(GetTextID("ReachedUnitLimit"), true), -1);
@@ -368,7 +370,9 @@ void ModelBuildBuildingCancel(u1 side, u2 buildingType)
 		}
 	} else {
 		owner->fBuildingBuildJob.onHold = true;
+#if DUNE_PATCH > 102
 		owner->fBuildingBuildJob.specialOrderPending = false;
+#endif
 		if (side == gSideId) {
 			QueueHouseSound(HOUSE_SAMPLES("ONHOLD"), eQueuedSoundRequireEmptyQueue, 0, 0);
 		}
@@ -382,14 +386,14 @@ void AddConcrete(u1 side, u1 type, u1 x, u1 y, bf unused, u4 placementMask)
 	u4 bit = 1;
 	for (u4 row = 0; row < kBuildingFootprintSide; row++) {
 		for (u4 column = 0; column < kBuildingFootprintSide; column++) {
-			if ((s4)(column + x) < gGameMap.width && (s4)(row + y) < gGameMap.height && (placementMask & bit)) {
+			if ((us4)(column + x) < gGameMap.width && (us4)(row + y) < gGameMap.height && (placementMask & bit)) {
 				if (side == gSideId) RevealBuildingShroud(type, x + column, y + row);
 				u4 flags = gGameMap.map[gCellRows[y + row] + x + column].flags;
 				if (!(flags & CFLAGS_PLACEMENTBLOCKEDMASK) && (flags & CFLAGS_BUILDABLE) && !(flags & CFLAGS_CONCRETE) && y + row > 0) {
 					gGameMap.map[gCellRows[y + row] + x + column].craterDamage = 0;
-#line 671 "C:\\MsDev\\Projects\\July2000\\code\\model.cpp"
+#line SOURCE_LINE(663, 663, 671) SOURCE_FILE(model.cpp)
 					switch (Random(__FILE__, __LINE__) % 3) {
-#line 393 "C:\\MsDev\\Projects\\July2000\\code\\model.cpp"
+#line 397 SOURCE_FILE(model.cpp)
 						case 0: gGameMap.map[gCellRows[y + row] + x + column].tileIndex = 651; break;
 						case 1: gGameMap.map[gCellRows[y + row] + x + column].tileIndex = 671; break;
 						case 2: gGameMap.map[gCellRows[y + row] + x + column].tileIndex = 691; break;
@@ -893,9 +897,9 @@ void ModelScatter(u1 side, u2 index)
 	POINT next;
 	s4 facing;
 	for (u4 attempt = 0; attempt < 8; attempt++) {
-#line 1766 "C:\\MsDev\\Projects\\July2000\\code\\model.cpp"
+#line SOURCE_LINE(1758, 1758, 1766) SOURCE_FILE(model.cpp)
 		facing = (Random(__FILE__, __LINE__) % 8U) * kFacingGridStep;
-#line 899 "C:\\MsDev\\Projects\\July2000\\code\\model.cpp"
+#line 903 SOURCE_FILE(model.cpp)
 		next = GetNextSquareInDirection(from, facing);
 		if (CanUnitUseSquare(next, unit, side, ePathRouteStrictOccupancy)) {
 			if (UnitAdjustState(unit, esMoving)) {
@@ -1328,21 +1332,31 @@ void ProcessOrder(TModelOrderData *order)
 		}
 		case eModelGameplayOrderSuper: {
 			GET_OWNER();
+#if DUNE_PATCH > 102
 			bf ready = false;
+#endif
 			u1 i;
 			for (i = 0; i < MAX_BUILDABLE_UNITS; i++) {
+#if DUNE_PATCH <= 102
+				if (owner->fUnitBuildJobs[i].itemType >= 0 && gUnitTemplateAttributes[owner->fUnitBuildJobs[i].itemType].behavior == order->indices[0]) {
+#else
 				if (owner->fUnitBuildJobs[i].itemType >= 0 && gUnitTemplateAttributes[owner->fUnitBuildJobs[i].itemType].behavior == order->indices[0] && owner->fUnitBuildJobs[i].progress == kBuildProgressComplete) {
+#endif
 					owner->fUnitBuildJobs[i].itemType = -1;
 					owner->fUnitBuildJobs[i].specialOrderPending = false;
+#if DUNE_PATCH > 102
 					ready = true;
+#endif
 				}
 			}
+#if DUNE_PATCH > 102
 			if (!ready) break;
+#endif
 			if (order->indices[0] == eUnitBehaviorDeathHand) {
-#line 2685 "C:\\MsDev\\Projects\\July2000\\code\\model.cpp"
+#line SOURCE_LINE(2669, 2677, 2685) SOURCE_FILE(model.cpp)
 				s4 x = order->parameter1C + gMissionVariables.deathHandAccuracy - Random(__FILE__, __LINE__) % (2 * gMissionVariables.deathHandAccuracy);
 				s4 y = order->parameter1E + gMissionVariables.deathHandAccuracy - Random(__FILE__, __LINE__) % (2 * gMissionVariables.deathHandAccuracy);
-#line 1346 "C:\\MsDev\\Projects\\July2000\\code\\model.cpp"
+#line 1360 SOURCE_FILE(model.cpp)
 				if (x < 0) x = 0;
 				if (x > gGameMap.width - 1) x = gGameMap.width - 1;
 				if (y < 0) y = 0;
@@ -1369,9 +1383,20 @@ void ProcessOrder(TModelOrderData *order)
 		}
 		case eModelGameplayOrderSurrender: {
 			TSide *owner = GetSide(order->side);
+#if DUNE_PATCH <= 102
+			if (owner) {
+				owner->BlowupAllSurrender();
+				gOrderQueue[order->side].playerActive = false;
+			}
+#else
 			if (owner) owner->BlowupAllSurrender();
+#endif
 			RecordPlayerDefeat(order->side);
+#if DUNE_PATCH <= 102
+			if (gGameType == GameTypeInternet && gTournamentGame && gGameEndState == eMainGameEndUnset) {
+#else
 			if (gGameType == GameTypeInternet && gGameEndState == eMainGameEndUnset) {
+#endif
 				gGameEndState = eMainGameEndOpponentSurrender;
 				gGameEndTime = GetTickCount();
 			}
@@ -1379,13 +1404,22 @@ void ProcessOrder(TModelOrderData *order)
 		}
 		case eModelGameplayOrderTakeover: {
 			TSide *owner = GetSide(order->side);
+#if DUNE_PATCH <= 102
+			if (owner) {
+				owner->LetAITakeOver();
+				gOrderQueue[order->side].playerActive = false;
+			}
+			if (gGameType == GameTypeInternet && gTournamentGame) {
+#else
 			if (owner) owner->LetAITakeOver();
 			if (gGameType == GameTypeInternet) {
+#endif
 				gGameEndState = eMainGameEndOpponentSurrender;
 				gGameEndTime = GetTickCount();
 			}
 			break;
 		}
+#if DUNE_PATCH > 102
 		case eModelGameplayOrderDrawOffer:
 			if (order->state) {
 				if (order->side == gSideId) {
@@ -1404,6 +1438,7 @@ void ProcessOrder(TModelOrderData *order)
 			if (order->side == gSideId) gLocalDrawOffered = true;
 			else if (gLocalDrawOffered) gRemoteDrawOffered = true;
 			break;
+#endif
 		default:
 			DebugFatal("ProcessOrder", "Invalid Order Type");
 			break;
@@ -2007,8 +2042,10 @@ void GenerateBuildingSellOrder(u1 side, u2 index)
 void GenerateStarportPickOrder(u1 side, u1 unitType)
 {
 	TModelOrderData order;
+#if DUNE_PATCH > 102
 	TSide *owner = GetSide(side);
 	if (owner->fStarportPurchasePending) return;
+#endif
 	order.timing = gGameTicks;
 	order.type = eModelGameplayOrderStarportPick;
 	order.side = side;

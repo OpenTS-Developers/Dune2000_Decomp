@@ -3,17 +3,20 @@
 # Game code is built with Visual C++ 5.0, the VQA libraries with Visual C++ 6.0, MovieCode assembly with TASM 4 and the VQA
 # assembly with MASM. These are the settings that reproduce the executable, not a recovered original build profile.
 
+# The release this source builds without a variant: its version without the point. Every guard compares it, and VQALib takes the game from it.
+define = "DUNE_PATCH=106"
+
 # Visual C++ 5.0, code/. {vqalib} is the VQA library source, {directx} the DirectX 5.2 headers (Visual C++ 5.0 ships the DirectX 3 ones)
 # and {dplay} the build folder's copy of the DirectPlay headers for "lib/dplay.h".
-game_flags = ["/nologo", "/W3", "/GX", "/Zi", "/O2", "/I{vqalib}", "/I{directx}", "/I{dplay}", "/DWIN32", "/DNDEBUG", "/D_WINDOWS", "/DD2K", "/FD"]
+game_flags = ["/nologo", "/W3", "/GX", "/Zi", "/O2", "/I{vqalib}", "/I{directx}", "/I{dplay}", "/DWIN32", "/DNDEBUG", "/D_WINDOWS", "/FD"]
 # Visual C++ 6.0, libs/vqalib/code. LINK 5 cannot link objects built with /Gy, which /O2 implies; /Ogityb1 is /O2 without it.
-vqa_flags = ["/nologo", "/GB", "/W3", "/Gi-", "/GX-", "/Ob1", "/DD2K", "/DWIN32", "/DNDEBUG", "/D_MBCS", "/D_LIB", "/YX", "/FD",
+vqa_flags = ["/nologo", "/GB", "/W3", "/Gi-", "/GX-", "/Ob1", "/DWIN32", "/DNDEBUG", "/D_MBCS", "/D_LIB", "/YX", "/FD",
              "/Ogityb1", "/Zi"]
 # TASM 4, asm/moviecode. Multipass (/m) unless a source below says otherwise.
 tasm_flags = ["/t", "/m", "/w+", "/jJUMPS", "/ml"]
 # VC6 MASM 6.15 emits plain .text and the original PROC frames. /Zd makes it record the size of each PROC for the comparison.
 masm = "vc6"
-masm_flags = ["/nologo", "/coff", "/Cp", "/X", "/DD2K", "/Zd"]
+masm_flags = ["/nologo", "/coff", "/Cp", "/X", "/Zd"]
 # Suffixes that give variables without a known original name their original place. The objects keep the plain names.
 bss_suffixes = "bss_suffixes.toml"
 resource_flags = ["/l", "0x426", "/d", "NDEBUG", "/i", "code"]
@@ -52,11 +55,12 @@ game = [
     "code/moviecode/movies.cpp", "code/moviecode/option.cpp", "code/moviecode/packets.cpp", "code/moviecode/palette.cpp",
     "asm/moviecode/scale.asm", "asm/moviecode/soscodec.asm", "asm/moviecode/unvqtbla.asm", "code/moviecode/unvqtblc.cpp",
     "code/moviecode/vqa.cpp", "code/moviecode/wnd_file.cpp",
-    "code/networkcode/connect.cpp", "code/networkcode/field.cpp", "code/networkcode/packet.cpp", "code/networkcode/wonline.cpp",
+    "code/networkcode/connect.cpp", "code/networkcode/field.cpp", "code/networkcode/packet.cpp", "code/networkcode/patch.cpp",
+    "code/networkcode/wchat.cpp",
     "code/ai.cpp", "code/display.cpp", "code/error.cpp", "code/file.cpp", "code/globe.cpp", "code/graphlib.cpp", "code/image.cpp",
     "code/interface.cpp", "code/loadsave.cpp", "code/main.cpp", "code/map.cpp", "code/memory.cpp", "code/mission.cpp", "code/model.cpp",
-    "code/order.cpp", "code/particle.cpp", "code/pathfind.cpp", "code/setup.cpp", "code/side.cpp", "code/sound.cpp",
-    "code/dderror.cpp", "code/uimanager.cpp", "code/uiobject.cpp", "code/unit.cpp", "code/wignet.cpp", "code/winmain.cpp",
+    "code/network.cpp", "code/particle.cpp", "code/pathfind.cpp", "code/setup.cpp", "code/side.cpp", "code/sound.cpp",
+    "code/surferror.cpp", "code/uimanager.cpp", "code/uiobject.cpp", "code/unit.cpp", "code/wignet.cpp", "code/winmain.cpp",
     "code/world.cpp",
 ]
 # volcheck.lib, the first library: its code precedes the import thunks, and LINK had already requested the entry point.

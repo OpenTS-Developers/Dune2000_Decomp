@@ -24,14 +24,14 @@
 #include "networkcode/connect.h"
 #include "networkcode/wolapi/wolapi.h"
 #include "networkcode/wolapi/chatdefs.h"
-#include "networkcode/wonline.h"
+#include "networkcode/wchat.h"
 #include "error.h"
 #include "setup.h"
 #include "side.h"
 #include "sound.h"
 #include "wignet.h"
 #include "memory.h"
-#include "order.h"
+#include "network.h"
 #include "file.h"
 #include "winmain.h"
 #include "model.h"
@@ -1421,7 +1421,9 @@ void CButton::SetFontColours(s4 upColour, s4 downColour)
 {
 	fFontUpColour = upColour;
 	fFontDownColour = downColour;
+#if DUNE_PATCH > 102
 	SetfRedrawPending(1);
+#endif
 }
 
 // 0x00485550
@@ -2582,7 +2584,7 @@ void CListBox::Draw(TImage *image, RECT *clip)
 							break;
 						case eViewingOfficialChatChannels:
 							if (entry > 0) {
-								s4 channel = entry - 1;
+								us4 channel = entry - 1;
 								if (gOfficialChatChannelCount > channel) {
 									ch officialCount[12];
 									sprintf(officialCount, " -%d-", gOfficialChatChannels[channel]->currentUsers);
@@ -2593,8 +2595,8 @@ void CListBox::Draw(TImage *image, RECT *clip)
 							break;
 						case eViewingUserChatChannels:
 							if (entry > 0) {
-								s4 channel = entry - 1;
-								if ((s4)gUserChatChannelCount > channel) {
+								us4 channel = entry - 1;
+								if ((us4)gUserChatChannelCount > channel) {
 									ch userCount[12];
 									sprintf(userCount, " -%d-", gChatChannels[channel]->currentUsers);
 									GL_DrawString(image, userCount, bounds.left + textOffset, bounds.top, fFont, gColourTable[fEntryColour[entry]]->colour, kFontNativeColorFromRGB);
@@ -2604,8 +2606,8 @@ void CListBox::Draw(TImage *image, RECT *clip)
 							break;
 						case eViewingOtherGameChannels:
 							if (entry > 0) {
-								s4 channel = entry - 1;
-								if ((s4)gGameChannelCount > channel) {
+								us4 channel = entry - 1;
+								if ((us4)gGameChannelCount > channel) {
 									RECT typeLatency;
 									typeLatency.left = bounds.right - gUILatencyImage->width - 2;
 									typeLatency.top = bounds.top + 1;
@@ -2622,8 +2624,8 @@ void CListBox::Draw(TImage *image, RECT *clip)
 						case eViewingDuneGameChannels:
 						case eViewingChannel:
 							if (entry > 0) {
-								s4 channel = entry - 1;
-								if ((s4)gGameChannelCount > channel) {
+								us4 channel = entry - 1;
+								if ((us4)gGameChannelCount > channel) {
 									RECT latency;
 									latency.left = bounds.right - gUILatencyImage->width - 2;
 									latency.top = bounds.top + 1;
@@ -2639,8 +2641,8 @@ void CListBox::Draw(TImage *image, RECT *clip)
 							break;
 						case eViewingLobbies:
 							if (entry > 0) {
-								s4 channel = entry - 1;
-								if ((s4)gLobbyChannelCount > channel) {
+								us4 channel = entry - 1;
+								if ((us4)gLobbyChannelCount > channel) {
 									ch lobbyCount[12];
 									sprintf(lobbyCount, " -%d-", gLobbyChannels[channel]->currentUsers - 1);
 									GL_DrawString(image, lobbyCount, bounds.left + textOffset, bounds.top, fFont, gColourTable[fEntryColour[entry]]->colour, kFontNativeColorFromRGB);
@@ -2656,16 +2658,22 @@ void CListBox::Draw(TImage *image, RECT *clip)
 					}
 				} else if (gViewingType == eViewingChannel) {
 					if (gINetChannelViewLevel != eINetChannelViewHostGame && gINetChannelViewLevel != eINetChannelViewClientGame) {
+#if DUNE_PATCH <= 102
+						if (gMyChannelRanks != NULL && gMyChannelRanks[entry] != -1) {
+#else
 						if (gMyChannelRanks != NULL && gMyChannelRanks[entry] >= 1) {
+#endif
 							ch channelRank[52];
 							sprintf(channelRank, " (%s %ld) ", GetTextString(GetTextID("Rank"), true), gMyChannelRanks[entry]);
 							GL_DrawString(image, channelRank, bounds.left + textOffset, bounds.top, fFont, gColourTable[fEntryColour[entry]]->colour, kFontNativeColorFromRGB);
 							textOffset += GL_GetStringWidth(channelRank, 0);
+#if DUNE_PATCH > 102
 						} else if (strcmp((const ch *)gMyChannelUsers[entry]->name, gLoginName) == 0 && gINetLocalPlayerRank >= 1) {
 							ch ownRank[52];
 							sprintf(ownRank, " (%s %ld) ", GetTextString(GetTextID("Rank"), true), gINetLocalPlayerRank);
 							GL_DrawString(image, ownRank, bounds.left + textOffset, bounds.top, fFont, gColourTable[fEntryColour[entry]]->colour, kFontNativeColorFromRGB);
 							textOffset += GL_GetStringWidth(ownRank, 0);
+#endif
 						}
 					} else {
 						ch house[32];
@@ -2683,7 +2691,11 @@ void CListBox::Draw(TImage *image, RECT *clip)
 						}
 						GL_DrawString(image, house, bounds.left + textOffset, bounds.top, fFont, gColourTable[fEntryColour[entry]]->colour, kFontNativeColorFromRGB);
 						textOffset += GL_GetStringWidth(house, 0);
+#if DUNE_PATCH <= 102
+						if (gINetPlayerState[entry].rank != -1) {
+#else
 						if (gINetPlayerState[entry].rank >= 1) {
+#endif
 							ch playerRank[52];
 							sprintf(playerRank, " (%s %ld) ", GetTextString(GetTextID("Rank"), true), gINetPlayerState[entry].rank);
 							GL_DrawString(image, playerRank, bounds.left + textOffset, bounds.top, fFont, gColourTable[fEntryColour[entry]]->colour, kFontNativeColorFromRGB);
@@ -5334,11 +5346,19 @@ void AlterHandicap(CListBox *list)
 	} else if (IsCurrentlyShown("CLIENTINETGAME") || IsCurrentlyShown("HOSTINETGAME")) {
 		own = false;
 		if (selected > gMyChannelUserCount) DebugFatal("AlterHandicap()", "User does not exist");
+#if DUNE_PATCH <= 102
+		if (gMyChannelUsers[selected - 1]->flags & CHAT_USER_MYSELF) {
+			if (gTournamentGame) {
+				DisplayInternetMessage(GetTextString(GetTextID("CantChangeHandicap"), true), false);
+				return;
+			}
+#else
 		if (gTournamentGame) {
 			DisplayInternetMessage(GetTextString(GetTextID("CantChangeHandicap"), true), false);
 			return;
 		}
 		if (gMyChannelUsers[selected - 1]->flags & CHAT_USER_MYSELF) {
+#endif
 			CycleNetPlayerHandicap();
 			own = true;
 			gINetPlayerState[selected - 1].handicap = gNetPlayerHandicap;
@@ -5636,7 +5656,11 @@ void LeftGame(void)
 		strcpy(gNetMessageString, "\254PlayerRetired");
 		gUIMgr->SendInGameMsgTo(0);
 		GenerateSurrenderOrder(false);
+#if DUNE_PATCH <= 102
+		if (gGameType == GameTypeInternet && gTournamentGame && gGameEndState != eMainGameEndUnset) {
+#else
 		if (gGameType == GameTypeInternet && gGameEndState == eMainGameEndUnset) {
+#endif
 			gGameEndState = eMainGameEndLocalSurrender;
 			gGameEndTime = GetTickCount();
 		} else if (gGameState == GameStateSave || gGameState == GameStateLoad) {
@@ -5652,7 +5676,11 @@ void AbortGame(void)
 		strcpy(gNetMessageString, "\254PlayerLeft");
 		gUIMgr->SendInGameMsgTo(0);
 		GenerateSurrenderOrder(true);
+#if DUNE_PATCH <= 102
+		if (gGameType == GameTypeInternet && gTournamentGame && gGameEndState != eMainGameEndUnset) {
+#else
 		if (gGameType == GameTypeInternet && gGameEndState == eMainGameEndUnset) {
+#endif
 			gGameEndState = eMainGameEndLocalSurrender;
 			gGameEndTime = GetTickCount();
 		}

@@ -1,9 +1,9 @@
 # Dune2000_Decomp
 
 A matching decompilation of *Dune 2000* for Windows, version 1.06 US: source written to compile, with the original Microsoft Visual C++ 5.0,
-back into the code of the shipped `DUNE2000.DAT`.
+back into the code of the shipped `DUNE2000.DAT`. The same source also builds [versions 1.03 and 1.02](docs/versions.md).
 
-The source in `main` builds the original executable byte for byte, apart from its time stamps.
+The source in `main` builds the original 1.06 executable byte for byte, apart from its time stamps.
 
 This is not an original Intelligent Games, Westwood Studios or Electronic Arts source release, and OpenTS is not affiliated with or endorsed by
 Intelligent Games or Electronic Arts. Portions are derived from the [Command & Conquer](https://github.com/electronicarts/CnC_Tiberian_Dawn),
@@ -49,7 +49,8 @@ executable and holds the shared tools and rules. Follow its quick start, then ru
 .\ws.cmd compare dune2000
 ```
 
-`ws compare` scores the build against the original and prints the current totals. [BUILDING.md](BUILDING.md) describes the build itself.
+`ws compare` scores the build against the original and prints the current totals. Both take `dune2000-103`, `dune2000-102` or `dune2000-102i` for an
+older version. [BUILDING.md](BUILDING.md) describes the build itself.
 
 ## Contributing
 

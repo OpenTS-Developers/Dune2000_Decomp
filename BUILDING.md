@@ -25,14 +25,17 @@ object scores and for its To do list, which shows code and data out of the origi
 `ws audit dune2000 build` is a full build that also records the receipts (actual commands, objects and COFF records) that the
 `source-order` audit reads. `ws audit dune2000 link-inputs` checks the LINK and LIB inputs, the archive members and the resources.
 
+The older versions build the same way: put `dune2000-103`, `dune2000-102` or `dune2000-102i` in place of `dune2000`. `[variant]` in
+`patches/*/game.toml` lists what they change in the build ([more](docs/versions.md)).
+
 ## Toolchains
 
 | Sources | Tool |
 |---|---|
 | `code/` (game, MovieCode, NetworkCode) | Visual C++ 5.0, `cl` 11.00.7022 |
-| the VQA player, `libs/vqalib/code` in the workspace | Visual C++ 6.0, and MASM for `unvqbuff.asm` |
+| the VQA player, `libs/vqalib/code` in the workspace | Visual C++ 6.0, and MASM for `unvqbuff.asm`; 1.02 and 1.03 use Visual C++ 5.0 and TASM |
 | `asm/moviecode/` | TASM 4.0 (OMF objects, which LIB and LINK convert) |
-| the VQA codecs, `libs/vqalib/vqm` in the workspace | MASM |
+| the VQA codecs, `libs/vqalib/vqm` in the workspace | MASM; 1.02 and 1.03 use TASM |
 | `sdk/*.def` | LIB, with a hint object that supplies the decorated export names |
 
 `ws toolchain install dune2000` installs these from the packs or your own media. The options in `build.vc5.toml` reproduce the executable;

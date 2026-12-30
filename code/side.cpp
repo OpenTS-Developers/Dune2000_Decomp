@@ -23,7 +23,7 @@
 #include "ai.h"
 #include "unit.h"
 #include "image.h"
-#include "order.h"
+#include "network.h"
 #include "uiobject.h"
 #include "display.h"
 #include "memory.h"
@@ -394,7 +394,7 @@ void TSide::RecalcBuildings()
 	}
 	for (i = 0; i < oldBuildingCount; i++) {
 		found = false;
-		for (j = 0; j < (s4)buildingIconCount; j++) {
+		for (j = 0; j < (us4)buildingIconCount; j++) {
 			if (buildingIcons[j] == oldBuildingIcons[i]) found = true;
 		}
 		if (!found && fBuildingBuildJob.itemType >= 0 && oldBuildingIcons[i] == fBuildingBuildJob.itemType) {
@@ -405,7 +405,7 @@ void TSide::RecalcBuildings()
 	}
 	for (i = 0; i < oldUnitCount; i++) {
 		found = false;
-		for (j = 0; j < (s4)unitIconCount; j++) {
+		for (j = 0; j < (us4)unitIconCount; j++) {
 			if (unitIcons[j] == oldUnitIcons[i]) found = true;
 		}
 		if (!found) {
@@ -422,7 +422,7 @@ void TSide::RecalcBuildings()
 		for (i = 0; i < oldUnitCount; i++) {
 			if (oldUnitIcons[i] == gTemplateGroupIDs.deathHand) return;
 		}
-		for (i = 0; i < (s4)unitIconCount; i++) {
+		for (i = 0; i < (us4)unitIconCount; i++) {
 			if (unitIcons[i] == gTemplateGroupIDs.deathHand) {
 				QueueHouseSound(HOUSE_SAMPLES("DEATHPREPPING"), eQueuedSoundAvoidDuplicates, 0, 0);
 				return;
@@ -1145,9 +1145,9 @@ void TSide::UpdateStarport()
 			u4 cost = GetUnitCost(type, sideId);
 			u4 variation = (cost * gMissionVariables.starportCostVariationPercent) / 100;
 			/// #BUG Empty slots use unit type -1. Zero price variation makes the random price calculation divide by zero.
-#line 2186 "C:\\MsDev\\Projects\\July2000\\code\\side.cpp"
+#line 2186 SOURCE_FILE(side.cpp)
 			starportPrices[type] = cost - variation + Random(__FILE__, __LINE__) % variation;
-#line 1151 "C:\\MsDev\\Projects\\July2000\\code\\side.cpp"
+#line 1151 SOURCE_FILE(side.cpp)
 		}
 		fStarportPriceUpdateCountdown = gMissionVariables.starportUpdateDelay / 8;
 	} else {
@@ -1158,9 +1158,9 @@ void TSide::UpdateStarport()
 		for (u4 i = 0; i < kStarportSlotCount; i++) {
 			type = starportTypes[i];
 			/// #BUG Empty slots index stockCounts at -1. The mask gives only eight possible rolls for a stock increase.
-#line 2211 "C:\\MsDev\\Projects\\July2000\\code\\side.cpp"
+#line 2211 SOURCE_FILE(side.cpp)
 			if (stockCounts[type] < 5 && (Random(__FILE__, __LINE__) & 0x64) <=
-#line 1164 "C:\\MsDev\\Projects\\July2000\\code\\side.cpp"
+#line 1164 SOURCE_FILE(side.cpp)
 					gMissionVariables.starportStockIncreaseProb) {
 				stockCounts[type]++;
 			}

@@ -39,26 +39,6 @@ s4 gTotalFilesOpened = 0;
 // 0x0051378C
 bf gFileAllowNonCD = false;
 
-// 0x0042B730
-void FileFatal(const ch *filename, bf omitFailurePrefix)
-{
-	if ((gDirectDrawFlags & PRIMARYSURFACEFLAGS_INITIALIZED) != 0)
-		PrimarySurfaceDeinit();
-	if (gSoundOn)
-		SoundDeinit();
-	MemoryDeinit();
-
-	if (omitFailurePrefix)
-		sprintf(gFileErrorBuffer, "%s", filename);
-	else
-		sprintf(gFileErrorBuffer, "%s%s", GetFailureMessage(eFailureMessageFilePrefix), filename);
-	MessageBox(NULL, gFileErrorBuffer, GetFailureMessage(eFailureMessageFileTitle), MB_OK);
-	if (gFullscreen)
-		exit(EXIT_FAILURE);
-	else
-		abort();
-}
-
 // 0x0042B7D0
 bf IsGameCDAvailable(bf allowRetries)
 {

@@ -21,7 +21,7 @@
 #include "unit.h"
 #include "world.h"
 #include "winmain.h"
-#include "order.h"
+#include "network.h"
 #include "sound.h"
 #include "uiobject.h"
 #include "memory.h"
@@ -698,6 +698,7 @@ void LoadMission(const ch *filename)
 			FileRead(&gMissionTimerTicks, 1, sizeof(gMissionTimerTicks), file);
 			FileRead(&gMessageData, sizeof(gMessageData), 1, file);
 			FileClose(file);
+#if DUNE_PATCH > 103
 			if (gGameType != GameTypeCampaign) {
 				if (!strcmpi(gNetMap, "2Play11")) {
 					strcpy(gMissionBloxFileName, "Bloxtree");
@@ -731,6 +732,7 @@ void LoadMission(const ch *filename)
 					strcpy(gMissionAttribFileName, "tileatr7");
 				}
 			}
+#endif
 			if (gGameType == GameTypeSkirmish || gIsNetworkGame) {
 				for (u4 i = 0; i < kMaxSides; i++) {
 					gSideHouseIDs[i] = savedRemap[i];

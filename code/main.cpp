@@ -28,10 +28,10 @@
 #include "graphlib.h"
 #include "interface.h"
 #include "main.h"
-#include "networkcode/wonline.h"
+#include "networkcode/wchat.h"
 #include "side.h"
 #include "loadsave.h"
-#include "order.h"
+#include "network.h"
 #include "wignet.h"
 #include "map.h"
 #include "model.h"
@@ -109,6 +109,7 @@ LAYOUT_CHECK(MainEconomyOwnerLayoutCheck, offsetof(TBuildingTemplateAttributes, 
 	sizeof(((TBuildingTemplateAttributes *)0)->techLevels) == 4 && sizeof(((TUnitTemplateAttributes *)0)->productionRate) == 4 &&
 	offsetof(TBuildingTemplateAttributes, entryOrBarrelOffsetX) == 0x60 && offsetof(TBuildingTemplateAttributes, exitOffsetY) == 0x63);
 
+#if DUNE_PATCH > 102
 // 0x00442310
 s4 CompareGuid(const void *left, const void *right)
 {
@@ -181,6 +182,7 @@ bf CreateDirectPlay(const ch *sessionName, LPGUID currentGuid, LPGUID foundGuid)
 	}
 	return found;
 }
+#endif
 
 // 0x0045B830
 void OpenDebugLog(void)
@@ -521,7 +523,7 @@ bf HandleSidebarButton(s4 index, bf pressedDown)
 		TImage *image = gSidebarButtons[index].images[gSidebarButtons[index].state];
 		u1 *mask = image->buffer;
 		s4 maskWidth = image->width;
-		s4 x = gSidebarButtons[index].x;
+		us4 x = gSidebarButtons[index].x;
 		if (gMousePos.x >= x && gMousePos.x < x + gSidebarButtons[index].images[eSidebarButtonDisabled]->width
 			&& gMousePos.y >= gSidebarButtons[index].y && gMousePos.y < gSidebarButtons[index].images[eSidebarButtonDisabled]->height + gSidebarButtons[index].y
 			&& mask[(gMousePos.y - gSidebarButtons[index].y) * maskWidth + gMousePos.x - gSidebarButtons[index].x] != 0) {
@@ -770,7 +772,7 @@ void HandleGameLoopEvents(void)
 			u4 worldY = MOUSE_WORLD_Y(gMousePos.y);
 			tileX = worldX / kMapTilePixels;
 			tileY = worldY / kMapTilePixels;
-			if ((s4)tileX >= gGameMap.width || (s4)tileY >= gGameMap.height) {
+			if ((us4)tileX >= gGameMap.width || (us4)tileY >= gGameMap.height) {
 				DebugFatal("HandleGameLoopEvents", "Invalid index to gGameMap.map (1)");
 			}
 			flags = gGameMap.map[tileX + gCellRows[tileY]].flags;
@@ -974,14 +976,14 @@ void HandleGameLoopEvents(void)
 			} else if (gTacticalData.sidebarActionMode == eSidebarActionRepair) {
 				SetMouseCursor(eCursorCannotRepair);
 				if (GetBuildingOnTile(tileX, tileY, &building, &side, &index)) {
-					if (side == gSideId && (s4)building->health < (s4)gBuildingTemplateAttributes[building->type].hitPoints &&
+					if (side == gSideId && (us4)building->health < (us4)gBuildingTemplateAttributes[building->type].hitPoints &&
 						(gBuildingTemplateAttributes[building->type].flags & BTFLAGS_SELECTABLE)) {
 						SetMouseCursor(eCursorRepair);
 					}
 				} else {
 					TUnit *target = GetUnitOnTile(tileX * kMapTilePixels, tileY * kMapTilePixels, &side, &index, false);
 					if (target != NULL && IsBuildingWithBehaviorBuilt(gSideId, eBuildingBehaviorRepair) && side == gSideId &&
-						(s4)target->health < (s4)gUnitTemplateAttributes[target->type].hitPoints && !gUnitTemplateAttributes[target->type].isInfantry) {
+						(us4)target->health < (us4)gUnitTemplateAttributes[target->type].hitPoints && !gUnitTemplateAttributes[target->type].isInfantry) {
 						SetMouseCursor(eCursorRepair);
 					}
 				}
@@ -999,8 +1001,8 @@ void HandleGameLoopEvents(void)
 			}
 		} else if (MOUSE_IN_RADAR(radarMarginX, radarMarginY) &&
 			!gTacticalData.showRadarScores && IsBuildingWithBehaviorBuilt(gSideId, eBuildingBehaviorOutpost) && player->powerPercent >= 100U) {
-			s4 mx = RADAR_TILE_X(radarMarginX);
-			s4 my = RADAR_TILE_Y(radarMarginY);
+			us4 mx = RADAR_TILE_X(radarMarginX);
+			us4 my = RADAR_TILE_Y(radarMarginY);
 			if (mx >= gGameMap.width || my >= gGameMap.height) {
 				/// #BUG The two missing arguments make the map error report arbitrary coordinates.
 				DebugFatal("HandleGameLoopEvents", "Invalid index to gGameMap.map (2) (%d, %d), mx, my");
@@ -1166,7 +1168,9 @@ void HandleGameLoopEvents(void)
 			}
 			s4 type = player->buildingIcons[gTacticalData.buildingScroll + icon];
 			if (type >= 0) {
+#if DUNE_PATCH > 102
 				player->fBuildingBuildJob.specialOrderPending = true;
+#endif
 				GenerateBuildBuildingCancelOrder(gSideId, type);
 			}
 		} else if (gMousePos.x > gSidebarStrip2X && gMousePos.x < gSidebarStrip2X + gSidebarIconWidth &&
@@ -1229,13 +1233,10 @@ void HandleGameLoopEvents(void)
 					QueueEndScrollSound();
 				}
 			} else {
-				if (gMousePos.x < gViewportWidth && gMousePos.y > gTabHeight) {
+				if ((gMousePos.x < gViewportWidth && gMousePos.y > gTabHeight) ||
+					(gMousePos.x > gRadarLocationX && gMousePos.x < gRadarLocationX + gRadarSideImages[0]->width &&
+					gMousePos.y > gRadarLocationY && gMousePos.y < gRadarLocationY + gRadarSideImages[0]->height)) {
 					ClearAllSelections();
-				} else {
-					if (gMousePos.x > gRadarLocationX && gMousePos.x < gRadarLocationX + gRadarSideImages[0]->width &&
-						gMousePos.y > gRadarLocationY && gMousePos.y < gRadarLocationY + gRadarSideImages[0]->height) {
-						ClearAllSelections();
-					}
 				}
 			}
 		}
@@ -1494,7 +1495,7 @@ void HandleGameLoopEvents(void)
 						} else {
 							TUnit *target = GetUnitOnTile(MOUSE_WORLD_X(gMousePos.x), MOUSE_WORLD_Y(gMousePos.y), &side, &index, false);
 							if (target != NULL && IsBuildingWithBehaviorBuilt(gSideId, eBuildingBehaviorRepair) && side == gSideId &&
-								(s4)target->health < (s4)gUnitTemplateAttributes[target->type].hitPoints && !gUnitTemplateAttributes[target->type].isInfantry) {
+								(us4)target->health < (us4)gUnitTemplateAttributes[target->type].hitPoints && !gUnitTemplateAttributes[target->type].isInfantry) {
 								QueueSound(gUnitTemplateAttributes[target->type].confirmationSounds[gSideHouseIDs[gSideId]][gGameTicks % 3U], eQueuedSoundRequireEmptyQueue, 0, 0);
 								UnitStartColourFlash(target);
 								GenerateUnitRepairDefaultOrder(side, index);
@@ -1693,6 +1694,7 @@ void HandleGameLoopEvents(void)
 	if (gUIMgr->fReplacementMode) {
 		return;
 	}
+#if DUNE_PATCH > 102
 	if (gKeyPressPending['D'] && gIsNetworkGame && gGameType == GameTypeInternet && gTournamentGame) {
 		TModelOrderData order;
 		order.timing = gGameTicks + gGameTicksLatency;
@@ -1715,6 +1717,7 @@ void HandleGameLoopEvents(void)
 		}
 		gKeyPressPending['D'] = false;
 	}
+#endif
 	if (gKeyPressPending['S']) {
 		GenerateStopOrders(gSideId);
 		gKeyPressPending['S'] = false;
@@ -1897,9 +1900,9 @@ void DoScreenShake(void)
 {
 	if (gScreenShakes) {
 		if (--gScreenShakes) {
-#line 3920 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(3839, 3920, 3920) SOURCE_FILE(main.cpp)
 			gScreenShakeOffset = Random(__FILE__, __LINE__) % 5U - 2;
-#line 1903 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 1906 SOURCE_FILE(main.cpp)
 		} else {
 			gScreenShakeOffset = 0;
 		}
@@ -2118,6 +2121,10 @@ void SetModelLatency(void)
 	gLastDirectPlayPlayerID = 0;
 	gDeadOrderCount = 0;
 	InitOrder();
+#if DUNE_PATCH <= 102
+	gLimitedModelRate = 0;
+	gModelAIProcessingCount = 0;
+#endif
 	UpdateModelPulseSchedule();
 	u4 seed = GetRandomSeed();
 	TModelOrderData connectOrder;
@@ -2650,8 +2657,10 @@ restart:
 		}
 		LoadColors();
 	}
+#if DUNE_PATCH > 102
 	gLocalDrawOffered = false;
 	gRemoteDrawOffered = false;
+#endif
 	gWin = false;
 	gLose = false;
 	gMissionGameOver = false;
@@ -2705,13 +2714,13 @@ restart:
 			for (side = 0; side < kMaxGamePlayers; side++) {
 				if (side != gSideId) {
 					bf duplicate = false;
-#line 5553 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(5460, 5552, 5553) SOURCE_FILE(main.cpp)
 					gOrderQueue[side].colourId = Random(__FILE__, __LINE__) & kRandomPlayerColourMask;
-#line 2711 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 2720 SOURCE_FILE(main.cpp)
 					while (gOrderQueue[side].colourId == kReservedPlayerColour1 || gOrderQueue[side].colourId == kReservedPlayerColour2) {
-#line 5556 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(5463, 5555, 5556) SOURCE_FILE(main.cpp)
 						gOrderQueue[side].colourId = Random(__FILE__, __LINE__) & kRandomPlayerColourMask;
-#line 2715 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 2724 SOURCE_FILE(main.cpp)
 					}
 					for (u1 previous = 0; previous < side; previous++) {
 						if (gOrderQueue[previous].colourId == gOrderQueue[side].colourId
@@ -2721,13 +2730,13 @@ restart:
 					}
 					while (duplicate) {
 						duplicate = false;
-#line 5566 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(5473, 5565, 5566) SOURCE_FILE(main.cpp)
 						gOrderQueue[side].colourId = Random(__FILE__, __LINE__) & kRandomPlayerColourMask;
-#line 2727 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 2736 SOURCE_FILE(main.cpp)
 						while (gOrderQueue[side].colourId == kReservedPlayerColour1 || gOrderQueue[side].colourId == kReservedPlayerColour2) {
-#line 5569 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(5476, 5568, 5569) SOURCE_FILE(main.cpp)
 							gOrderQueue[side].colourId = Random(__FILE__, __LINE__) & kRandomPlayerColourMask;
-#line 2731 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 2740 SOURCE_FILE(main.cpp)
 						}
 						for (u1 previous = 0; previous < side; previous++) {
 							if (gOrderQueue[previous].colourId == gOrderQueue[side].colourId
@@ -2751,13 +2760,13 @@ restart:
 			for (side = 0; side < kMaxGamePlayers; side++) {
 				if (!gOrderQueue[side].playerActive) {
 					bf duplicate = false;
-#line 5603 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(5510, 5602, 5603) SOURCE_FILE(main.cpp)
 					gOrderQueue[side].colourId = Random(__FILE__, __LINE__) & kRandomPlayerColourMask;
-#line 2757 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 2766 SOURCE_FILE(main.cpp)
 					while (gOrderQueue[side].colourId == kReservedPlayerColour1 || gOrderQueue[side].colourId == kReservedPlayerColour2) {
-#line 5606 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(5513, 5605, 5606) SOURCE_FILE(main.cpp)
 						gOrderQueue[side].colourId = Random(__FILE__, __LINE__) & kRandomPlayerColourMask;
-#line 2761 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 2770 SOURCE_FILE(main.cpp)
 					}
 					for (u1 previous = 0; previous < side; previous++) {
 						if (gOrderQueue[previous].colourId == gOrderQueue[side].colourId) {
@@ -2771,13 +2780,13 @@ restart:
 					}
 					while (duplicate) {
 						duplicate = false;
-#line 5622 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(5529, 5621, 5622) SOURCE_FILE(main.cpp)
 						gOrderQueue[side].colourId = Random(__FILE__, __LINE__) & kRandomPlayerColourMask;
-#line 2777 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 2786 SOURCE_FILE(main.cpp)
 						while (gOrderQueue[side].colourId == kReservedPlayerColour1 || gOrderQueue[side].colourId == kReservedPlayerColour2) {
-#line 5625 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(5532, 5624, 5625) SOURCE_FILE(main.cpp)
 							gOrderQueue[side].colourId = Random(__FILE__, __LINE__) & kRandomPlayerColourMask;
-#line 2781 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 2790 SOURCE_FILE(main.cpp)
 						}
 						for (u1 previous = 0; previous < side; previous++) {
 							if (gOrderQueue[previous].colourId == gOrderQueue[side].colourId) {
@@ -2968,7 +2977,9 @@ restart:
 	ClearScreen();
 	gHasLeftGame = 1;
 	gAITakeoverInNetworkGame = false;
+#if DUNE_PATCH > 102
 	memset(gPlayerCheatReportFlags, 0, kMaxSides);
+#endif
 	gLostSomePlayers = false;
 	if (gIsNetworkGame) {
 		if (!gModelLatencyFailed) {
@@ -3107,7 +3118,15 @@ restart:
 				if (IsCurrentlyShown(closedTimeoutMenu)) {
 					gUIMgr->QueueMenu(eUICommandQuitMenu, "", 0);
 					gUIMgr->DoPendingMenu();
+#if DUNE_PATCH == 103
+					if (gGameType == GameTypeInternet && gGameEndState == eMainGameEndUnset) {
+						gGameEndState = eMainGameEndConnectionLost;
+						gGameEndTime = GetTickCount();
+					}
+#endif
+#if DUNE_PATCH > 102
 					gMainTimeoutClosed = true;
+#endif
 				}
 			}
 		}
@@ -3168,11 +3187,18 @@ restart:
 		if (gMainInternetTimeoutPending && IsCurrentlyShown("INT_TIMEOUT")) {
 			gMainInternetTimeoutPending = false;
 			if (!gModelNightmareFail && !TournamentGameHandler()) {
+#if DUNE_PATCH <= 102
+				gUIMgr->QueueMenu(eUICommandQuitAndJumpToMenu, "LOST_SERVER", 0);
+#endif
 				OutputDebugStringA("Flagged Nightmare Failure (PING)\n");
 			}
 		}
 		if (gMainLostServer && !IsCurrentlyShown("LOST_SERVER")) {
 			gMainLostServer = false;
+#if DUNE_PATCH <= 102
+			gUIMgr->ReplaceWithOne("LOST_SERVER", gBackBuf);
+			paused = 1;
+#endif
 		} else if (gModelSyncLostAtTick != -1 && gGameEndState != eMainGameEndUnset && !IsCurrentlyShown("OUT_OF_SYNC")) {
 			gUIMgr->ReplaceWithOne("OUT_OF_SYNC", gBackBuf);
 			paused = 1;
@@ -3231,7 +3257,11 @@ restart:
 					order.parameter1C = gModelSyncLatency;
 					if (!gMainPulseTimestampDelay) {
 						order.state = GetNetTicks();
+#if DUNE_PATCH <= 102
+						gMainPulseTimestampDelay = 10;
+#else
 						gMainPulseTimestampDelay = 24;
+#endif
 					} else {
 						order.state = 0;
 						gMainPulseTimestampDelay--;
@@ -3250,12 +3280,14 @@ restart:
 					gModelTicksThisSecond++;
 					if (gIsNetworkGame) {
 						CheckNetSync(gGameTicks, gModelSyncRandomValue, gModelSyncLatency);
-#line 6648 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line SOURCE_LINE(6559, 6645, 6648) SOURCE_FILE(main.cpp)
 						gModelSyncRandomValue = Random(__FILE__, __LINE__);
-#line 3256 "C:\\MsDev\\Projects\\July2000\\code\\main.cpp"
+#line 3286 SOURCE_FILE(main.cpp)
+#if DUNE_PATCH > 102
 						if (gModelFrameRateUpdateReady) {
 							UpdateGameSpeed();
 						}
+#endif
 					}
 					gModelSyncLatency = gGameTicksLatency;
 					gGameTicks++;
@@ -3297,12 +3329,20 @@ restart:
 							gMainMissionResolved = true;
 							gUIMgr->PlayMissionStateSound("S_MISSIONWON");
 							gUIMgr->QueueMenu(eUICommandQuitMenu, "", 0);
+#if DUNE_PATCH <= 102
 							SoundLoop();
 							while (gQueuedSoundActive) {
 								SoundLoop();
+							}
+#endif
+							SoundLoop();
+							while (gQueuedSoundActive) {
+								SoundLoop();
+#if DUNE_PATCH > 102
 								if (gSampleMgr != NULL) {
 									gSampleMgr->StreamLoop();
 								}
+#endif
 							}
 						}
 						if (gIsNetworkGame && !gMainMissionResolved) {
@@ -3359,29 +3399,45 @@ restart:
 							}
 						}
 					}
+#if DUNE_PATCH <= 102
+					if (gLose == true ||
+#else
 					if ((gGameType == GameTypeInternet && gTournamentGame && gLocalDrawOffered && gRemoteDrawOffered) || gLose == true ||
+#endif
 						(gKeysHeld['L'] && !paused && gDebugOn && !gIsNetworkGame)) {
 						gLose = true;
 						if ((gGameType == GameTypeCampaign || gGameType == GameTypeSkirmish) && !gMainMissionResolved) {
 							gMainMissionResolved = true;
 							gUIMgr->PlayMissionStateSound("S_MISSIONFAILED");
 							gMissionFailed = true;
+#if DUNE_PATCH <= 102
 							SoundLoop();
 							while (gQueuedSoundActive) {
 								SoundLoop();
+							}
+#endif
+							SoundLoop();
+							while (gQueuedSoundActive) {
+								SoundLoop();
+#if DUNE_PATCH > 102
 								if (gSampleMgr != NULL) {
 									gSampleMgr->StreamLoop();
 								}
+#endif
 							}
 						}
 						if (gIsNetworkGame && !gMainMissionResolved) {
 							gDontDoReconnect = true;
 							gDontDoDisconnectInMain = true;
+#if DUNE_PATCH > 102
 							if (gGameType == GameTypeInternet && gTournamentGame && gLocalDrawOffered && gRemoteDrawOffered) {
 								gGameEndTime = GetTickCount();
 								gGameEndState = eMainGameEndDraw;
 								gMainEndDelay = 10 * gModelTicksPerSecond;
 							} else if (gGameType == GameTypeInternet && gGameEndState == eMainGameEndUnset) {
+#else
+							if (gGameType == GameTypeInternet && gGameEndState == eMainGameEndUnset) {
+#endif
 								gGameEndTime = GetTickCount();
 								gGameEndState = eMainGameEndNormally;
 							}
@@ -3391,10 +3447,14 @@ restart:
 							}
 							RevealMap();
 							gMainMissionResolved = true;
+#if DUNE_PATCH > 102
 							if (!gLocalDrawOffered || !gRemoteDrawOffered) {
+#endif
 								strcpy(gNetMessageString, "\xACPlayerDefeated");
 								gUIMgr->SendInGameMsgTo(0);
+#if DUNE_PATCH > 102
 							}
+#endif
 						}
 						if (gMainEndDelay) {
 							gMainEndDelay--;
@@ -3515,6 +3575,7 @@ restart:
 			}
 			if (gGameCDCheck) {
 				gUIMgr->QuitAndJumpToMenu();
+#if DUNE_PATCH > 102
 				bf cheated = false;
 				for (u1 resultSide = 0; resultSide < kMaxSides; resultSide++) {
 					if (gPlayerCheatReportFlags[resultSide]) {
@@ -3526,6 +3587,9 @@ restart:
 				} else {
 					gUIMgr->ReplaceWithOne("DOWNLOADING_RESULTS", gBackBuf);
 				}
+#else
+				gUIMgr->ReplaceWithOne("DOWNLOADING_RESULTS", gBackBuf);
+#endif
 				gUIMgr->DoUI(gBackBuf, true);
 				gUIMgr->QuitAndJumpToMenu();
 				BlitDirectDrawSurface(PrimaryVideoSurface, gDrawingOffsetY, gBackBuf, 0);
@@ -3989,7 +4053,7 @@ void HandleTooltips(void)
 	s4 y = 0;
 	const ch *text = NULL;
 	u4 rightLimit = 0;
-	s4 bottomLimit = 0;
+	us4 bottomLimit = 0;
 	/// #BUG The wsprintfA and strcpy calls into textBuffer are unbounded.
 	ch textBuffer[200];
 	u1 otherSide;
@@ -4001,8 +4065,8 @@ void HandleTooltips(void)
 			x = gMousePos.x + 14;
 			y = gMousePos.y + 14;
 			/// #BUG Neither tile coordinate has a lower-bound guard.
-			s4 tileX = MOUSE_TILE_X(gMousePos.x);
-			s4 tileY = MOUSE_TILE_Y(gMousePos.y);
+			us4 tileX = MOUSE_TILE_X(gMousePos.x);
+			us4 tileY = MOUSE_TILE_Y(gMousePos.y);
 			if (++gTooltipData.hoverFrameCount >= kTooltipHoverFrames) {
 				if (tileX >= gGameMap.width || tileY >= gGameMap.height) {
 					DebugFatal("MAIN.CPP", "TOOLTIPS: Map item out of range");
@@ -4272,12 +4336,21 @@ void HandleTooltips(void)
 			gTooltipData.detailRect.bottom = gTooltipData.detailRect.top + (u1)GL_GetFontHeight(0);
 		}
 		gTooltipData.savedRect.bottom = gTooltipData.detailRect.bottom;
-		s4 rightEdge = gTooltipData.savedRect.right;
+		us4 rightEdge = gTooltipData.savedRect.right;
 		if (gTooltipData.detailValue != -1 && rightEdge <= gTooltipData.detailRect.right) {
 			rightEdge = gTooltipData.detailRect.right;
 		}
 		gTooltipData.savedRect.right = max(gTooltipData.detailRect.right, gTooltipData.bodyRect.right);
 		if (gTooltipData.detailRect.bottom > bottomLimit) {
+#if DUNE_PATCH <= 102
+			gTooltipData.top += bottomLimit - gTooltipData.detailRect.bottom;
+			gTooltipData.bodyRect.top += bottomLimit - gTooltipData.detailRect.bottom;
+			gTooltipData.bodyRect.bottom += bottomLimit - gTooltipData.detailRect.bottom;
+			gTooltipData.detailRect.top += bottomLimit - gTooltipData.detailRect.bottom;
+			gTooltipData.detailRect.bottom = bottomLimit;
+			gTooltipData.savedRect.top += bottomLimit - gTooltipData.savedRect.bottom;
+			gTooltipData.savedRect.bottom = bottomLimit;
+#else
 			s4 offset = bottomLimit - gTooltipData.detailRect.bottom;
 			gTooltipData.top += offset;
 			gTooltipData.bodyRect.top += offset;
@@ -4286,6 +4359,7 @@ void HandleTooltips(void)
 			gTooltipData.detailRect.bottom += offset;
 			gTooltipData.savedRect.top += offset;
 			gTooltipData.savedRect.bottom = bottomLimit;
+#endif
 		}
 		if (rightEdge > rightLimit) {
 			gTooltipData.left += rightLimit - rightEdge;
@@ -4330,16 +4404,20 @@ void RestartGame(void)
 // 0x0044C480
 void RevealMap(void)
 {
+#if DUNE_PATCH > 102
 	if (gLastMapShroudChecksum != GetMapShroudChecksum()) {
 		gPlayerCheatReportFlags[gSideId] |= CHEATREPORTFLAGS_SHROUDOFF;
 	}
-	s4 x;
-	for (s4 y = 0; y < gGameMap.height; y++) {
+#endif
+	us4 x;
+	for (us4 y = 0; y < gGameMap.height; y++) {
 		for (x = 0; x < gGameMap.width; x++) {
 			gGameMap.map[x + gCellRows[y]].shroudIndex = 0;
 		}
 	}
+#if DUNE_PATCH > 102
 	gLastMapShroudChecksum = GetMapShroudChecksum();
+#endif
 }
 
 // 0x0044C4F0
@@ -4374,6 +4452,7 @@ void ClearScreen(void)
 	}
 }
 
+#if DUNE_PATCH > 102
 // 0x0044C5E0
 void DrawDrawOfferStatus(TImage *image)
 {
@@ -4388,6 +4467,7 @@ void DrawDrawOfferStatus(TImage *image)
 			gColourTable[GetColourID("White")]->colour, kFontNativeColorFromRGB);
 	}
 }
+#endif
 
 // 0x00516290
 u4 gDirectPlayEnumCount = 0;
@@ -4506,8 +4586,10 @@ s2 gColorBlack16 = 0;
 // 0x005174FC
 RGBQUAD gTooltipColor = {0};
 
+#if DUNE_PATCH > 102
 // 0x00517500
 u1 gPlayerCheatReportFlags[kMaxSides] = {0};
+#endif
 
 // 0x00517508
 TDisplayTooltipData gTooltipData = {0};

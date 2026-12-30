@@ -1,5 +1,5 @@
 #define PSX 1
-#define D2K 1
+#define DUNE_PATCH 106
 #define LAYOUT_CHECK(name, condition)
 #define NDEBUG 1
 #define __declspec(x)

@@ -94,7 +94,11 @@ class VQAClass
 		int Play_VQA(int last_frame_to_play);
 		void Close_And_Free_VQA(void);
 		void Reset_VQA(void);
+#if DUNE_PATCH <= 103
+		BOOL Set_Draw_Buffer(void * buffer, int buffer_width, int buffer_height, int x_offset, int y_offset);
+#else
 		bool Set_Draw_Buffer(void * buffer, int buffer_width, int buffer_height, int x_offset, int y_offset);
+#endif
 		long Cache_VQA(unsigned long bytes_to_cache);
 
 		int Get_Desired_Color_Mode(void);

@@ -1185,7 +1185,13 @@ LAYOUT_CHECK(CUICommandLayoutCheck, sizeof(TUICommand) == 0xBC && offsetof(TUICo
 
 #define kUINetStringBytes 200
 #define kUINetControlPacketType 1000
+#if DUNE_PATCH <= 102
+#define kUINetControlVersion 1
+#elif DUNE_PATCH == 103
+#define kUINetControlVersion 2
+#else
 #define kUINetControlVersion 3
+#endif
 
 enum eUINetControlCommand {
 	eUINetControlSearching = 0,

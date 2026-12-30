@@ -1,0 +1,57 @@
+schema = 1
+id = "dune2000-103"
+name = "Dune 2000 1.03 US"
+project = "project"
+source = "../.."
+image = "DUNE2000_103.DAT"
+
+[[binaries]]
+name = "DUNE2000_103.DAT"
+version = "1.03 US"
+size = 989184
+sha256 = "2b7d5564cbe91716b2ee8db38471b4aeafc047667588bdbd14bac51177234bd0"
+
+[variant]
+base = "dune2000"
+define = "DUNE_PATCH=103"
+vqa_compiler = "cl"
+vqa_assembler = "tasm"
+single_pass = ["asm/moviecode/soscodec.asm"]
+
+[variant.link]
+vqm = ["asm/moviecode/soscodec.asm", "vqlcwunc.asm", "vqaudunz.asm"]
+archive_sources = { "asm/moviecode/soscodec.asm" = "vqm" }
+
+[toolchain]
+# Environment module that builds PATH/INCLUDE/LIB and runs the preflight (toolkit/ws_toolchain.py).
+environment = "vc5"
+psx_probe = "psx-probe"  # Optional standalone component, excluded from desktop setup.
+library_dirs = ["vc5/DXSDK52/Lib"]  # The DirectX 5.2 import libraries, searched before the ones of VC5.
+comparison_library_dir = "vc5/DEVSTUDIO/VC/LIB"
+# Components (toolkit/toolchains/<id>.toml), installed under local/toolchains/ by `ws toolchain install dune2000`.
+# VQA uses VC5 and TASM in this version.
+components = ["vc5-rtm-compiler", "vc5-headers", "vc5-crt", "directx52-sdk", "tasm-4.0", "vc6-compiler", "vc6-headers", "vc6-build-tools", "vc5-sp3-linker",
+              "vc5-period-qsort"]
+optional_tools = ["link5sp3", "tasm", "ml"]
+
+[config]
+# Game configuration read by the Dune tools.
+module_layout = "config/dune-module-layout.json"
+reference_selector = "config/reference.json"
+
+[adapters]
+# `ws <command> dune2000-103 ...` runs these with the workspace Python; extra arguments are passed through.
+build = ["toolkit/dune_build.py", "build", "--target", "dune2000-103"]
+unit = ["toolkit/dune_build.py", "unit", "--target", "dune2000-103"]
+reference = ["toolkit/refresh-reference.py", "dune2000-103"]
+
+[adapters.audit]
+build = "toolkit/audit-dune-build.py"   # a full build with the receipts source-order reads
+data-regions = "toolkit/audit-dune-data-regions.py"
+source-order = "toolkit/audit-dune-source-order.py"
+link-inputs = "toolkit/check-dune-link-inputs.py"
+
+[instructions]
+# Game profile (at most 8 KB), relative to this file.
+profile = "../../AGENTS.md"
+rules = ["compilers/vc5"]   # compiler packs in the rules tree that apply to this game

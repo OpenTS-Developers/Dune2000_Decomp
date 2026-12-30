@@ -102,8 +102,12 @@ enum eMainGameEndState {
 	eMainGameEndConnectionLost = 4,
 	eMainGameEndOnlineServerDisconnected = 5,
 	eMainGameEndWash = 6,
+#if DUNE_PATCH > 102
 	eMainGameEndDraw = 7,
 	eMainGameEndUnset = 8
+#else
+	eMainGameEndUnset = 7
+#endif
 };
 
 struct TDisplayTacticalData {
@@ -199,8 +203,13 @@ enum eSidebarButtonState {
 
 struct TDisplaySidebarButton {
 	TImage *images[3];
+#if DUNE_PATCH <= 102
+	u4 x;
+	u4 y;
+#else
 	s4 x;
 	s4 y;
+#endif
 	u1 state;
 	u1 drawnState;
 };

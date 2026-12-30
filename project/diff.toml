@@ -82,8 +82,11 @@ object_path = "code/networkcode/field.obj"
 [units."0e7451e3-7293-b0c0-b836-cb5bf9d623d0"]
 object_path = "code/networkcode/packet.obj"
 
+[units."323c9b32-c348-5d19-bf60-0777ed23a7ed"]
+object_path = "code/networkcode/patch.obj"
+
 [units."c4304450-4af6-50e4-884e-d357daf4a2fb"]
-object_path = "code/networkcode/wonline.obj"
+object_path = "code/networkcode/wchat.obj"
 
 [units."b5e0dafa-d036-e82f-3ec4-4bfc2ef5e2b9"]
 object_path = "code/vqalib/audio.obj"

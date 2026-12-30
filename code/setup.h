@@ -204,14 +204,25 @@ extern ch gHarkonnenRadarImageName[kResourceNameBytes];
 extern ch gOrdosRadarImageName[kResourceNameBytes];
 extern s4 gSidebarWidth;
 extern ch gSidebarImageNames[15][kResourceNameBytes];
+#if DUNE_PATCH <= 102
+extern u4 gSidebarIconCount;
+#else
 extern s4 gSidebarIconCount;
+#endif
 extern s4 gSidebarIconWidth;
 extern s4 gSidebarIconImageHeight;
 extern s4 gSidebarIconRowSpacing;
+#if DUNE_PATCH <= 102
+extern u4 gSidebarStrip1X;
+extern u4 gSidebarStrip1Y;
+extern u4 gSidebarStrip2X;
+extern u4 gSidebarStrip2Y;
+#else
 extern s4 gSidebarStrip1X;
 extern s4 gSidebarStrip1Y;
 extern s4 gSidebarStrip2X;
 extern s4 gSidebarStrip2Y;
+#endif
 extern TemplateTypeCount gSpawnLocationCount;
 extern TemplateTypeCount gWarheadCount;
 extern ch gWarheadNames[][kTemplateNameBytes];
@@ -248,11 +259,19 @@ extern ch gBulletTemplateNames[][kTemplateNameBytes];
 extern s4 gExplosionArtFlags[];
 extern u1 gFadeAddTable[][32];
 extern u1 gFadeSubtractTable[][32];
+#if DUNE_PATCH <= 102
+extern u4 gTabHeight;
+extern u4 gRadarLocationX;
+extern u4 gRadarLocationY;
+extern u4 gPowerBarX;
+extern u4 gPowerBarY;
+#else
 extern s4 gTabHeight;
 extern s4 gRadarLocationX;
 extern s4 gRadarLocationY;
 extern s4 gPowerBarX;
 extern s4 gPowerBarY;
+#endif
 extern s4 gCreditsTextXPos;
 extern TImage *gPowerBarImages[4];
 extern TImage *gCraterImages[kCraterImagePairs * 2];

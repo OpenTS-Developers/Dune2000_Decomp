@@ -71,6 +71,9 @@ bool WinsockInterfaceClass::Start_Listening (void)
 		}
 //		WWDebugString ( "TS: Async select failed.\n" );
 //		assert (false);
+#if DUNE_PATCH == 103
+		OutputDebugString ("Async select failed.\n");
+#endif
 		WSACancelAsyncRequest(ASync);
 		ASync = INVALID_HANDLE_VALUE;
 		Sleep (350);
@@ -117,22 +120,40 @@ bool WinsockInterfaceClass::Init(void)
 	Discard_Out_Buffers();
 
 	version = (WINSOCK_MINOR_VER << 8) | WINSOCK_MAJOR_VER;
+#if DUNE_PATCH == 103
+	char out[200];
+	OutputDebugString ("About to call WSAStartup\n");
+#endif
 	rc = WSAStartup(version, winsock_info);
 	if (rc != 0) {
 		//char out[128];
 		//sprintf (out, "TS: Winsock failed to initialise - error code %d.\n", GetLastError() );
 		//OutputDebugString (out);
+#if DUNE_PATCH == 103
+		sprintf (out, "Winsock failed to initialise - error code %d.\n", WSAGetLastError());
+		OutputDebugString (out);
+#endif
 		delete [] buffer;
 		return (false);
 	}
 
+#if DUNE_PATCH == 103
+	OutputDebugString ("Winsock initialised OK\n");
+#endif
 	if ((winsock_info->wVersion & 0x00ff) != (version & 0x00ff) ||
 		(winsock_info->wVersion >> 8) != (version >> 8)) {
 		//OutputDebugString ("TS: Winsock version is less than 1.1\n" );
+#if DUNE_PATCH == 103
+		OutputDebugString ("Winsock version is less than 1.1\n");
+#endif
 		delete [] buffer;
 		return (false);
 	}
 
+#if DUNE_PATCH == 103
+	sprintf (out, "Winsock version is %d.%d\n", winsock_info->wVersion & 0x00ff, winsock_info->wVersion >> 8);
+	OutputDebugString (out);
+#endif
 	WinsockInitialised = true;
 
 	delete [] buffer;
@@ -169,6 +190,12 @@ int WinsockInterfaceClass::Read(void *buffer, int &buffer_len, void *address, in
 void WinsockInterfaceClass::WriteTo(void *buffer, int buffer_len, void *address)
 {
 	WinsockBufferType packet;
+#if DUNE_PATCH == 103
+	char out[200];
+	sprintf (out, "WriteTo: B: %x BL: %d\n", buffer, buffer_len);
+	OutputDebugString (out);
+	if (buffer_len > 200) OutputDebugString ("FAILED!!!\n");
+#endif
 
 	memcpy ( packet.Buffer, buffer, buffer_len );
 	packet.BufferLen = buffer_len;
@@ -220,6 +247,15 @@ bool WinsockInterfaceClass::Set_Socket_Options ( void )
 	static int		socket_receive_buffer_size = SOCKET_BUFFER_SIZE;
 
 	int err = setsockopt ( Socket, SOL_SOCKET, SO_RCVBUF, (char*)&socket_receive_buffer_size, 4);
+#if DUNE_PATCH == 103
+	if (err == SOCKET_ERROR) {
+		char out[200];
+		sprintf (out, "Failed to set socket option SO_RCVBUF - error code %d.\n", WSAGetLastError());
+		OutputDebugString (out);
+	} else {
+		OutputDebugString ("Socket option SO_RCVBUF set OK\n");
+	}
+#endif
 	#if 0
 	if ( err == INVALID_SOCKET ) {
 		char out[128];
@@ -230,6 +266,15 @@ bool WinsockInterfaceClass::Set_Socket_Options ( void )
 	#endif
 
 	err = setsockopt ( Socket, SOL_SOCKET, SO_SNDBUF, (char*)&socket_transmit_buffer_size, 4);
+#if DUNE_PATCH == 103
+	if (err == SOCKET_ERROR) {
+		char out[200];
+		sprintf (out, "Failed to set socket option SO_SNDBUF - error code %d.\n", WSAGetLastError());
+		OutputDebugString (out);
+	} else {
+		OutputDebugString ("Socket option SO_SNDBUF set OK\n");
+	}
+#endif
 	#if 0
 	if ( err == INVALID_SOCKET ) {
 		char out[128];
@@ -245,10 +290,21 @@ bool WinsockInterfaceClass::Set_Socket_Options ( void )
 // 0x00407D70
 bool WinsockInterfaceClass::Get_Host_Name(char *name, int len)
 {
+#if DUNE_PATCH == 103
+	char out[200];
+#endif
 	int rc = gethostname(name, len);
 	if (rc == SOCKET_ERROR) {
+#if DUNE_PATCH == 103
+		sprintf (out, "Error - WinsockInterface Unable to get host name. Error code %d\n", WSAGetLastError());
+		OutputDebugString (out);
+#endif
 		return (false);
 	}
+#if DUNE_PATCH == 103
+	sprintf (out, "WinsockInterface Host name is %s\n", name);
+	OutputDebugString (out);
+#endif
 	return (true);
 }
 
@@ -267,9 +323,17 @@ UDPInterfaceClass::~UDPInterfaceClass (void)
 // 0x00407EC0
 bool UDPInterfaceClass::Add_Broadcast_Address (void *address)
 {
+#if DUNE_PATCH == 103
+	char out[200];
+	sprintf (out, "Adding Address : %s\n", address);
+	OutputDebugString (out);
+#endif
 	bool res = false;
 	if (LocalAddresses.Exists((const char *)address)) {
 		res = true;
+#if DUNE_PATCH == 103
+		OutputDebugString ("Ignoring:  LOCAL\n");
+#endif
 	} else {
 		BroadcastAddresses.Add ((const char *)address);
 	}
@@ -292,6 +356,9 @@ bool UDPInterfaceClass::Open_Socket ( SOCKET )
 		if ( !Init()) return ( false );;
 	}
 
+#if DUNE_PATCH == 103
+	OutputDebugString ("About to open a UDP socket\n");
+#endif
 	Socket = socket(AF_INET, SOCK_DGRAM, 0);
 	if (Socket == INVALID_SOCKET) {
 		return (false);
@@ -301,16 +368,35 @@ bool UDPInterfaceClass::Open_Socket ( SOCKET )
 	addr.sin_port = (unsigned short) htons ( (unsigned short) 1234);
 	addr.sin_addr.s_addr = htonl (INADDR_ANY);
 
+#if DUNE_PATCH == 103
+	OutputDebugString ("About to bind the UDP socket\n");
+#endif
 	if ( bind (Socket, (LPSOCKADDR)&addr, sizeof(addr) ) == SOCKET_ERROR) {
 		Close_Socket ();
 		return (false);
 	}
 
 	char hostname[128];
+#if DUNE_PATCH == 103
+	char out[200];
+	OutputDebugString ("About to query the host name\n");
+	if (gethostname(hostname, 128)) {
+		sprintf (out, "Host Name is %s\n", hostname);
+		OutputDebugString (out);
+	}
+	OutputDebugString ("About to call gethostbyname\n");
+#else
 	gethostname(hostname, 128);
+#endif
 //	WWDebugString (hostname);
 	struct hostent *host_info = gethostbyname ( hostname );
 
+#if DUNE_PATCH == 103
+	if (host_info == NULL) {
+		sprintf (out, "gethostbyname failed! Error code %d\n", WSAGetLastError());
+		OutputDebugString (out);
+	}
+#endif
 	LocalAddresses.Clear();
 
 	unsigned long **addresses = (unsigned long**) (host_info->h_addr_list);
@@ -321,6 +407,10 @@ bool UDPInterfaceClass::Open_Socket ( SOCKET )
 		unsigned long address = **addresses++;
 		//address = ntohl (address);
 
+#if DUNE_PATCH == 103
+		sprintf (out, "Found local address: %d.%d.%d.%d\n", address & 0xff, (address & 0xff00) >> 8, (address & 0xff0000) >> 16, (address & 0xff000000) >> 24);
+		OutputDebugString (out);
+#endif
 		//char temp[128];
 		//sprintf (temp, "RA95: Found local address: %d.%d.%d.%d\n", address & 0xff, (address & 0xff00) >> 8, (address & 0xff0000) >> 16, (address & 0xff000000) >> 24);
 		//OutputDebugString (temp);
@@ -335,6 +425,9 @@ bool UDPInterfaceClass::Open_Socket ( SOCKET )
 	setsockopt (Socket, SOL_SOCKET, SO_LINGER, (LPSTR)&ling, sizeof(ling));
 
 	WinsockInterfaceClass::Set_Socket_Options();
+#if DUNE_PATCH == 103
+	OutputDebugString ("UDP Socket init complete\n");
+#endif
 
 	return (true);
 }
@@ -408,6 +501,9 @@ long UDPInterfaceClass::Message_Handler(HWND, UINT message, UINT, LONG lParam)
 
 			rc = WSAGETSELECTERROR(lParam);
 			if (rc != 0) {
+#if DUNE_PATCH == 103
+				OutputDebugString ("Message Handler: WRITE ERROR\n");
+#endif
 				Clear_Socket_Error (Socket);
 				return (0);;
 			}
@@ -425,6 +521,9 @@ long UDPInterfaceClass::Message_Handler(HWND, UINT message, UINT, LONG lParam)
 			rc = sendto ( Socket, (const char*) packet.Buffer, packet.BufferLen, 0, (LPSOCKADDR)&addr, sizeof (addr) );
 
 			if (rc == SOCKET_ERROR){
+#if DUNE_PATCH == 103
+				OutputDebugString ("Message Handler: WRITE sendto ERROR\n");
+#endif
 				//if (WSAGetLastError() != WSAEWOULDBLOCK) {
 				//	Clear_Socket_Error (Socket);
 					OutBuffers.Prepend(&packet);

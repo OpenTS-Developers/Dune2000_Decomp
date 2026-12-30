@@ -238,7 +238,7 @@ bf GL_ReadFont(const ch *name, u1 fontIndex, ch letterSpacing,
 			occupied = false;
 			while (!occupied) {
 				for (s4 row = 0; row < sheetHeight; row++) {
-					if ((s4)right < sheet->width) {
+					if ((us4)right < sheet->width) {
 						if (pixels[row * sheet->width + right] != 0) {
 							occupied = true;
 						}

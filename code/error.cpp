@@ -10,7 +10,7 @@
 #include "error.h"
 #include "memory.h"
 #include "mission.h"
-#include "order.h"
+#include "network.h"
 #include "sound.h"
 #include "winmain.h"
 #include "main.h"
@@ -86,4 +86,24 @@ void DebugWarning(const ch *title, const ch *format, ...)
 		wsprintf(gWarningMessageBuffer, "%s", message);
 		gDebugWarningVisible = true;
 	}
+}
+
+// 0x0042B730
+void FileFatal(const ch *filename, bf omitFailurePrefix)
+{
+	if ((gDirectDrawFlags & PRIMARYSURFACEFLAGS_INITIALIZED) != 0)
+		PrimarySurfaceDeinit();
+	if (gSoundOn)
+		SoundDeinit();
+	MemoryDeinit();
+
+	if (omitFailurePrefix)
+		sprintf(gFileErrorBuffer, "%s", filename);
+	else
+		sprintf(gFileErrorBuffer, "%s%s", GetFailureMessage(eFailureMessageFilePrefix), filename);
+	MessageBox(NULL, gFileErrorBuffer, GetFailureMessage(eFailureMessageFileTitle), MB_OK);
+	if (gFullscreen)
+		exit(EXIT_FAILURE);
+	else
+		abort();
 }

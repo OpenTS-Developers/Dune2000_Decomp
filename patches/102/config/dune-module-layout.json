@@ -1,0 +1,754 @@
+{
+  "version": 1,
+  "enabled": true,
+  "policy": "Display only. Native IDs/ownership, exports and physical-identity progress remain authoritative; inferred names retain evidence. Runtime rows are hidden only after game EH artifacts have been restored.",
+  "hidden_support_module_ids": [
+    "54bbb532-70de-35bc-c7dc-5be340556bb2",
+    "fa3f0904-cd12-f85a-b563-b92e2a014440",
+    "b4afa7fc-78f8-bca0-c107-ff86f0cd3eb6",
+    "30e83fbc-d140-b059-a05c-1ac747f97b92",
+    "cac50847-68ff-acc3-a5a5-7e457cf8d7e6",
+    "b042363b-ccac-7711-603c-841b364294cb"
+  ],
+  "modules": {
+    "45156db1-9915-ca8f-0617-bf087381026d": {
+      "historical_names": [
+        "moviecode/ahandle"
+      ],
+      "providers": [
+        "code/moviecode/ahandle.cpp"
+      ],
+      "primary_provider": "code/moviecode/ahandle.cpp"
+    },
+    "3d3ddf77-dffd-8361-fa78-265b5562f240": {
+      "historical_names": [
+        "moviecode/assert"
+      ],
+      "providers": [
+        "code/moviecode/assert.cpp"
+      ],
+      "primary_provider": "code/moviecode/assert.cpp"
+    },
+    "eeaa4788-7173-3556-0ea4-c94979906fed": {
+      "historical_names": [
+        "moviecode/audio"
+      ],
+      "providers": [
+        "code/moviecode/audio.cpp"
+      ],
+      "primary_provider": "code/moviecode/audio.cpp"
+    },
+    "4e8ed71c-e446-db60-0a50-984d1b57b935": {
+      "historical_names": [
+        "moviecode/bitblit"
+      ],
+      "providers": [
+        "asm/moviecode/bitblit.asm"
+      ],
+      "primary_provider": "asm/moviecode/bitblit.asm",
+      "provider_aliases": {
+        "code/moviecode/bitblit.cpp": "asm/moviecode/bitblit.asm"
+      }
+    },
+    "4f4ffefe-3cd4-67b9-b548-1f3b7c43a0c5": {
+      "historical_names": [
+        "moviecode/buffer"
+      ],
+      "providers": [
+        "code/moviecode/buffer.cpp"
+      ],
+      "primary_provider": "code/moviecode/buffer.cpp"
+    },
+    "ec796107-c086-569c-de08-0a9d2effa3d9": {
+      "historical_names": [
+        "moviecode/clear"
+      ],
+      "providers": [
+        "asm/moviecode/clear.asm"
+      ],
+      "primary_provider": "asm/moviecode/clear.asm",
+      "provider_aliases": {
+        "code/moviecode/clear.cpp": "asm/moviecode/clear.asm"
+      }
+    },
+    "e6c79859-a04a-dfc0-210c-6220a327c067": {
+      "historical_names": [
+        "moviecode/ddstuff"
+      ],
+      "providers": [
+        "code/moviecode/ddstuff.cpp"
+      ],
+      "primary_provider": "code/moviecode/ddstuff.cpp"
+    },
+    "72130920-cf65-0cf7-c88f-75c21dab2d0b": {
+      "historical_names": [
+        "moviecode/gametime"
+      ],
+      "providers": [
+        "code/moviecode/gametime.cpp"
+      ],
+      "primary_provider": "code/moviecode/gametime.cpp"
+    },
+    "79291a42-5913-2891-62d2-d2262e367457": {
+      "historical_names": [
+        "moviecode/gbuffer"
+      ],
+      "providers": [
+        "code/moviecode/gbuffer.cpp"
+      ],
+      "primary_provider": "code/moviecode/gbuffer.cpp"
+    },
+    "eb21c2d0-e8de-aed0-f639-53b5fb08b79b": {
+      "historical_names": [
+        "moviecode/monochrm"
+      ],
+      "providers": [
+        "code/moviecode/monochrm.cpp"
+      ],
+      "primary_provider": "code/moviecode/monochrm.cpp"
+    },
+    "f0b34dab-8712-6e52-f1f1-0ab733fecf60": {
+      "historical_names": [
+        "moviecode/movie"
+      ],
+      "providers": [
+        "code/moviecode/movies.cpp"
+      ],
+      "primary_provider": "code/moviecode/movies.cpp",
+      "provider_aliases": {
+        "code/moviecode/movie.cpp": "code/moviecode/movies.cpp"
+      }
+    },
+    "86e67447-1ec4-0415-2975-c021c2bfb19f": {
+      "historical_names": [
+        "moviecode/option"
+      ],
+      "providers": [
+        "code/moviecode/option.cpp"
+      ],
+      "primary_provider": "code/moviecode/option.cpp"
+    },
+    "9c6d4d89-3dd5-661b-e54e-f6c21654ba8d": {
+      "historical_names": [
+        "moviecode/unvqtblc"
+      ],
+      "providers": [
+        "code/moviecode/unvqtblc.cpp"
+      ],
+      "primary_provider": "code/moviecode/unvqtblc.cpp"
+    },
+    "25bf7faf-7616-4d43-ff77-81b172f7362a": {
+      "historical_names": [
+        "moviecode/vqa"
+      ],
+      "providers": [
+        "code/moviecode/vqa.cpp"
+      ],
+      "primary_provider": "code/moviecode/vqa.cpp"
+    },
+    "56c3cb33-a5fc-01f9-5067-a01b58c35e6d": {
+      "historical_names": [
+        "moviecode/wnd_file"
+      ],
+      "providers": [
+        "code/moviecode/wnd_file.cpp"
+      ],
+      "primary_provider": "code/moviecode/wnd_file.cpp"
+    },
+    "69133775-5a23-d9d7-074c-c4531960f71b": {
+      "historical_names": [
+        "networkcode/field"
+      ],
+      "providers": [
+        "code/networkcode/field.cpp"
+      ],
+      "primary_provider": "code/networkcode/field.cpp"
+    },
+    "0e7451e3-7293-b0c0-b836-cb5bf9d623d0": {
+      "historical_names": [
+        "networkcode/packet"
+      ],
+      "providers": [
+        "code/networkcode/packet.cpp"
+      ],
+      "primary_provider": "code/networkcode/packet.cpp"
+    },
+    "64107bc3-de1d-5a59-8816-334e9d38d67e": {
+      "historical_names": [
+        "networkcode/patch"
+      ],
+      "providers": [
+        "code/networkcode/patch.cpp"
+      ],
+      "primary_provider": "code/networkcode/patch.cpp"
+    },
+    "732e2fab-bb6d-e4d4-2adc-d1722b1c5cef": {
+      "historical_names": [
+        "networkcode/wchat"
+      ],
+      "providers": [
+        "code/networkcode/wchat.cpp"
+      ],
+      "primary_provider": "code/networkcode/wchat.cpp"
+    },
+    "2ee67536-ffac-2f11-020c-8eb84699d90d": {
+      "historical_names": [
+        "code/ai"
+      ],
+      "providers": [
+        "code/ai.cpp"
+      ],
+      "primary_provider": "code/ai.cpp"
+    },
+    "1161a1aa-559b-7a22-c8d8-14ab6dde5905": {
+      "historical_names": [
+        "code/display"
+      ],
+      "providers": [
+        "code/display.cpp"
+      ],
+      "primary_provider": "code/display.cpp"
+    },
+    "c1e2816f-9d9f-866d-b48f-4761e51847ac": {
+      "historical_names": [
+        "code/debug"
+      ],
+      "providers": [
+        "code/error.cpp"
+      ],
+      "primary_provider": "code/error.cpp",
+      "provider_aliases": {
+        "code/debug.cpp": "code/error.cpp"
+      },
+      "canonical_name": "code/error"
+    },
+    "9cf3c4cd-5c7f-1cb7-7e52-49389597ab81": {
+      "historical_names": [
+        "code/file"
+      ],
+      "providers": [
+        "code/file.cpp"
+      ],
+      "primary_provider": "code/file.cpp"
+    },
+    "8196b448-8f53-a0c1-9134-a6ba801a9089": {
+      "historical_names": [
+        "code/globe"
+      ],
+      "providers": [
+        "code/globe.cpp"
+      ],
+      "primary_provider": "code/globe.cpp"
+    },
+    "8181697d-4b1b-dc01-29cd-28ea1d1d8d20": {
+      "historical_names": [
+        "code/graphlib"
+      ],
+      "providers": [
+        "code/graphlib.cpp"
+      ],
+      "primary_provider": "code/graphlib.cpp"
+    },
+    "107706b3-96db-8394-3d33-b0a0712c5c15": {
+      "historical_names": [
+        "code/image"
+      ],
+      "providers": [
+        "code/image.cpp"
+      ],
+      "primary_provider": "code/image.cpp"
+    },
+    "03611fe1-3bd3-ac7d-0b29-bd2439938bf8": {
+      "historical_names": [
+        "code/interface",
+        "code/highscore"
+      ],
+      "providers": [
+        "code/interface.cpp"
+      ],
+      "primary_provider": "code/interface.cpp",
+      "provider_aliases": {
+        "code/highscore.cpp": "code/interface.cpp"
+      },
+      "folded_module_ids": {
+        "7034e1a5-7543-1634-9761-04dfc55b4485": "code/highscore"
+      }
+    },
+    "240de31a-d73a-c810-54d5-66fa0ab4a94b": {
+      "historical_names": [
+        "code/loadsave"
+      ],
+      "providers": [
+        "code/loadsave.cpp"
+      ],
+      "primary_provider": "code/loadsave.cpp"
+    },
+    "dc31443d-7c57-e392-b995-051d61aded7b": {
+      "historical_names": [
+        "code/main"
+      ],
+      "providers": [
+        "code/main.cpp"
+      ],
+      "primary_provider": "code/main.cpp"
+    },
+    "e7de1e9d-1146-f946-a6f3-7843cd720a3c": {
+      "historical_names": [
+        "code/map"
+      ],
+      "providers": [
+        "code/map.cpp"
+      ],
+      "primary_provider": "code/map.cpp"
+    },
+    "05ff9a1a-8b79-c57f-3bbc-34c0f14f81ea": {
+      "historical_names": [
+        "code/memory"
+      ],
+      "providers": [
+        "code/memory.cpp"
+      ],
+      "primary_provider": "code/memory.cpp"
+    },
+    "003cc59e-a261-9fce-308d-a4c409641d62": {
+      "historical_names": [
+        "code/mission"
+      ],
+      "providers": [
+        "code/mission.cpp"
+      ],
+      "primary_provider": "code/mission.cpp"
+    },
+    "1661956a-bd03-32b1-6612-91ec015e21d8": {
+      "historical_names": [
+        "code/model"
+      ],
+      "providers": [
+        "code/model.cpp"
+      ],
+      "primary_provider": "code/model.cpp"
+    },
+    "6193ad9d-39c2-8bd3-98df-95816f929127": {
+      "historical_names": [
+        "code/particle"
+      ],
+      "providers": [
+        "code/particle.cpp"
+      ],
+      "primary_provider": "code/particle.cpp"
+    },
+    "6a9668de-a182-9ea5-ed1c-22cad7cceee1": {
+      "historical_names": [
+        "code/pathfind"
+      ],
+      "providers": [
+        "code/pathfind.cpp"
+      ],
+      "primary_provider": "code/pathfind.cpp"
+    },
+    "f8d4a807-073b-0095-8f6e-2fc5d41bda29": {
+      "historical_names": [
+        "code/setup"
+      ],
+      "providers": [
+        "code/setup.cpp"
+      ],
+      "primary_provider": "code/setup.cpp"
+    },
+    "ab042f41-1ee9-ab2d-a00a-f32ed85f3eb9": {
+      "historical_names": [
+        "code/side"
+      ],
+      "providers": [
+        "code/side.cpp"
+      ],
+      "primary_provider": "code/side.cpp"
+    },
+    "6bb2e0a5-8f75-de67-46e1-6b9ca713ef05": {
+      "historical_names": [
+        "code/sound"
+      ],
+      "providers": [
+        "code/sound.cpp"
+      ],
+      "primary_provider": "code/sound.cpp"
+    },
+    "948000b2-1b97-4791-1e30-a1ec7ca521f9": {
+      "historical_names": [
+        "code/uimanager",
+        "code/mousestate",
+        "code/mouse_state",
+        "code/unidentified"
+      ],
+      "providers": [
+        "code/uimanager.cpp"
+      ],
+      "primary_provider": "code/uimanager.cpp",
+      "provider_aliases": {
+        "code/mousestate.cpp": "code/uimanager.cpp",
+        "code/mouse_state.cpp": "code/uimanager.cpp",
+        "code/unidentified.cpp": "code/uimanager.cpp"
+      },
+      "folded_module_ids": {
+        "82b94f70-3a14-12c3-0a34-fc78f88dc2aa": "code/mousestate"
+      },
+      "historical_merged_modules": [
+        {
+          "id": "e0f7b393-51ba-6897-83a0-6ebb6b570f52",
+          "historical_names": [
+            "code/surferror",
+            "code/dd_error"
+          ],
+          "provider_aliases": {
+            "code/surferror.cpp": "code/uimanager.cpp",
+            "code/dd_error.cpp": "code/uimanager.cpp"
+          }
+        }
+      ]
+    },
+    "b25754bf-a5ff-5000-23cb-ac0a62e7865f": {
+      "historical_names": [
+        "code/unit"
+      ],
+      "providers": [
+        "code/unit.cpp"
+      ],
+      "primary_provider": "code/unit.cpp"
+    },
+    "338e20da-1202-4cde-4f37-da713994f7d3": {
+      "historical_names": [
+        "code/wignet"
+      ],
+      "providers": [
+        "code/wignet.cpp"
+      ],
+      "primary_provider": "code/wignet.cpp"
+    },
+    "03dc35d1-1788-d43c-3219-f07d20676f92": {
+      "historical_names": [
+        "code/winmain"
+      ],
+      "providers": [
+        "code/winmain.cpp"
+      ],
+      "primary_provider": "code/winmain.cpp"
+    },
+    "c2ee2777-6820-117a-41ec-1f2af5bf7c60": {
+      "historical_names": [
+        "code/xstuff"
+      ],
+      "providers": [
+        "code/world.cpp"
+      ],
+      "primary_provider": "code/world.cpp",
+      "provider_aliases": {
+        "code/xstuff.cpp": "code/world.cpp"
+      },
+      "canonical_name": "code/world"
+    },
+    "e56242b0-ef13-1ee0-b59b-4df69f9b3ae7": {
+      "historical_names": [
+        "code/volcheck"
+      ],
+      "providers": [
+        "code/volcheck.cpp"
+      ],
+      "primary_provider": "code/volcheck.cpp"
+    },
+    "54bbb532-70de-35bc-c7dc-5be340556bb2": {
+      "historical_names": [
+        "imports"
+      ]
+    },
+    "115ea7aa-5efb-9193-00c7-7b2a20fca130": {
+      "historical_names": [
+        "unvq.asm",
+        "vqalib/unvq_asm"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/unvqbuff.asm"
+      ],
+      "primary_provider": "../../libs/vqalib/code/unvqbuff.asm",
+      "provider_aliases": {
+        "code/vqalib/unvq_asm.cpp": "../../libs/vqalib/code/unvqbuff.asm",
+        "code/vqalib/unvqasm.cpp": "../../libs/vqalib/code/unvqbuff.asm"
+      },
+      "canonical_name": "vqalib/unvqbuff"
+    },
+    "1c09496a-b0af-8a2d-2dbc-c89c72ab3d82": {
+      "historical_names": [
+        "vqalib/config"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/config.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/config.cpp"
+    },
+    "2f0ca91d-bca5-395d-416f-1f49b5f0c515": {
+      "historical_names": [
+        "vqalib/task"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/task.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/task.cpp"
+    },
+    "3529b40b-e639-a7c9-ba80-6ff69b88dcd7": {
+      "historical_names": [
+        "vqalib/loader"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/loader.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/loader.cpp"
+    },
+    "ba93410a-331c-96c7-30d8-afe6bed052cb": {
+      "historical_names": [
+        "vqalib/drawer"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/drawer.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/drawer.cpp"
+    },
+    "b5e0dafa-d036-e82f-3ec4-4bfc2ef5e2b9": {
+      "historical_names": [
+        "vqalib/audio"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/audio.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/audio.cpp",
+      "provider_aliases": {
+        "code/vqalib/audio_.cpp": "../../libs/vqalib/code/audio.cpp"
+      }
+    },
+    "462a2474-57dc-ecf4-1c5e-8f6d39da4d34": {
+      "historical_names": [
+        "vqalib/buffer_"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/buffer_.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/buffer_.cpp"
+    },
+    "7b613353-c5b9-ce2b-3f93-2bae46ef7b40": {
+      "historical_names": [
+        "vqalib/dstream"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/dstream.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/dstream.cpp"
+    },
+    "e93b24e9-976a-8bd1-f367-1b34f0208852": {
+      "historical_names": [
+        "vqalib/timer"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/timer.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/timer.cpp"
+    },
+    "cb2148b6-14aa-a186-737a-63ddac3f89b8": {
+      "historical_names": [
+        "unvq2.asm"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/unvq.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/unvq.cpp"
+    },
+    "fa3f0904-cd12-f85a-b563-b92e2a014440": {
+      "historical_names": [
+        "crt_crap"
+      ],
+      "canonical_name": "runtime"
+    },
+    "b4afa7fc-78f8-bca0-c107-ff86f0cd3eb6": {
+      "historical_names": [
+        "image/data"
+      ]
+    },
+    "30e83fbc-d140-b059-a05c-1ac747f97b92": {
+      "historical_names": [
+        "image/import-descriptors"
+      ]
+    },
+    "cac50847-68ff-acc3-a5a5-7e457cf8d7e6": {
+      "historical_names": [
+        "image/rdata"
+      ]
+    },
+    "b042363b-ccac-7711-603c-841b364294cb": {
+      "historical_names": [
+        "image/resources"
+      ]
+    },
+    "b87863e5-a7ef-ad5a-26d0-6ff9a070a572": {
+      "historical_names": [
+        "moviecode/palette"
+      ],
+      "providers": [
+        "code/moviecode/palette.cpp"
+      ],
+      "primary_provider": "code/moviecode/palette.cpp"
+    },
+    "1b51d8e4-f83b-b3ec-4559-0fa042a1fb77": {
+      "historical_names": [
+        "moviecode/linear_scale",
+        "moviecode/linearscale"
+      ],
+      "providers": [
+        "asm/moviecode/scale.asm"
+      ],
+      "primary_provider": "asm/moviecode/scale.asm",
+      "provider_aliases": {
+        "code/moviecode/linear_scale.cpp": "asm/moviecode/scale.asm",
+        "code/moviecode/linearscale.cpp": "asm/moviecode/scale.asm",
+        "code/moviecode/scale.cpp": "asm/moviecode/scale.asm"
+      },
+      "canonical_name": "moviecode/scale"
+    },
+    "023f83fc-e44b-25e2-d7a8-26e106ac8d3c": {
+      "historical_names": [
+        "moviecode/sos_codec"
+      ],
+      "providers": [
+        "asm/moviecode/soscodec.asm"
+      ],
+      "primary_provider": "asm/moviecode/soscodec.asm",
+      "provider_aliases": {
+        "code/moviecode/sos_codec.cpp": "asm/moviecode/soscodec.asm",
+        "code/moviecode/soscodec.cpp": "asm/moviecode/soscodec.asm"
+      },
+      "canonical_name": "moviecode/soscodec"
+    },
+    "bf45a0cd-f496-5f4f-91bc-2ebc40e1a502": {
+      "historical_names": [
+        "code/network"
+      ],
+      "providers": [
+        "code/network.cpp",
+        "code/error.cpp"
+      ],
+      "primary_provider": "code/network.cpp"
+    },
+    "e9e00fed-db2e-579a-9280-59364dff4d34": {
+      "historical_names": [
+        "vqalib/vqa_uncomp"
+      ],
+      "providers": [
+        "../../libs/vqalib/vqm/vqlcwunc.asm"
+      ],
+      "primary_provider": "../../libs/vqalib/vqm/vqlcwunc.asm"
+    },
+    "7f15e558-c54d-5087-9bc0-35e99cad286e": {
+      "historical_names": [
+        "vqalib/audunzap"
+      ],
+      "providers": [
+        "../../libs/vqalib/vqm/vqaudunz.asm"
+      ],
+      "primary_provider": "../../libs/vqalib/vqm/vqaudunz.asm"
+    },
+    "e0f7b393-51ba-6897-83a0-6ebb6b570f52": {
+      "historical_names": [
+        "code/surferror",
+        "code/dd_error"
+      ],
+      "providers": [
+        "code/surferror.cpp"
+      ],
+      "primary_provider": "code/surferror.cpp"
+    },
+    "7692ca5d-b770-5907-bab8-0989d93291de": {
+      "historical_names": [
+        "code/uiobject"
+      ],
+      "providers": [
+        "code/uiobject.cpp"
+      ],
+      "primary_provider": "code/uiobject.cpp"
+    },
+    "d3df5a3d-34cf-59e1-83c5-ceecc94bc0b6": {
+      "historical_names": [
+        "moviecode/unvqtblasm",
+        "moviecode/unvqtbla"
+      ],
+      "providers": [
+        "asm/moviecode/unvqtbla.asm"
+      ],
+      "primary_provider": "asm/moviecode/unvqtbla.asm"
+    },
+    "8b64ec40-7dc3-46b5-9388-55e51e7d181c": {
+      "historical_names": [
+        "vqalib/unvqtran"
+      ],
+      "providers": [
+        "../../libs/vqalib/code/unvqtran.cpp"
+      ],
+      "primary_provider": "../../libs/vqalib/code/unvqtran.cpp"
+    }
+  },
+  "source_layout_checkpoint": {
+    "date": "2026-10-08",
+    "moves": {
+      "code/moviecode/movie.cpp": "code/moviecode/movies.cpp",
+      "code/moviecode/movie.h": "code/moviecode/movies.h",
+      "code/unidentified.cpp": "code/surferror.cpp",
+      "code/unidentified.h": "code/surferror.h",
+      "code/vqalib/temp.cpp": "code/vqalib/vqaasm.cpp",
+      "code/vqalib/audio_.cpp": "code/vqalib/audio.cpp"
+    },
+    "pending_translation_units": [
+      "code/moviecode/palette.cpp",
+      "code/moviecode/linearscale.cpp",
+      "code/moviecode/soscodec.cpp",
+      "code/mousestate.cpp",
+      "code/vqalib/unvqasm.cpp",
+      "code/moviecode/unvqtblc.cpp"
+    ],
+    "note": "Working reconstruction files; inferred paths do not authenticate original filenames or source language.",
+    "intermediate_moves": {
+      "code/dd_error.cpp": "code/surferror.cpp",
+      "code/dd_error.h": "code/surferror.h",
+      "code/mouse_state.cpp": "code/mousestate.cpp",
+      "code/moviecode/linear_scale.cpp": "code/moviecode/linearscale.cpp",
+      "code/moviecode/sos_codec.cpp": "code/moviecode/soscodec.cpp",
+      "code/vqalib/unvq_asm.cpp": "code/vqalib/unvqasm.cpp"
+    },
+    "native_module_names": [
+      {
+        "id": "e0f7b393-51ba-6897-83a0-6ebb6b570f52",
+        "old": "code/dd_error",
+        "name": "code/surferror"
+      },
+      {
+        "id": "82b94f70-3a14-12c3-0a34-fc78f88dc2aa",
+        "old": "code/mouse_state",
+        "name": "code/mousestate"
+      },
+      {
+        "id": "1b51d8e4-f83b-b3ec-4559-0fa042a1fb77",
+        "old": "moviecode/linear_scale",
+        "name": "moviecode/linearscale"
+      },
+      {
+        "id": "023f83fc-e44b-25e2-d7a8-26e106ac8d3c",
+        "old": "moviecode/sos_codec",
+        "name": "moviecode/soscodec"
+      },
+      {
+        "id": "115ea7aa-5efb-9193-00c7-7b2a20fca130",
+        "old": "vqalib/unvq_asm",
+        "name": "vqalib/unvqasm"
+      },
+      {
+        "id": "fa3f0904-cd12-f85a-b563-b92e2a014440",
+        "old": "crt_crap",
+        "name": "runtime"
+      }
+    ]
+  }
+}

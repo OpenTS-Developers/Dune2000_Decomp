@@ -46,6 +46,7 @@ The shared [source conventions (`rules/core/source-conventions.md`)](https://git
 - Do not wrap long statements: the line numbers recorded in `Random(__FILE__, __LINE__)` and `assert(x)` calls show the original's lines. `#line` names the
   original path once above the includes, gives the recorded number above a call and returns to the file's own number below it.
   `tools/check-lines.py --rewrite` corrects the own numbers after an edit.
+- [Older versions](docs/versions.md) share the source: guard only real differences.
 - Comments: no prose in source. Allowed are the address comment above a definition, never above a declaration (`// 0x004BE350`, `// 0x0041B250 / 0x0041B610`
   for folded bodies, `// ADDRESS_UNRESOLVED`, `// NO_OUT_OF_LINE_COUNTERPART`), the markers `/// #DECOMP <reason>`, `// FORCED: <natural form>`, `/// #BUG`,
   `/// #TODO` and `/// #INST` (only for a template instantiated on purpose), commented-out code, and the EA notice at the top of imported files. A global or
@@ -70,7 +71,7 @@ The shared [source conventions (`rules/core/source-conventions.md`)](https://git
   (`layoutcheck.h`), never a bare typedef: typedefs, `sizeof` and `offsetof` cost VC5 front-end IDs. An include-order or prototype move
   kept for a measured gain is marked `/// #DECOMP`; `volatile` is a marked last resort.
 - Data order is matched. `.bss` globals carry an explicit zero initializer (`= 0`, `= {0}`) and are declared in ascending original VA, so VC5 emits them in
-  declaration order instead of its name-hash order. The first variables of `setup.cpp` and `wonline.cpp` are the exception: they have no initializer, and
+  declaration order instead of its name-hash order. The first variables of `setup.cpp` and `wchat.cpp` are the exception: they have no initializer, and
   `bss_suffixes.toml` gives their names the original order ([notes](docs/matching.md)). A function the linker drops may stay in the PC build when the original keeps its constants
   (`GetMyBaseWaypoint`) or its declaration count (`BuildingUpdateIdleBarrel`, two-argument `CanUnitAttackBuilding`). Keep the other PSX-only bodies and
   declarations under `PSX`, marked with the PSX address: compiling them on PC costs exact matches in other units.

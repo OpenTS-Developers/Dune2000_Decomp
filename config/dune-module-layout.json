@@ -200,14 +200,23 @@
       ],
       "primary_provider": "code/networkcode/packet.cpp"
     },
-    "732e2fab-bb6d-e4d4-2adc-d1722b1c5cef": {
+    "64107bc3-de1d-5a59-8816-334e9d38d67e": {
       "historical_names": [
-        "networkcode/wonline"
+        "networkcode/patch"
       ],
       "providers": [
-        "code/networkcode/wonline.cpp"
+        "code/networkcode/patch.cpp"
       ],
-      "primary_provider": "code/networkcode/wonline.cpp"
+      "primary_provider": "code/networkcode/patch.cpp"
+    },
+    "732e2fab-bb6d-e4d4-2adc-d1722b1c5cef": {
+      "historical_names": [
+        "networkcode/wchat"
+      ],
+      "providers": [
+        "code/networkcode/wchat.cpp"
+      ],
+      "primary_provider": "code/networkcode/wchat.cpp"
     },
     "2ee67536-ffac-2f11-020c-8eb84699d90d": {
       "historical_names": [
@@ -414,11 +423,11 @@
         {
           "id": "e0f7b393-51ba-6897-83a0-6ebb6b570f52",
           "historical_names": [
-            "code/dderror",
+            "code/surferror",
             "code/dd_error"
           ],
           "provider_aliases": {
-            "code/dderror.cpp": "code/uimanager.cpp",
+            "code/surferror.cpp": "code/uimanager.cpp",
             "code/dd_error.cpp": "code/uimanager.cpp"
           }
         }
@@ -659,13 +668,13 @@
     },
     "bf45a0cd-f496-5f4f-91bc-2ebc40e1a502": {
       "historical_names": [
-        "code/order"
+        "code/network"
       ],
       "providers": [
-        "code/order.cpp",
+        "code/network.cpp",
         "code/error.cpp"
       ],
-      "primary_provider": "code/order.cpp"
+      "primary_provider": "code/network.cpp"
     },
     "e9e00fed-db2e-579a-9280-59364dff4d34": {
       "historical_names": [
@@ -687,13 +696,13 @@
     },
     "e0f7b393-51ba-6897-83a0-6ebb6b570f52": {
       "historical_names": [
-        "code/dderror",
+        "code/surferror",
         "code/dd_error"
       ],
       "providers": [
-        "code/dderror.cpp"
+        "code/surferror.cpp"
       ],
-      "primary_provider": "code/dderror.cpp"
+      "primary_provider": "code/surferror.cpp"
     },
     "7692ca5d-b770-5907-bab8-0989d93291de": {
       "historical_names": [
@@ -729,8 +738,8 @@
     "moves": {
       "code/moviecode/movie.cpp": "code/moviecode/movies.cpp",
       "code/moviecode/movie.h": "code/moviecode/movies.h",
-      "code/unidentified.cpp": "code/dderror.cpp",
-      "code/unidentified.h": "code/dderror.h",
+      "code/unidentified.cpp": "code/surferror.cpp",
+      "code/unidentified.h": "code/surferror.h",
       "code/vqalib/temp.cpp": "code/vqalib/vqaasm.cpp",
       "code/vqalib/audio_.cpp": "code/vqalib/audio.cpp"
     },
@@ -744,8 +753,8 @@
     ],
     "note": "Working reconstruction files; inferred paths do not authenticate original filenames or source language.",
     "intermediate_moves": {
-      "code/dd_error.cpp": "code/dderror.cpp",
-      "code/dd_error.h": "code/dderror.h",
+      "code/dd_error.cpp": "code/surferror.cpp",
+      "code/dd_error.h": "code/surferror.h",
       "code/mouse_state.cpp": "code/mousestate.cpp",
       "code/moviecode/linear_scale.cpp": "code/moviecode/linearscale.cpp",
       "code/moviecode/sos_codec.cpp": "code/moviecode/soscodec.cpp",
@@ -755,7 +764,7 @@
       {
         "id": "e0f7b393-51ba-6897-83a0-6ebb6b570f52",
         "old": "code/dd_error",
-        "name": "code/dderror"
+        "name": "code/surferror"
       },
       {
         "id": "82b94f70-3a14-12c3-0a34-fc78f88dc2aa",

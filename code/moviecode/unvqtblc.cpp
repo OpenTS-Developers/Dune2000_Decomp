@@ -18,6 +18,9 @@
 
 #include <new>
 
+// 0x004F0EE8
+unsigned short *HicolorTable = NULL;
+
 /// #BUG Replaces any old table without freeing it.
 // 0x00404EB0
 int Hicolor_Init_Table(int cmode)
@@ -78,7 +81,7 @@ void Hicolor_Translate(unsigned short *buffer, int size)
 	assert(HicolorTable != 0);
 	assert(buffer != 0);
 	assert(size > 0);
-#line 82 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
+#line 85 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
 
 	unsigned short * buf = buffer;
 	while (size > 0) {
@@ -101,7 +104,7 @@ void UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers,
 	assert(blocksperrow > 0);
 	assert(numrows > 0);
 	assert(bufwidth > 0);
-#line 105 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
+#line 108 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
 
 	bufwidth *= 2;
 	unsigned char * row_ptr = buffer;
@@ -268,7 +271,7 @@ void UnVQ2_4x2_Table(unsigned char *codebook, unsigned char *pointers,
 	assert(blocksperrow > 0);
 	assert(numrows > 0);
 	assert(bufwidth > 0);
-#line 272 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
+#line 275 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
 
 	bufwidth *= 2;
 	unsigned char * row_ptr = buffer;
@@ -431,7 +434,7 @@ void UnVQ1_4x4_Table(unsigned char *codebook, unsigned char *pointers,
 	assert(blocksperrow > 0);
 	assert(numrows > 0);
 	assert(bufwidth > 0);
-#line 435 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
+#line 438 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
 
 	bufwidth *= 2;
 	unsigned char * row_ptr = buffer;
@@ -513,7 +516,7 @@ void UnVQ1_4x2_Table(unsigned char *codebook, unsigned char *pointers,
 	assert(blocksperrow > 0);
 	assert(numrows > 0);
 	assert(bufwidth > 0);
-#line 517 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
+#line 520 "C:\\MsDev\\Projects\\July2000\\MovieCode\\Unvqtblc.cpp"
 
 	bufwidth *= 2;
 	unsigned char * row_ptr = buffer;

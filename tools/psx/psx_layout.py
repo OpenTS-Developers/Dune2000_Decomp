@@ -77,7 +77,7 @@ ORDER = {
 }
 
 # The two traces and FindPath compare against 0x1c2, independent of the desktop path buffers.
-LIMITS = {'order.h': ('kMaxOrderIndices', 40), 'pathfind.h': ('kMaxPathPoints', 450), 'side.h': ('kMaxUnitsPerSide', 1200)}
+LIMITS = {'network.h': ('kMaxOrderIndices', 40), 'pathfind.h': ('kMaxPathPoints', 450), 'side.h': ('kMaxUnitsPerSide', 1200)}
 
 # Owners and counts include forward declarations. Width changes apply to both sides of each call.
 CONTRACTS = (
@@ -105,7 +105,7 @@ SHORT_ENUMS = (
 
 RECORDS = {
     'main.h': ('TDisplayTacticalData',),
-    'order.h': ('TModelOrderData', 'TMainOrderState'), 'map.h': ('TGameMapCell',), 'unit.h': ('TUnit', 'TBuilding', 'TBullet', 'TObject'),
+    'network.h': ('TModelOrderData', 'TMainOrderState'), 'map.h': ('TGameMapCell',), 'unit.h': ('TUnit', 'TBuilding', 'TBullet', 'TObject'),
     'side.h': ('TSideDelivery', 'TSideQueueEntry', 'TSideBuildJob', 'TSide'), 'ai.h': ('CEnemyAI',),
 }
 

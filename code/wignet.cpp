@@ -11,8 +11,10 @@
 #include <initguid.h>
 #include "wignet.h"
 #include "error.h"
+#if DUNE_PATCH > 102
 #include "networkcode/connect.h"
-#include "order.h"
+#endif
+#include "network.h"
 #include "resource.h"
 #include "winmain.h"
 
@@ -21,29 +23,32 @@
 #include <string.h>
 #include <windowsx.h>
 
+#if DUNE_PATCH <= 102
+#define kWignetVersion 0xC8
+#endif
 /// #BUG sequence is left uninitialized, but AcceptNewMessage reads it.
 struct TWignetMessageHeader {
 	DWORD sequence;
 	WORD packetType;
+#if DUNE_PATCH <= 102
+	u1 unknown0006; // Not set by SendVersionError.
+	u1 version;
+#endif
 };
 
 struct TWignetMemberMessage {
-	DWORD sequence;
-	WORD packetType;
+	TWignetMessageHeader header;
 	DPID id;
 };
 
 struct TWignetMemberNameMessage {
-	DWORD sequence;
-	WORD packetType;
+	TWignetMessageHeader header;
 	DPID id;
 	ch name[kWignetMemberNameBytes];
 };
 
 struct TWignetSessionNameMessage {
-	DWORD sequence;
-	WORD packetType;
-	WORD unknown0006; // Never read or written.
+	TWignetMessageHeader header;
 	ch name[kWignetSessionNameBytes];
 };
 
@@ -61,7 +66,12 @@ BOOL CALLBACK WignetSessionDialogProc(HWND dialog, UINT message, WPARAM wParam, 
 #define kLastComPort 4
 #define kWignetReceiveChunkBytes 2047
 
-LAYOUT_CHECK(WignetModeLayoutCheck, sizeof(Wignet) == 0x15E0 && offsetof(Wignet, fHostSession) == 0x00 &&
+#if DUNE_PATCH <= 102
+LAYOUT_CHECK(WignetSizeCheck, sizeof(Wignet) == 0x15DC && offsetof(TWignetMessageHeader, version) == 7);
+#else
+LAYOUT_CHECK(WignetSizeCheck, sizeof(Wignet) == 0x15E0 && offsetof(Wignet, UDP) == 0x15DC);
+#endif
+LAYOUT_CHECK(WignetModeLayoutCheck, offsetof(Wignet, fHostSession) == 0x00 &&
 	offsetof(Wignet, fNonBlocking) == 0x01 && offsetof(Wignet, fMigrateHost) == 0x02 && offsetof(Wignet, fUnknown0003) == 0x03 &&
 	offsetof(Wignet, fUnknown0004) == 0x04 && offsetof(Wignet, MaxPlayers) == 0x91C && offsetof(Wignet, fUnknown0924) == 0x924 &&
 	offsetof(Wignet, fUnknown0930) == 0x930 && sizeof(((Wignet *)0)->fNonBlocking) == 1 && sizeof(((Wignet *)0)->fMigrateHost) == 1);
@@ -88,12 +98,14 @@ LAYOUT_CHECK(WignetSessionDescNameOffset, offsetof(DPMSG_SETSESSIONDESC, dpDesc)
 // 0x004D72D8
 extern "C" const GUID DPCHAT_GUID = {0x31ADB741, 0x187A, 0x11D1, {0xA0, 0xD0, 0x00, 0x60, 0x97, 0xAA, 0x16, 0xC0}};
 
+#if DUNE_PATCH > 102
 // 0x0049FB90
 void DPIDToString(DPID id, ch *buffer)
 {
 	sprintf(buffer, "%d.%d.%d.%d", id & kIPv4OctetMask, (id >> kIPv4SecondOctetShift) & kIPv4OctetMask,
 		(id >> kIPv4ThirdOctetShift) & kIPv4OctetMask, (id >> kIPv4FourthOctetShift) & kIPv4OctetMask);
 }
+#endif
 
 // 0x0049FBC0
 Wignet::Wignet(HINSTANCE instance, HWND window)
@@ -126,8 +138,10 @@ void Wignet::Init(HINSTANCE instance, HWND window)
 
 	fUnknown0004[0] = 0;
 
-	DirectPlay3Ia = NULL;
+	fDirectPlayIa = NULL;
+#if DUNE_PATCH > 102
 	UDP = NULL;
+#endif
 
 	SessionNameBuffer[0] = 0;
 	SessionGUID = NULL;
@@ -269,7 +283,7 @@ TWignetNetworkType *Wignet::GetNetworkTypes(void)
 	if (NetworkTypeList != NULL) {
 		return NetworkTypeList;
 	}
-	if (DirectPlay3Ia != NULL) {
+	if (fDirectPlayIa != NULL) {
 		DebugLog("GetNetworkTypes:  DirectPlay Not NULL:  RET", 0);
 		return NULL;
 	}
@@ -283,7 +297,7 @@ TWignetNetworkType *Wignet::GetNetworkTypes(void)
 	if (DPResult != DP_OK) {
 		DebugLog("Failed Initial IPX query", 0);
 	} else {
-		DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&DirectPlay3Ia);
+		DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&fDirectPlayIa);
 		if (DPResult != DP_OK) {
 			DebugLog("Failed IPX query", 0);
 			DirectPlayIa->Release();
@@ -291,8 +305,8 @@ TWignetNetworkType *Wignet::GetNetworkTypes(void)
 		} else {
 			DirectPlayIa->Release();
 			DirectPlayIa = NULL;
-			DirectPlay3Ia->Release();
-			DirectPlay3Ia = NULL;
+			fDirectPlayIa->Release();
+			fDirectPlayIa = NULL;
 			AddNetworkType(this, WIGNET_PIX);
 		}
 	}
@@ -300,15 +314,15 @@ TWignetNetworkType *Wignet::GetNetworkTypes(void)
 	provider = DPSPGUID_TCPIP;
 	DPResult = DirectPlayCreate(&provider, &DirectPlayIa, NULL);
 	if (DPResult == DP_OK) {
-		DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&DirectPlay3Ia);
+		DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&fDirectPlayIa);
 		if (DPResult != DP_OK) {
 			DirectPlayIa->Release();
 			DirectPlayIa = NULL;
 		} else {
 			DirectPlayIa->Release();
 			DirectPlayIa = NULL;
-			DirectPlay3Ia->Release();
-			DirectPlay3Ia = NULL;
+			fDirectPlayIa->Release();
+			fDirectPlayIa = NULL;
 			AddNetworkType(this, WIGNET_INET);
 		}
 	}
@@ -341,7 +355,7 @@ bf Wignet::TestPort(const ch *port)
 // 0x004A0260
 bf Wignet::GetModemName(void)
 {
-	if (DirectPlay3Ia != NULL) {
+	if (fDirectPlayIa != NULL) {
 		return false;
 	}
 
@@ -350,7 +364,7 @@ bf Wignet::GetModemName(void)
 	if (DPResult != DP_OK) {
 		return false;
 	}
-	DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&DirectPlay3Ia);
+	DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&fDirectPlayIa);
 	if (DPResult != DP_OK) {
 		DirectPlayIa->Release();
 		DirectPlayIa = NULL;
@@ -361,15 +375,15 @@ bf Wignet::GetModemName(void)
 
 	DWORD size;
 	/// #BUG Neither the first result nor the allocation is checked.
-	DirectPlay3Ia->GetPlayerAddress(0, NULL, &size);
+	fDirectPlayIa->GetPlayerAddress(0, NULL, &size);
 	LPVOID address = GlobalAllocPtr(GHND, size);
-	DPResult = DirectPlay3Ia->GetPlayerAddress(0, address, &size);
+	DPResult = fDirectPlayIa->GetPlayerAddress(0, address, &size);
 	if (DPResult != DP_OK) {
 		if (address != NULL) {
 			GlobalFreePtr(address);
 		}
-		DirectPlay3Ia->Release();
-		DirectPlay3Ia = NULL;
+		fDirectPlayIa->Release();
+		fDirectPlayIa = NULL;
 		return false;
 	}
 
@@ -379,15 +393,15 @@ bf Wignet::GetModemName(void)
 		if (address != NULL) {
 			GlobalFreePtr(address);
 		}
-		DirectPlay3Ia->Release();
-		DirectPlay3Ia = NULL;
+		fDirectPlayIa->Release();
+		fDirectPlayIa = NULL;
 		return false;
 	}
 	if (address != NULL) {
 		GlobalFreePtr(address);
 	}
-	DirectPlay3Ia->Release();
-	DirectPlay3Ia = NULL;
+	fDirectPlayIa->Release();
+	fDirectPlayIa = NULL;
 	if (ModemName[0] != 0) {
 		return true;
 	}
@@ -435,7 +449,7 @@ TWignetSession *Wignet::GetSessionList(const ch *password)
 		DestroySessionList();
 	}
 
-	if (DirectPlay3Ia == NULL && !SetNetworkType(WIGNET_NONE, NULL)) {
+	if (fDirectPlayIa == NULL && !SetNetworkType(WIGNET_NONE, NULL)) {
 		return NULL;
 	}
 
@@ -447,7 +461,7 @@ TWignetSession *Wignet::GetSessionList(const ch *password)
 		SessionDesc.lpszPasswordA = PasswordBuffer;
 	}
 
-	DPResult = DirectPlay3Ia->EnumSessions(&SessionDesc, 0, CollectSessionCallback, MainHWND, DPENUMSESSIONS_AVAILABLE | DPENUMSESSIONS_RETURNSTATUS);
+	DPResult = fDirectPlayIa->EnumSessions(&SessionDesc, 0, CollectSessionCallback, MainHWND, DPENUMSESSIONS_AVAILABLE | DPENUMSESSIONS_RETURNSTATUS);
 
 	while (DPResult == DPERR_CONNECTING) {
 		if (fNonBlocking) {
@@ -457,7 +471,7 @@ TWignetSession *Wignet::GetSessionList(const ch *password)
 			PreEnumSessionsCallback();
 		}
 		Sleep(1);
-		DPResult = DirectPlay3Ia->EnumSessions(&SessionDesc, 0, CollectSessionCallback, MainHWND, DPENUMSESSIONS_AVAILABLE | DPENUMSESSIONS_RETURNSTATUS);
+		DPResult = fDirectPlayIa->EnumSessions(&SessionDesc, 0, CollectSessionCallback, MainHWND, DPENUMSESSIONS_AVAILABLE | DPENUMSESSIONS_RETURNSTATUS);
 	}
 
 	DebugLog("GetSessionList DONE", 0);
@@ -498,19 +512,23 @@ BOOL CALLBACK CollectSessionCallback(LPCDPSESSIONDESC2 lpSessionDesc, LPDWORD lp
 // 0x004A07A0
 TWignetMember *Wignet::GetMemberList(LPGUID guid)
 {
+#if DUNE_PATCH > 102
 	if (NetworkMode != WIGNET_UDP) {
+#endif
 		DebugLog("GetMemberList", 0);
-		if (DirectPlay3Ia == NULL) {
+		if (fDirectPlayIa == NULL) {
 			DebugLog("Failed Get Member List because DirectPlayIa is NULL\n", 0);
 			return NULL;
 		}
 		DestroyMemberList();
-		DPResult = gWigNet->DirectPlay3Ia->EnumPlayers(guid, EnumPlayersCallback, 0, guid != NULL ? DPENUMPLAYERS_SESSION : DPENUMPLAYERS_ALL);
+		DPResult = gWigNet->fDirectPlayIa->EnumPlayers(guid, EnumPlayersCallback, 0, guid != NULL ? DPENUMPLAYERS_SESSION : DPENUMPLAYERS_ALL);
 		if (DPResult != DP_OK) {
 			DebugLog("Failed Get Member List because Enum Players Returned an Error Code\n", 0);
 		}
 		DebugLog("GetMemberList DONE", 0);
+#if DUNE_PATCH > 102
 	}
+#endif
 
 	return MemberList;
 }
@@ -537,7 +555,7 @@ BOOL CALLBACK EnumPlayersCallback(DPID dpId, DWORD dwPlayerType, LPCDPNAME lpNam
 bf Wignet::StartSession(void)
 {
 	DebugLog("Start Session\n", 0);
-	if (DirectPlay3Ia == NULL) {
+	if (fDirectPlayIa == NULL) {
 		DebugLog("Start Session:  DirectPlay is NULL Failure Imminent\n", 0);
 		if (!SetNetworkType(WIGNET_NONE, NULL)) {
 			CloseSession(true);
@@ -568,7 +586,7 @@ bf Wignet::StartSession(void)
 bf Wignet::JoinSession(void)
 {
 	DebugLog("Join Session\n", 0);
-	if (DirectPlay3Ia == NULL) {
+	if (fDirectPlayIa == NULL) {
 		DebugLog("Join Session: DPlay is NULL:  Failure Imminent\n", 0);
 		if (!SetNetworkType(WIGNET_NONE, NULL)) {
 			CloseSession(true);
@@ -603,7 +621,7 @@ bf Wignet::SetNetworkType(eNetworkType type, const ch *address)
 	DWORD elementCount;
 
 	DebugLog("SetNetworkType\n", 0);
-	if (DirectPlay3Ia != NULL) {
+	if (fDirectPlayIa != NULL) {
 		DebugLog("SetNetworkType:  DirectPlay Exists.  Destroying DirectPlay\n", 0);
 		CloseSession(true);
 	}
@@ -636,7 +654,7 @@ bf Wignet::SetNetworkType(eNetworkType type, const ch *address)
 		return false;
 	}
 	DebugLog("SetNetworkType:  Query DP:  A\n", 0);
-	DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&DirectPlay3Ia);
+	DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&fDirectPlayIa);
 	if (DPResult != DP_OK) {
 		GetDirectPlayErrStr(error, DPResult);
 		wsprintf(message, "Direct Play Query Interface failed (SetNetwork)...\r\r %s", error);
@@ -653,9 +671,9 @@ bf Wignet::SetNetworkType(eNetworkType type, const ch *address)
 			elements[0].lpData = (LPVOID)&DPSPGUID_MODEM;
 			elements[0].dwDataSize = sizeof(GUID);
 			DWORD size;
-			DirectPlay3Ia->GetPlayerAddress(0, NULL, &size);
+			fDirectPlayIa->GetPlayerAddress(0, NULL, &size);
 			LPVOID playerAddress = GlobalAllocPtr(GHND, size);
-			DPResult = DirectPlay3Ia->GetPlayerAddress(0, playerAddress, &size);
+			DPResult = fDirectPlayIa->GetPlayerAddress(0, playerAddress, &size);
 			if (DPResult != DP_OK) {
 				if (playerAddress != NULL) {
 					GlobalFreePtr(playerAddress);
@@ -741,10 +759,10 @@ bf Wignet::SetNetworkType(eNetworkType type, const ch *address)
 		return false;
 	}
 	DebugLog("SetNetworkType Release A", 0);
-	DirectPlay3Ia->Release();
-	DirectPlay3Ia = NULL;
+	fDirectPlayIa->Release();
+	fDirectPlayIa = NULL;
 	DebugLog("SetNetworkType:  CoCreateInstance DP:  A\n", 0);
-	DPResult = CoCreateInstance(CLSID_DirectPlay, NULL, CLSCTX_INPROC_SERVER, IID_IDirectPlay3A, (LPVOID *)&DirectPlay3Ia);
+	DPResult = CoCreateInstance(CLSID_DirectPlay, NULL, CLSCTX_INPROC_SERVER, IID_IDirectPlay3A, (LPVOID *)&fDirectPlayIa);
 	if (DPResult != DP_OK) {
 		DebugLog("SetNetworkType Failed CoCreateInstance", 0);
 		provider = GUID_NULL;
@@ -756,7 +774,7 @@ bf Wignet::SetNetworkType(eNetworkType type, const ch *address)
 			ShowFailMessage(0, message);
 			return false;
 		}
-		DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&DirectPlay3Ia);
+		DPResult = DirectPlayIa->QueryInterface(IID_IDirectPlay3A, (LPVOID *)&fDirectPlayIa);
 		if (DPResult != DP_OK) {
 			GetDirectPlayErrStr(error, DPResult);
 			wsprintf(message, "Direct Play final Query Interface failed (SetNetwork)...\r\r %s", error);
@@ -768,7 +786,7 @@ bf Wignet::SetNetworkType(eNetworkType type, const ch *address)
 		DirectPlayIa = NULL;
 	}
 	DebugLog("SetNetworkType:  Init Connection\n", 0);
-	DPResult = DirectPlay3Ia->InitializeConnection(connection, 0);
+	DPResult = fDirectPlayIa->InitializeConnection(connection, 0);
 	if (DPResult != DP_OK) {
 		GetDirectPlayErrStr(error, DPResult);
 		wsprintf(message, "Direct Play Initialise Connection FAILED\r\rDirect Play code: %s", error);
@@ -795,7 +813,7 @@ BOOL CALLBACK WignetEnumModemNameCallback(REFGUID dataType, DWORD dataSize, LPCV
 bf Wignet::JoinMember(void)
 {
 	DebugLog("Join Member\n", 0);
-	if (DirectPlay3Ia == NULL) {
+	if (fDirectPlayIa == NULL) {
 		DebugLog("JoinMember:  DP is NULL.  Failed\n", 0);
 		return false;
 	}
@@ -807,7 +825,7 @@ bf Wignet::JoinMember(void)
 	dpName.lpszShortNameA = "";
 
 	DebugLog("Join Member: Create Player\n", 0);
-	DPResult = DirectPlay3Ia->CreatePlayer(&DPlayerID, &dpName, 0, NULL, 0, 0);
+	DPResult = fDirectPlayIa->CreatePlayer(&DPlayerID, &dpName, 0, NULL, 0, 0);
 	if (DPResult != DP_OK) {
 		ch buffer[200];
 		ch failbuf[300];
@@ -836,12 +854,14 @@ bf Wignet::SelectNetwork(void)
 void Wignet::CloseSession(s4 close)
 {
 	DebugLog("CloseSession\n", 0);
+#if DUNE_PATCH > 102
 	if (NetworkMode == WIGNET_UDP) {
 		if (UDP != NULL) {
 			delete UDP;
 			UDP = NULL;
 		}
 	}
+#endif
 
 	if (SessionGUID != NULL && !fSessionGUIDBorrowed) {
 		DebugLog("Close Session:   GlobalFree\n", 0);
@@ -850,13 +870,17 @@ void Wignet::CloseSession(s4 close)
 	fSessionGUIDBorrowed = false;
 	SessionGUID = NULL;
 
-	if (DirectPlay3Ia != NULL) {
+	if (fDirectPlayIa != NULL) {
 		if (close) {
 			ch buffer[100];
 			DebugLog("Killing Session and DirectPlayIa", 0);
-			DirectPlay3Ia->Close();
+			fDirectPlayIa->Close();
+#if DUNE_PATCH <= 102
+			sprintf(buffer, "fDirectPlayIa->Release() value is %ld\n", fDirectPlayIa->Release());
+			OutputDebugString(buffer);
+#endif
 			DebugLog(buffer, 0);
-			DirectPlay3Ia = NULL;
+			fDirectPlayIa = NULL;
 		}
 	}
 
@@ -891,7 +915,7 @@ bf Wignet::ChangeMemberName(const ch *name, bf notifyPlayers)
 	} else {
 		flags = DPSET_LOCAL;
 	}
-	DPResult = DirectPlay3Ia->SetPlayerName(DPlayerID, &playerName, flags);
+	DPResult = fDirectPlayIa->SetPlayerName(DPlayerID, &playerName, flags);
 	if (DPResult != DP_OK) {
 		ch error[256];
 		ch message[256];
@@ -908,7 +932,7 @@ bf Wignet::ChangeMemberName(const ch *name, bf notifyPlayers)
 bf Wignet::InitSession(void)
 {
 	DebugLog("Initiate Session\n", 0);
-	if (DirectPlay3Ia == NULL) {
+	if (fDirectPlayIa == NULL) {
 		DebugLog("Initiate Session: DP is NULL> Failed\n", 0);
 		return false;
 	}
@@ -924,10 +948,10 @@ bf Wignet::InitSession(void)
 		SessionDesc.lpszPasswordA = PasswordBuffer;
 	}
 	DebugLog("Initiate Session:  Session Open\n", 0);
-	DPResult = DirectPlay3Ia->Open(&SessionDesc, DPOPEN_CREATE | DPOPEN_RETURNSTATUS);
+	DPResult = fDirectPlayIa->Open(&SessionDesc, DPOPEN_CREATE | DPOPEN_RETURNSTATUS);
 	while (DPResult == DPERR_CONNECTING && !fNonBlocking) {
 		Sleep(1);
-		DPResult = DirectPlay3Ia->Open(&SessionDesc, DPOPEN_CREATE | DPOPEN_RETURNSTATUS);
+		DPResult = fDirectPlayIa->Open(&SessionDesc, DPOPEN_CREATE | DPOPEN_RETURNSTATUS);
 	}
 	if (DPResult != DP_OK) {
 		if (DPResult == DPERR_USERCANCEL) {
@@ -1063,7 +1087,7 @@ bf Wignet::EnterSession(void)
 		}
 
 		if (strlen(SessionNameBuffer) != 0) {
-			if (DirectPlay3Ia == NULL) {
+			if (fDirectPlayIa == NULL) {
 				DebugLog("DirectPlayIa NULL in EnterSession\n", 0);
 				return false;
 			}
@@ -1076,7 +1100,7 @@ bf Wignet::EnterSession(void)
 			}
 			if (SessionGUID == NULL) {
 				DebugLog("Enumerating\n", 0);
-				DPResult = DirectPlay3Ia->EnumSessions(&SessionDesc, 0, FindSessionByNameCallback, NULL,
+				DPResult = fDirectPlayIa->EnumSessions(&SessionDesc, 0, FindSessionByNameCallback, NULL,
 					DPENUMSESSIONS_AVAILABLE | DPENUMSESSIONS_RETURNSTATUS);
 				while (DPResult == DPERR_CONNECTING) {
 					if (fNonBlocking) {
@@ -1086,7 +1110,7 @@ bf Wignet::EnterSession(void)
 						PreEnumSessionsCallback();
 					}
 					Sleep(1);
-					DPResult = DirectPlay3Ia->EnumSessions(&SessionDesc, 0, FindSessionByNameCallback, NULL,
+					DPResult = fDirectPlayIa->EnumSessions(&SessionDesc, 0, FindSessionByNameCallback, NULL,
 						DPENUMSESSIONS_AVAILABLE | DPENUMSESSIONS_RETURNSTATUS);
 				}
 				if (SessionGUID == NULL) {
@@ -1103,13 +1127,13 @@ bf Wignet::EnterSession(void)
 
 		/// #BUG A failed session dialog can leave SessionGUID null and the join still dereferences it.
 		SessionDesc.guidInstance = *SessionGUID;
-		DPResult = DirectPlay3Ia->Open(&SessionDesc, DPOPEN_JOIN | DPOPEN_RETURNSTATUS);
+		DPResult = fDirectPlayIa->Open(&SessionDesc, DPOPEN_JOIN | DPOPEN_RETURNSTATUS);
 		while (DPResult == DPERR_CONNECTING) {
 			if (fNonBlocking) {
 				return false;
 			}
 			Sleep(100);
-			DPResult = DirectPlay3Ia->Open(&SessionDesc, DPOPEN_JOIN | DPOPEN_RETURNSTATUS);
+			DPResult = fDirectPlayIa->Open(&SessionDesc, DPOPEN_JOIN | DPOPEN_RETURNSTATUS);
 		}
 		if (DPResult == DP_OK) {
 			DebugLog("EnterSession DONE\n", 0);
@@ -1155,6 +1179,7 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 {
 	DWORD receiveSize;
 
+#if DUNE_PATCH > 102
 	if (NetworkMode == WIGNET_UDP) {
 		DWORD address[50];
 		s4 size = kWignetReceiveChunkBytes;
@@ -1182,7 +1207,8 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 		HeapFree(GetProcessHeap(), 0, data);
 		return NULL;
 	}
-	if (DirectPlay3Ia == NULL) {
+#endif
+	if (fDirectPlayIa == NULL) {
 		DebugLog("GetNetMessage DP is NULL\n", 0);
 		return NULL;
 	}
@@ -1194,12 +1220,12 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 		receiveSize = kWignetReceiveChunkBytes;
 		DPID *from = (DPID *)HeapAlloc(GetProcessHeap(), 0, sizeof(DPID));
 		void *data = HeapAlloc(GetProcessHeap(), 0, receiveSize);
-		DPResult = DirectPlay3Ia->Receive(from, to, DPRECEIVE_ALL, data, &receiveSize);
+		DPResult = fDirectPlayIa->Receive(from, to, DPRECEIVE_ALL, data, &receiveSize);
 		while (DPResult == DPERR_BUFFERTOOSMALL) {
 			HeapFree(GetProcessHeap(), 0, data);
 			receiveSize += kWignetReceiveChunkBytes;
 			data = HeapAlloc(GetProcessHeap(), 0, receiveSize);
-			DPResult = DirectPlay3Ia->Receive(from, to, DPRECEIVE_ALL, data, &receiveSize);
+			DPResult = fDirectPlayIa->Receive(from, to, DPRECEIVE_ALL, data, &receiveSize);
 		}
 		if (DPResult != DP_OK) {
 			HeapFree(GetProcessHeap(), 0, data);
@@ -1217,10 +1243,22 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 			return NULL;
 		}
 		if (*from != DPID_SYSMSG) {
+#if DUNE_PATCH <= 102
+			if (((TWignetMessageHeader *)data)->version != kWignetVersion) {
+				ShowFailMessage(0, "Version check failed on Network Message");
+				SendVersionError(from);
+				HeapFree(GetProcessHeap(), 0, data);
+				HeapFree(GetProcessHeap(), 0, from);
+				continue;
+			}
+#endif
 			if (((TWignetMessageHeader *)data)->packetType == WIGNET_TEMP_PACKET) {
 				if (StoreInTempBuffer((const TWignetTempPacketView *)data)) {
 					TWignetMessageHeader *ready = (TWignetMessageHeader *)HeapAlloc(GetProcessHeap(), 0, sizeof(TWignetMessageHeader));
 					ready->packetType = WIGNET_TEMP_BUFFER_READY;
+#if DUNE_PATCH <= 102
+					ready->version = kWignetVersion;
+#endif
 					TWignetNetMessage *message = (TWignetNetMessage *)HeapAlloc(GetProcessHeap(), 0, sizeof(TWignetNetMessage));
 					message->senderID = 0;
 					message->data = ready;
@@ -1247,7 +1285,10 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 		switch (((DPMSG_GENERIC *)data)->dwType) {
 			case DPSYS_DESTROYPLAYERORGROUP: {
 				TWignetMemberMessage *removed = (TWignetMemberMessage *)HeapAlloc(GetProcessHeap(), 0, sizeof(TWignetMemberMessage));
-				removed->packetType = WIGNET_MEMBER_REMOVED;
+				removed->header.packetType = WIGNET_MEMBER_REMOVED;
+#if DUNE_PATCH <= 102
+				removed->header.version = kWignetVersion;
+#endif
 				removed->id = ((DPMSG_DESTROYPLAYERORGROUP *)data)->dpId;
 				event = removed;
 				break;
@@ -1255,7 +1296,10 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 			case DPSYS_CREATEPLAYERORGROUP: {
 				DPMSG_CREATEPLAYERORGROUP *create = (DPMSG_CREATEPLAYERORGROUP *)data;
 				TWignetMemberNameMessage *added = (TWignetMemberNameMessage *)HeapAlloc(GetProcessHeap(), 0, sizeof(TWignetMemberNameMessage));
-				added->packetType = WIGNET_MEMBER_ADDED;
+				added->header.packetType = WIGNET_MEMBER_ADDED;
+#if DUNE_PATCH <= 102
+				added->header.version = kWignetVersion;
+#endif
 				added->id = create->dpId;
 				added->name[0] = 0;
 				if (strlen(create->dpnName.lpszLongNameA) < sizeof(added->name)) {
@@ -1278,7 +1322,10 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 			case DPSYS_SETPLAYERORGROUPNAME: {
 				DPMSG_SETPLAYERORGROUPNAME *change = (DPMSG_SETPLAYERORGROUPNAME *)data;
 				TWignetMemberNameMessage *renamed = (TWignetMemberNameMessage *)HeapAlloc(GetProcessHeap(), 0, sizeof(TWignetMemberNameMessage));
-				renamed->packetType = WIGNET_MEMBER_RENAMED;
+				renamed->header.packetType = WIGNET_MEMBER_RENAMED;
+#if DUNE_PATCH <= 102
+				renamed->header.version = kWignetVersion;
+#endif
 				renamed->id = change->dpId;
 				renamed->name[0] = 0;
 				if (strlen(change->dpnName.lpszLongNameA) < sizeof(renamed->name)) {
@@ -1296,7 +1343,10 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 				DPMSG_SETSESSIONDESC *changed = (DPMSG_SETSESSIONDESC *)data;
 				if (strcmp(changed->dpDesc.lpszSessionNameA, SessionNameBuffer) != 0) {
 					TWignetSessionNameMessage *renamed = (TWignetSessionNameMessage *)HeapAlloc(GetProcessHeap(), 0, sizeof(TWignetSessionNameMessage));
-					renamed->packetType = WIGNET_SESSION_RENAMED;
+					renamed->header.packetType = WIGNET_SESSION_RENAMED;
+#if DUNE_PATCH <= 102
+					renamed->header.version = kWignetVersion;
+#endif
 					strcpy(renamed->name, changed->dpDesc.lpszSessionNameA);
 					strcpy(SessionNameBuffer, changed->dpDesc.lpszSessionNameA);
 					event = renamed;
@@ -1306,6 +1356,9 @@ TWignetNetMessage *Wignet::GetNetMessage(void)
 			case DPSYS_HOST: {
 				event = HeapAlloc(GetProcessHeap(), 0, sizeof(TWignetMessageHeader));
 				((TWignetMessageHeader *)event)->packetType = WIGNET_HOST_CHANGED;
+#if DUNE_PATCH <= 102
+				((TWignetMessageHeader *)event)->version = kWignetVersion;
+#endif
 				break;
 			}
 		}
@@ -1333,6 +1386,7 @@ s4 Wignet::SendNetMessage(void *address, void *messageBytes, s4 size, s4 sendFla
 {
 	ch buffer[256];
 
+#if DUNE_PATCH > 102
 	if (NetworkMode == WIGNET_UDP) {
 		if (address == NULL) {
 			UDP->Broadcast(messageBytes, size);
@@ -1341,17 +1395,21 @@ s4 Wignet::SendNetMessage(void *address, void *messageBytes, s4 size, s4 sendFla
 		}
 		return 0;
 	}
+#endif
 
-	if (DirectPlay3Ia == NULL) {
+	if (fDirectPlayIa == NULL) {
 		DebugLog("SendNetMessage DP is NULL>  Failed\n", 0);
 		return 0;
 	}
 
+#if DUNE_PATCH <= 102
+	((TWignetMessageHeader *)messageBytes)->version = kWignetVersion;
+#endif
 	if (address == NULL) {
 		address = (void *)DPID_ALLPLAYERS;
 	}
 
-	DPResult = DirectPlay3Ia->Send(DPlayerID, (DPID)address, sendFlags, messageBytes, size);
+	DPResult = fDirectPlayIa->Send(DPlayerID, (DPID)address, sendFlags, messageBytes, size);
 	if (DPResult != DP_OK) {
 		GetDirectPlayErrStr(buffer, DPResult);
 		ShowFailMessage(STR_NETWORK_SEND_ERROR, buffer);
@@ -1360,6 +1418,19 @@ s4 Wignet::SendNetMessage(void *address, void *messageBytes, s4 size, s4 sendFla
 	return 0;
 }
 
+#if DUNE_PATCH <= 102
+// 1.02: 0x0049F580
+s4 Wignet::SendVersionError(DPID *from)
+{
+	TWignetMessageHeader reply;
+	if (from != NULL && fDirectPlayIa != NULL) {
+		reply.packetType = WIGNET_VERSION_ERROR;
+		reply.version = kWignetVersion;
+		SendNetMessage((void *)*from, &reply, sizeof(reply), 1);
+	}
+	return 0;
+}
+#endif
 // 0x004A2810
 bf Wignet::StoreInTempBuffer(const TWignetTempPacketView *packet)
 {
@@ -1531,6 +1602,7 @@ BOOL CALLBACK WignetSessionDialogProc(HWND dialog, UINT message, WPARAM wParam, 
 	return FALSE;
 }
 
+#if DUNE_PATCH > 102
 // 0x004A2F20
 void Wignet::InitUDP(void)
 {
@@ -1598,3 +1670,7 @@ void Wignet::RemoveMember(DPID id)
 		}
 	}
 }
+#endif
+
+// 0x00797E50 Never referenced.
+u1 gWignetUnknown00797E50[24] = {0};

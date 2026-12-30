@@ -101,7 +101,7 @@ f92f8ac7-d4a4-e721-54ff-41d13a0a8eb7,?gParticles@@3PAUTParticle@@A,,798e2045-681
 3fe15307-a4d2-4015-f381-0f66fc305754,?gModelPulseSchedule@@3PAEA,gModelPulseSchedule,4a338c19-c617-53c3-88e9-3f138a5e1df5,0x2b95e0,external,data,0x64,,,
 20512167-c15d-4828-97ad-2df004fab324,?gModelUnknown006B98F4@@3IA,,eb04286a-13f6-58dd-bb24-a9215d133c2a,0x2b98f4,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3433
 2b06771f-4244-17a4-a3ee-ddf91ab49e51,?gModelUnknown006B98A8@@3IA,,0b26bf37-f47f-57e2-bf14-be4fcd60ffb2,0x2b98a8,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3434
-3066eb71-6806-acad-5392-9ad413736210,?gModelUnknown006B98C0@@3IA,,fce87329-9c31-52da-a860-3f092b551e6a,0x2b98c0,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3435
+3066eb71-6806-acad-5392-9ad413736210,?gModelDiscardOrders@@3EA,,fce87329-9c31-52da-a860-3f092b551e6a,0x2b98c0,external,data,0x1,,,7f9b5278-5d65-5472-af3d-312e1adff922:3435
 432e3fc7-f964-4934-d514-12da554f644b,?gModelUnknown006B9904@@3IA,,4eb6408b-0f84-5a4f-b8ef-0da51c5e24a4,0x2b9904,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3436
 61f9881c-f976-5c53-1d81-7249ba27f761,?gModelUnknown006B9908@@3IA,,4eb6408b-0f84-5a4f-b8ef-0da51c5e24a4,0x2b9908,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3437
 684ab3b0-ea59-165a-a4c9-602628058e92,?gModelUnknown006B981C@@3IA,,4eaf2920-86c2-56d4-826e-f3c3b90698fd,0x2b981c,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3438
@@ -112,6 +112,6 @@ d3b87588-8a29-21c8-a98d-e5a2ff5c286d,?gModelUnknown006B98E8@@3IA,,c2d5e7c2-3eb6-
 d9286ff2-e7ce-6636-6807-7c5bcd54ed7a,?gModelUnknown006B990C@@3IA,,4eb6408b-0f84-5a4f-b8ef-0da51c5e24a4,0x2b990c,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3443
 dae7fd90-8926-6d11-1b49-ae1d8194efe1,?gModelUnknown006B93EC@@3IA,,5dafaf07-defe-50a9-a7e6-689a3dad81d0,0x2b93ec,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3444
 dd089a4c-50ca-2fcc-619b-d5eeea04df88,?gModelUnknown006B983C@@3IA,,8f7eb96a-2e11-56de-b402-a16d7ae3f819,0x2b983c,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3445
-ed808887-0b5d-be9c-314d-f7dee8f2af4c,?gModelUnknown006B98D4@@3IA,,92b642c4-e90d-5173-b29e-5adec4c09ee9,0x2b98d4,external,data,0x4,,,7f9b5278-5d65-5472-af3d-312e1adff922:3446
+ed808887-0b5d-be9c-314d-f7dee8f2af4c,?gModelSendingFrameRate@@3EA,,92b642c4-e90d-5173-b29e-5adec4c09ee9,0x2b98d4,external,data,0x1,,,7f9b5278-5d65-5472-af3d-312e1adff922:3446
 341ed5a2-078a-5dd7-8824-057d7aadacff,?gModelUnknown006B9720@@3PAEA,,e080d33d-f74d-57ce-812f-556ed59693cd,0x2b9720,external,data,0x80,,,
 c4881804-6796-5085-aaa3-8877765bc21f,?gModelUnknown006B9650@@3PAEA,,7986fccb-50c3-5949-8984-108d23762027,0x2b9650,external,data,0xcc,,,
