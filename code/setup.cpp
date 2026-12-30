@@ -494,63 +494,34 @@ ch gUIBackgroundTGAName[kResourceNameBytes] = "uinew.tga";
 // 0x004E4018
 ch gUIBackgroundBMPName[kResourceNameBytes] = "uinew.bmp";
 
-#if DUNE_PATCH <= 102
 // 0x004E41DC
-u4 gTabHeight = 20;
-#else
-// 0x004E41DC
-s4 gTabHeight = 20;
-#endif
+us4 gTabHeight = 20;
 // 0x004E41E0
 s4 gSidebarWidth = 160;
-#if DUNE_PATCH <= 102
 // 0x004E41E4
-u4 gRadarLocationX = 497;
+us4 gRadarLocationX = 497;
 // 0x004E41E8
-u4 gRadarLocationY = 8;
+us4 gRadarLocationY = 8;
 // 0x004E41EC
-u4 gSidebarIconCount = 4;
-#else
-// 0x004E41E4
-s4 gRadarLocationX = 497;
-// 0x004E41E8
-s4 gRadarLocationY = 8;
-// 0x004E41EC
-s4 gSidebarIconCount = 4;
-#endif
+us4 gSidebarIconCount = 4;
 // 0x004E41F0
 s4 gSidebarIconWidth = 60;
 // 0x004E41F4
 s4 gSidebarIconImageHeight = 47;
 // 0x004E41F8
 s4 gSidebarIconRowSpacing = 47;
-#if DUNE_PATCH <= 102
 // 0x004E41FC
-u4 gSidebarStrip1X = 501;
+us4 gSidebarStrip1X = 501;
 // 0x004E4200
-u4 gSidebarStrip1Y = 184;
+us4 gSidebarStrip1Y = 184;
 // 0x004E4204
-u4 gSidebarStrip2X = 563;
+us4 gSidebarStrip2X = 563;
 // 0x004E4208
-u4 gSidebarStrip2Y = 184;
+us4 gSidebarStrip2Y = 184;
 // 0x004E420C
-u4 gPowerBarX = 485;
+us4 gPowerBarX = 485;
 // 0x004E4210
-u4 gPowerBarY = 172;
-#else
-// 0x004E41FC
-s4 gSidebarStrip1X = 501;
-// 0x004E4200
-s4 gSidebarStrip1Y = 184;
-// 0x004E4204
-s4 gSidebarStrip2X = 563;
-// 0x004E4208
-s4 gSidebarStrip2Y = 184;
-// 0x004E420C
-s4 gPowerBarX = 485;
-// 0x004E4210
-s4 gPowerBarY = 172;
-#endif
+us4 gPowerBarY = 172;
 // 0x004E4214
 s4 gCreditsTextXPos = 390;
 // 0x004E4218 Never referenced.
@@ -635,12 +606,6 @@ TImagePalette *AddTImageToResource(FILE *file, TImage *image, TImagePalette *sha
 }
 
 // 1.02 counts resource image loops unsigned.
-#if DUNE_PATCH <= 102
-typedef u4 ResourceImageIndex;
-#else
-typedef s4 ResourceImageIndex;
-#endif
-
 // 0x0045FFD0
 void AddTImagesToResource(const ch *filename)
 {
@@ -658,7 +623,7 @@ void AddTImagesToResource(const ch *filename)
 	AddTImageToResource(file, gSelectionBottomLeftImage, 0);
 	AddTImageToResource(file, gSelectionBottomRightImage, 0);
 	TImagePalette *palette = 0;
-	for (ResourceImageIndex index = 0; index < 6; index++) {
+	for (us4 index = 0; index < 6; index++) {
 		palette = AddTImageToResource(file, gTemplateBarImages[index], palette);
 	}
 	palette = 0;
@@ -685,9 +650,9 @@ void AddTImagesToResource(const ch *filename)
 	for (index = 0; index < 4; index++) {
 		palette = AddTImageToResource(file, gTemplateMiscIconImages[index], palette);
 	}
-	for (ResourceImageIndex lane = 0; lane < 2; lane++) {
+	for (us4 lane = 0; lane < 2; lane++) {
 		palette = 0;
-		for (ResourceImageIndex crater = 0; crater < kCraterImagePairs; crater++) {
+		for (us4 crater = 0; crater < kCraterImagePairs; crater++) {
 			palette = AddTImageToResource(file, gCraterImages[crater * 2 + lane], palette);
 		}
 	}
@@ -697,17 +662,17 @@ void AddTImagesToResource(const ch *filename)
 	for (index = 0; index < 12; index++) {
 		palette = AddTImageToResource(file, gTemplateUnstealthImages[index], palette);
 	}
-	for (ResourceImageIndex element = 0; element < gNumUnitElements; element++) {
+	for (us4 element = 0; element < gNumUnitElements; element++) {
 		palette = 0;
-		for (ResourceImageIndex frame = 0; frame < gUnitArtFrameCounts[element]; frame++) {
-			for (ResourceImageIndex direction = 0; direction < gUnitArtDirectionCounts[element]; direction++) {
+		for (us4 frame = 0; frame < gUnitArtFrameCounts[element]; frame++) {
+			for (us4 direction = 0; direction < gUnitArtDirectionCounts[element]; direction++) {
 				palette = AddTImageToResource(file, gUnitElements[element][frame][direction], palette);
 			}
 		}
 	}
 	for (element = 0; element < gNumBuildingElements; element++) {
 		AddTImageToResource(file, gBuildingDataImages[element], 0);
-		for (ResourceImageIndex direction = 0; direction < gBuildingArtDirectionCounts[element]; direction++) {
+		for (us4 direction = 0; direction < gBuildingArtDirectionCounts[element]; direction++) {
 			AddTImageToResource(file, gBuildingElements[element][direction], 0);
 		}
 		for (direction = 0; direction < gBuildingArtDirectionCounts[element]; direction++) {
@@ -715,16 +680,16 @@ void AddTImagesToResource(const ch *filename)
 		}
 	}
 	for (element = 0; element < gBulletTypeNum; element++) {
-		for (ResourceImageIndex direction = 0; direction < gBulletArtDirectionCounts[element]; direction++) {
+		for (us4 direction = 0; direction < gBulletArtDirectionCounts[element]; direction++) {
 			AddTImageToResource(file, gBulletElements[element][direction], 0);
 		}
 	}
 	for (element = 0; element < gNumExplosionElements; element++) {
-		for (ResourceImageIndex frame = 0; frame < gExplosionArtFrameCounts[element]; frame++) {
+		for (us4 frame = 0; frame < gExplosionArtFrameCounts[element]; frame++) {
 			AddTImageToResource(file, gExplosionElements[element][frame], 0);
 		}
 	}
-	for (ResourceImageIndex type = 0; type < gUnitTypeNum; type++) {
+	for (us4 type = 0; type < gUnitTypeNum; type++) {
 		AddTImageToResource(file, gUnitUIIcons[type], 0);
 	}
 	for (index = 0; index < 10; index++) {
@@ -736,14 +701,14 @@ void AddTImagesToResource(const ch *filename)
 	AddTImageToResource(file, gBuildingConstructionIconImage, 0);
 	for (type = 0; type < gBuildingTypeNum; type++) {
 		if (gBuildupArtFrames[type] > 0) {
-			for (ResourceImageIndex frame = 0; frame < gBuildupArtFrames[type]; frame++) {
+			for (us4 frame = 0; frame < gBuildupArtFrames[type]; frame++) {
 				AddTImageToResource(file, gBuildingBuildupImages[type][frame], 0);
 			}
 		}
 	}
 	for (type = 0; type < gBuildingTypeNum; type++) {
 		if (gBuildingAnimationFrames[type] > 0) {
-			for (ResourceImageIndex frame = 0; frame < gBuildingAnimationFrames[type]; frame++) {
+			for (us4 frame = 0; frame < gBuildingAnimationFrames[type]; frame++) {
 				AddTImageToResource(file, gBuildingAnimationImages[type][frame], 0);
 			}
 		}
@@ -822,7 +787,7 @@ void SetTemplateResourceImages()
 	gSelectionTopRightImage = SetTImageToResource(&cursor);
 	gSelectionBottomLeftImage = SetTImageToResource(&cursor);
 	gSelectionBottomRightImage = SetTImageToResource(&cursor);
-	for (ResourceImageIndex index = 0; index < 6; index++) {
+	for (us4 index = 0; index < 6; index++) {
 		gTemplateBarImages[index] = SetTImageToResource(&cursor);
 	}
 	for (index = 0; index < 2; index++) {
@@ -843,8 +808,8 @@ void SetTemplateResourceImages()
 	for (index = 0; index < 4; index++) {
 		gTemplateMiscIconImages[index] = SetTImageToResource(&cursor);
 	}
-	for (ResourceImageIndex lane = 0; lane < 2; lane++) {
-		for (ResourceImageIndex crater = 0; crater < kCraterImagePairs; crater++) {
+	for (us4 lane = 0; lane < 2; lane++) {
+		for (us4 crater = 0; crater < kCraterImagePairs; crater++) {
 			gCraterImages[crater * 2 + lane] = SetTImageToResource(&cursor);
 		}
 	}
@@ -854,16 +819,16 @@ void SetTemplateResourceImages()
 	for (index = 0; index < 12; index++) {
 		gTemplateUnstealthImages[index] = SetTImageToResource(&cursor);
 	}
-	for (ResourceImageIndex element = 0; element < gNumUnitElements; element++) {
-		for (ResourceImageIndex frame = 0; frame < gUnitArtFrameCounts[element]; frame++) {
-			for (ResourceImageIndex direction = 0; direction < gUnitArtDirectionCounts[element]; direction++) {
+	for (us4 element = 0; element < gNumUnitElements; element++) {
+		for (us4 frame = 0; frame < gUnitArtFrameCounts[element]; frame++) {
+			for (us4 direction = 0; direction < gUnitArtDirectionCounts[element]; direction++) {
 				gUnitElements[element][frame][direction] = SetTImageToResource(&cursor);
 			}
 		}
 	}
 	for (element = 0; element < gNumBuildingElements; element++) {
 		gBuildingDataImages[element] = SetTImageToResource(&cursor);
-		for (ResourceImageIndex direction = 0; direction < gBuildingArtDirectionCounts[element]; direction++) {
+		for (us4 direction = 0; direction < gBuildingArtDirectionCounts[element]; direction++) {
 			gBuildingElements[element][direction] = SetTImageToResource(&cursor);
 		}
 		for (direction = 0; direction < gBuildingArtDirectionCounts[element]; direction++) {
@@ -871,16 +836,16 @@ void SetTemplateResourceImages()
 		}
 	}
 	for (element = 0; element < gBulletTypeNum; element++) {
-		for (ResourceImageIndex direction = 0; direction < gBulletArtDirectionCounts[element]; direction++) {
+		for (us4 direction = 0; direction < gBulletArtDirectionCounts[element]; direction++) {
 			gBulletElements[element][direction] = SetTImageToResource(&cursor);
 		}
 	}
 	for (element = 0; element < gNumExplosionElements; element++) {
-		for (ResourceImageIndex frame = 0; frame < gExplosionArtFrameCounts[element]; frame++) {
+		for (us4 frame = 0; frame < gExplosionArtFrameCounts[element]; frame++) {
 			gExplosionElements[element][frame] = SetTImageToResource(&cursor);
 		}
 	}
-	for (ResourceImageIndex type = 0; type < gUnitTypeNum; type++) {
+	for (us4 type = 0; type < gUnitTypeNum; type++) {
 		gUnitUIIcons[type] = SetTImageToResource(&cursor);
 	}
 	for (index = 0; index < 10; index++) {
@@ -891,12 +856,12 @@ void SetTemplateResourceImages()
 	}
 	gBuildingConstructionIconImage = SetTImageToResource(&cursor);
 	for (type = 0; type < gBuildingTypeNum; type++) {
-		for (ResourceImageIndex frame = 0; frame < gBuildupArtFrames[type]; frame++) {
+		for (us4 frame = 0; frame < gBuildupArtFrames[type]; frame++) {
 			gBuildingBuildupImages[type][frame] = SetTImageToResource(&cursor);
 		}
 	}
 	for (type = 0; type < gBuildingTypeNum; type++) {
-		for (ResourceImageIndex frame = 0; frame < gBuildingAnimationFrames[type]; frame++) {
+		for (us4 frame = 0; frame < gBuildingAnimationFrames[type]; frame++) {
 			gBuildingAnimationImages[type][frame] = SetTImageToResource(&cursor);
 		}
 	}
@@ -2617,14 +2582,14 @@ void LoadData()
 		for (u4 column = 0; column < 8; column++) {
 #line SOURCE_LINE(3818, 3818, 3922) SOURCE_FILE(Setup.cpp)
 			gMapSpiceSeeds[seedRow * 8 + column] = Random(__FILE__, __LINE__) & 3;
-#line 2621 SOURCE_FILE(Setup.cpp)
+#line 2586 SOURCE_FILE(Setup.cpp)
 		}
 	}
 	for (u4 offset = 0; offset < kCraterOffsetCount; offset++) {
 #line SOURCE_LINE(3825, 3825, 3929) SOURCE_FILE(Setup.cpp)
 		gCraterOffsetX[offset] = Random(__FILE__, __LINE__) % kCraterOffsetRange - kCraterOffsetRange;
 		gCraterOffsetY[offset] = Random(__FILE__, __LINE__) % kCraterOffsetRange - kCraterOffsetRange;
-#line 2628 SOURCE_FILE(Setup.cpp)
+#line 2593 SOURCE_FILE(Setup.cpp)
 	}
 	for (u4 row = 0; row < (kImageChannel5Max + 1); row++) {
 		for (u4 column = 0; column < (kImageChannel5Max + 1); column++) {
@@ -3556,35 +3521,35 @@ void SetupMapStuff(ch *unusedFilename)
 			case eSetupMapBloom5:
 #line SOURCE_LINE(5386, 5386, 5490) SOURCE_FILE(Setup.cpp)
 				PlaceCrate(x, y, Random(__FILE__, __LINE__) % kSpiceBloomDelayRangeTicks + kSpiceBloomMinDelayTicks, eCrateRepeatingSpiceBloom, kSpiceBloomImageIndex, 5);
-#line 3560 SOURCE_FILE(Setup.cpp)
+#line 3525 SOURCE_FILE(Setup.cpp)
 				gGameMap.map[gCellRows[y] + x].tileIndex = kSparseSpiceTile;
 				gGameMap.map[gCellRows[y] + x].flags = eMapSpiceLevel2 | CFLAGS_HASCRATE | CFLAGS_DRIVEABLE | CFLAGS_WALKABLE | CFLAGS_SAND;
 				break;
 			case eSetupMapBloom10:
 #line SOURCE_LINE(5392, 5392, 5496) SOURCE_FILE(Setup.cpp)
 				PlaceCrate(x, y, Random(__FILE__, __LINE__) % kSpiceBloomDelayRangeTicks + kSpiceBloomMinDelayTicks, eCrateRepeatingSpiceBloom, kSpiceBloomImageIndex, 10);
-#line 3567 SOURCE_FILE(Setup.cpp)
+#line 3532 SOURCE_FILE(Setup.cpp)
 				gGameMap.map[gCellRows[y] + x].tileIndex = kSparseSpiceTile;
 				gGameMap.map[gCellRows[y] + x].flags = eMapSpiceLevel2 | CFLAGS_HASCRATE | CFLAGS_DRIVEABLE | CFLAGS_WALKABLE | CFLAGS_SAND;
 				break;
 			case eSetupMapBloom25:
 #line SOURCE_LINE(5398, 5398, 5502) SOURCE_FILE(Setup.cpp)
 				PlaceCrate(x, y, Random(__FILE__, __LINE__) % kSpiceBloomDelayRangeTicks + kSpiceBloomMinDelayTicks, eCrateRepeatingSpiceBloom, kSpiceBloomImageIndex, 25);
-#line 3574 SOURCE_FILE(Setup.cpp)
+#line 3539 SOURCE_FILE(Setup.cpp)
 				gGameMap.map[gCellRows[y] + x].tileIndex = kSparseSpiceTile;
 				gGameMap.map[gCellRows[y] + x].flags = eMapSpiceLevel2 | CFLAGS_HASCRATE | CFLAGS_DRIVEABLE | CFLAGS_WALKABLE | CFLAGS_SAND;
 				break;
 			case eSetupMapBloom50:
 #line SOURCE_LINE(5404, 5404, 5508) SOURCE_FILE(Setup.cpp)
 				PlaceCrate(x, y, Random(__FILE__, __LINE__) % kSpiceBloomDelayRangeTicks + kSpiceBloomMinDelayTicks, eCrateRepeatingSpiceBloom, kSpiceBloomImageIndex, 50);
-#line 3581 SOURCE_FILE(Setup.cpp)
+#line 3546 SOURCE_FILE(Setup.cpp)
 				gGameMap.map[gCellRows[y] + x].tileIndex = kSparseSpiceTile;
 				gGameMap.map[gCellRows[y] + x].flags = eMapSpiceLevel2 | CFLAGS_HASCRATE | CFLAGS_DRIVEABLE | CFLAGS_WALKABLE | CFLAGS_SAND;
 				break;
 			case eSetupMapBloom255:
 #line SOURCE_LINE(5410, 5410, 5514) SOURCE_FILE(Setup.cpp)
 				PlaceCrate(x, y, Random(__FILE__, __LINE__) % kSpiceBloomDelayRangeTicks + kSpiceBloomMinDelayTicks, eCrateRepeatingSpiceBloom, kSpiceBloomImageIndex, 255);
-#line 3588 SOURCE_FILE(Setup.cpp)
+#line 3553 SOURCE_FILE(Setup.cpp)
 				gGameMap.map[gCellRows[y] + x].tileIndex = kSparseSpiceTile;
 				gGameMap.map[gCellRows[y] + x].flags = eMapSpiceLevel2 | CFLAGS_HASCRATE | CFLAGS_DRIVEABLE | CFLAGS_WALKABLE | CFLAGS_SAND;
 				break;
@@ -3632,7 +3597,7 @@ void SetupMapStuff(ch *unusedFilename)
 		for (side = index; side < index + gNetAIPlayers; side++) { /// #BUG Too many players can overrun gSideHouseIDs before the player count check.
 #line SOURCE_LINE(5536, 5536, 5640) SOURCE_FILE(Setup.cpp)
 			gSideHouseIDs[side] = Random(__FILE__, __LINE__) % 3;
-#line 3636 SOURCE_FILE(Setup.cpp)
+#line 3601 SOURCE_FILE(Setup.cpp)
 			GetSide(side)->fHouseID = gSideHouseIDs[side];
 			gAIArray[side].fSide = side;
 			gAIArray[side].fIsAI = true;
@@ -3648,7 +3613,7 @@ void SetupMapStuff(ch *unusedFilename)
 				if (!side) {
 #line SOURCE_LINE(5568, 5568, 5672) SOURCE_FILE(Setup.cpp)
 					spawn = Random(__FILE__, __LINE__) % gSpawnLocationCount;
-#line 3652 SOURCE_FILE(Setup.cpp)
+#line 3617 SOURCE_FILE(Setup.cpp)
 				} else {
 					farthest = 0;
 					for (index = 0; index < gSpawnLocationCount; index++) {

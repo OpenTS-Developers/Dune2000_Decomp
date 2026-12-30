@@ -248,13 +248,8 @@ LAYOUT_CHECK(ModelOrderDomainCheck, esUnitAlly == 27 && kModelFirstGameplayOrder
 
 struct TMainOrderState {
 	u4 confirmedTiming;
-#if DUNE_PATCH <= 102
-	u4 reportedFrameRate;
-	u4 reportedRoundTripMs;
-#else
-	s4 reportedFrameRate;
-	s4 reportedRoundTripMs;
-#endif
+	us4 reportedFrameRate;
+	us4 reportedRoundTripMs;
 	TModelOrderQueueNode *orders;
 	u4 playerID;
 	u4 unknown0014; // InitOrder sets it to 2000; never read.

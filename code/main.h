@@ -203,13 +203,8 @@ enum eSidebarButtonState {
 
 struct TDisplaySidebarButton {
 	TImage *images[3];
-#if DUNE_PATCH <= 102
-	u4 x;
-	u4 y;
-#else
-	s4 x;
-	s4 y;
-#endif
+	us4 x;
+	us4 y;
 	u1 state;
 	u1 drawnState;
 };
